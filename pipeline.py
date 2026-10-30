@@ -1,0 +1,232 @@
+"""Cost-aware heterogeneous ingestion: profiler, 3 extraction paths, hybrid index (BM25 + TF-IDF + SQL)."""
+import os
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+import re, csv, json, time, sqlite3, pathlib, functools
+import numpy as np, pymupdf, pytesseract
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+from PIL import Image
+from scipy import ndimage as ndi
+from rank_bm25 import BM25Okapi
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+PATHS = ["fast", "medium", "heavy"]
+FEATS = ["n_words", "digit_ratio", "num_tok_frac", "num_line_frac", "n_lines", "n_imgs", "img_area", "n_draw", "has_text", "fmt_csv", "avg_word_len"]
+NUM = re.compile(r"^-?\d+(?:\.\d+)?$")
+_docs = {}
+
+
+def _doc(p):
+    if p not in _docs: _docs[p] = pymupdf.open(p)
+    return _docs[p]
+
+
+STOP = set("a an the of in on at to is are was were what which who whom how many much did does do for by with and or from as it its this that".split())
+
+
+def tok(s): return re.findall(r"\w+", s.lower())
+
+
+def tok_ret(s): return [t for t in tok(s) if t not in STOP]   # retrieval tokenizer (stopwords removed)
+
+
+def chunk_text(text, n=120, ov=20):
+    w = text.split(); out = []
+    for i in range(0, max(len(w), 1), n - ov):
+        seg = w[i:i + n]
+        if seg: out.append(" ".join(seg))
+        if i + n >= len(w): break
+    return out
+
+
+# ------------------------------------------------------------------ 1. PROFILER (cheap, format-level signals)
+def lines_from_words(words):
+    d = {}
+    for w in words: d.setdefault(round((w[1] + w[3]) / 2 / 3), []).append((w[0], w[4]))
+    return [[t for _, t in sorted(v)] for _, v in sorted(d.items())]
+
+
+def profile(u):
+    t0 = time.perf_counter()
+    if u["path"].endswith(".csv"):
+        lines = [l.split() for l in pathlib.Path(u["path"]).read_text().replace(",", " ").splitlines() if l.strip()]
+        imgs = area = draw = 0; csvf = 1
+    else:
+        pg = _doc(u["path"])[u["page"]]; lines = lines_from_words(pg.get_text("words")); csvf = 0
+        infos = pg.get_image_info(); imgs = len(infos)
+        area = sum((i["bbox"][2] - i["bbox"][0]) * (i["bbox"][3] - i["bbox"][1]) for i in infos) / (pg.rect.width * pg.rect.height)
+        draw = min(len(pg.get_drawings()), 3000)
+    toks = [t for l in lines for t in l]; n = len(toks); chars = sum(len(t) for t in toks) or 1
+    f = dict(n_words=n, digit_ratio=sum(c.isdigit() for t in toks for c in t) / chars,
+             num_tok_frac=sum(bool(NUM.match(t)) for t in toks) / max(n, 1),
+             num_line_frac=sum(sum(bool(NUM.match(t)) for t in l) >= 3 for l in lines) / max(len(lines), 1),
+             n_lines=len(lines), n_imgs=imgs, img_area=area, n_draw=draw, has_text=int(n >= 20), fmt_csv=csvf, avg_word_len=chars / max(n, 1))
+    return [f[k] for k in FEATS], time.perf_counter() - t0
+
+
+# ------------------------------------------------------------------ 2. EXTRACTION PATHS
+def pdf_tables(pg, words):
+    """layout-aware tables; rebuild cells from word centres (PyMuPDF extract() splits decimals)"""
+    try: tabs = pg.find_tables().tables
+    except Exception: return []
+    if not words: return []
+    cx = np.array([(w[0] + w[2]) / 2 for w in words]); cy = np.array([(w[1] + w[3]) / 2 for w in words]); out = []
+    for tb in tabs:
+        rows = []
+        for r in tb.rows:
+            cells = []
+            for c in r.cells:
+                if c is None: cells.append(""); continue
+                m = (cx >= c[0]) & (cx <= c[2]) & (cy >= c[1]) & (cy <= c[3])
+                cells.append(" ".join(words[i][4] for i in sorted(np.where(m)[0], key=lambda i: (round(words[i][1]), words[i][0]))))
+            rows.append(cells)
+        if len(rows) >= 3 and len(rows[0]) >= 2 and not any(NUM.match(h) for h in rows[0][1:]):
+            out.append((pymupdf.Rect(tb.bbox), rows[0], [r for r in rows[1:] if len(r) == len(rows[0]) and r[0]]))
+    return out
+
+
+def ctx_above(words, bbox):
+    above = [w for w in words if w[3] <= bbox.y0 + 2]
+    if not above: return ""
+    ls = lines_from_words(above); return " ".join(ls[-1])
+
+
+def md_chunks(prefix, ctx, header, rows, per=12):
+    return [f"{prefix}{ctx} | " + " ".join(["| " + " | ".join(header) + " |"] + ["| " + " | ".join(r) + " |" for r in rows[i:i + per]])
+            for i in range(0, len(rows), per)]
+
+
+def row_chunks(prefix, ctx, header, rows, per=8):
+    """row-serialised ("Col=value") so every value stays bound to its column; packed `per` rows per chunk so chunk
+    length matches the other paths (tiny per-row chunks skew BM25 length normalisation across a mixed index)"""
+    ser = ["; ".join(f"{h}={v}" for h, v in zip(header, r)) for r in rows]
+    return [f"{prefix}{ctx} | " + " || ".join(ser[i:i + per]) for i in range(0, len(ser), per)]
+
+
+def sql_cost_touch(tables):
+    con = sqlite3.connect(":memory:")
+    for i, t in enumerate(tables):
+        con.execute(f"CREATE TABLE t{i} ({','.join('c%d TEXT' % j for j in range(len(t['header'])))})")
+        con.executemany(f"INSERT INTO t{i} VALUES ({','.join('?' * len(t['header']))})", t["rows"])
+    con.close()
+
+
+def remove_lines(img):
+    a = np.asarray(img); dark = a < 150
+    m = ndi.binary_opening(dark, structure=np.ones((1, 40))) | ndi.binary_opening(dark, structure=np.ones((40, 1)))
+    m = ndi.binary_dilation(m, structure=np.ones((3, 3)))
+    return Image.fromarray(np.where(m, 255, a).astype("uint8"))
+
+
+def ocr(pg, psm, clean):
+    pix = pg.get_pixmap(dpi=200, colorspace=pymupdf.csGRAY); img = Image.frombytes("L", [pix.width, pix.height], pix.samples)
+    if clean: img = remove_lines(img)
+    return pytesseract.image_to_string(img, config=f"--psm {psm}")
+
+
+def _clean(t): return t.strip("|!~*“”\"'‘’:;,_-—[](){}")
+
+
+def recover_tables(text):
+    """rebuild (header, rows) from OCR lines: header = nearest numeric-free line with >=3 tokens above first data row"""
+    lines = [[c for c in (_clean(t) for t in l.split()) if c] for l in text.splitlines()]; lines = [l for l in lines if l]
+    ctx = " ".join(lines[0]) if lines else ""; header = None; rows = []
+    for j, l in enumerate(lines):
+        nums = sum(bool(NUM.match(t)) for t in l)
+        if nums >= 3 and not NUM.match(l[0]):
+            if header is None:
+                for k in range(j - 1, -1, -1):
+                    if len(lines[k]) >= 3 and not any(NUM.match(t) for t in lines[k]): header = lines[k]; break
+            if header and len(l) == len(header) and all(NUM.match(t) for t in l[1:]): rows.append(l)
+    return [dict(ctx=ctx, header=header, rows=rows)] if header and len(rows) >= 2 else []
+
+
+def extract(u, path):
+    t0 = time.perf_counter(); name = pathlib.Path(u["path"]).name
+    prefix = f"[{name} p{u['page'] + 1}] "; chunks, tables = [], []
+    if u["path"].endswith(".csv"):
+        raw = pathlib.Path(u["path"]).read_text()
+        if path == "fast": chunks = [prefix + c for c in chunk_text(raw.replace(",", " "))]
+        else:
+            rd = list(csv.reader(raw.splitlines())); header, rows = rd[0], rd[1:]; ctx = pathlib.Path(name).stem
+            if path == "medium": chunks = md_chunks(prefix, ctx, header, rows)
+            else:
+                chunks = row_chunks(prefix, ctx, header, rows); tables = [dict(ctx=ctx, header=header, rows=rows)]; sql_cost_touch(tables)
+        return dict(chunks=chunks, tables=tables, sec=time.perf_counter() - t0)
+    pg = _doc(u["path"])[u["page"]]
+    if path == "fast":
+        chunks = [prefix + c for c in chunk_text(pg.get_text("text"))]
+        return dict(chunks=chunks, tables=[], sec=time.perf_counter() - t0)
+    words = pg.get_text("words"); tbs = pdf_tables(pg, words); rest = []
+    for w in words:
+        if not any(bb.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)) for bb, _, _ in tbs): rest.append(w)
+    text = " ".join(" ".join(l) for l in lines_from_words(rest))
+    for bb, header, rows in tbs:
+        ctx = ctx_above(words, bb)
+        if path == "medium": chunks += md_chunks(prefix, ctx, header, rows)
+        else: chunks += row_chunks(prefix, ctx, header, rows); tables.append(dict(ctx=ctx, header=header, rows=rows))
+    if path == "heavy":
+        if len(words) < 20:   # scanned page -> line removal + OCR + table recovery
+            o = ocr(pg, 6, True); text = o; rec = recover_tables(o)
+            for t in rec: chunks += row_chunks(prefix, t["ctx"], t["header"], t["rows"]); tables.append(t)
+        elif pg.get_image_info():   # chart / figure: OCR the raster, keep caption from text layer
+            text = text + " " + " ".join(ocr(pg, 11, False).split())
+        if tables: sql_cost_touch(tables)
+    chunks += [prefix + c for c in chunk_text(text)]
+    return dict(chunks=chunks, tables=tables, sec=time.perf_counter() - t0)
+
+
+def process(u):
+    feats, ps = profile(u)
+    return dict(id=u["id"], feats=feats, prof_sec=ps, res={p: extract(u, p) for p in PATHS})
+
+
+# ------------------------------------------------------------------ 3. HYBRID INDEX + EVIDENCE
+@functools.lru_cache(maxsize=None)
+def _pat(key):
+    k = re.escape(key.lower())
+    return re.compile(rf"(?<![\d.]){k}(?!\d)" if NUM.match(key) else rf"(?<!\w){k}(?!\w)")
+
+
+def ev(chunk, q): c = chunk.lower(); return all(_pat(k).search(c) for k in q["keys"])
+
+
+class SqlStore:
+    def __init__(self, tables):
+        self.con = sqlite3.connect(":memory:", check_same_thread=False); self.meta = []
+        for i, t in enumerate(tables):
+            cols = [f"c{j}" for j in range(len(t["header"]))]
+            self.con.execute(f"CREATE TABLE t{i} ({','.join(c + ' TEXT' for c in cols)})")
+            self.con.executemany(f"INSERT INTO t{i} VALUES ({','.join('?' * len(cols))})", [r for r in t["rows"] if len(r) == len(cols)])
+            self.meta.append(dict(i=i, ctx=t["ctx"].lower(), cols=[h.lower() for h in t["header"]], ents={r[0].lower() for r in t["rows"]}))
+
+    def lookup(self, q):
+        qw = set(tok(q)); cands = []
+        for m in self.meta:
+            ch = [j for j, c in enumerate(m["cols"]) if j > 0 and c in qw]; eh = [e for e in m["ents"] if e in qw]
+            if ch and eh: cands.append((m, ch[0], eh[0]))
+        if not cands: return None
+        codes = [t for t in qw if re.fullmatch(r"[tf]\d+", t)]
+        sel = [c for c in cands if any(code in c[0]["ctx"] for code in codes)] or cands; vals = set()
+        for m, j, e in sel:
+            r = self.con.execute(f"SELECT c{j} FROM t{m['i']} WHERE lower(c0)=?", (e,)).fetchone()
+            if r: vals.add(r[0])
+        return vals.pop() if len(vals) == 1 else None
+
+
+class Index:
+    def __init__(self, chunks, tables):
+        self.chunks = chunks; self.sql = SqlStore(tables)
+        self.bm = BM25Okapi([tok_ret(c) for c in chunks]); self.tf = TfidfVectorizer(token_pattern=r"\w+", ngram_range=(1, 2), sublinear_tf=True, stop_words=sorted(STOP))
+        self.M = self.tf.fit_transform(chunks)
+
+    def search(self, q, k=5):
+        s1 = self.bm.get_scores(tok_ret(q)); s2 = (self.M @ self.tf.transform([q]).T).toarray().ravel(); sc = {}
+        for s in (s1, s2):
+            for r, i in enumerate(np.argsort(-s)[:50]): sc[i] = sc.get(i, 0) + 1 / (60 + r)   # reciprocal-rank fusion
+        return [self.chunks[i] for i in sorted(sc, key=lambda i: -sc[i])[:k]]
+
+
+def local_hits(res, qs):
+    """per-page label: does this page's own representation contain the evidence / answer the question via SQL?"""
+    st = SqlStore(res["tables"]) if res["tables"] else None
+    return [int(any(ev(c, q) for c in res["chunks"]) or (st is not None and st.lookup(q["q"]) == q["gold"])) for q in qs]
