@@ -36,3 +36,6 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+data/cal/cache.pkl
+data/test/cache.pkl
