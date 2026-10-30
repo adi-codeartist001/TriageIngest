@@ -1,0 +1,11 @@
+pymupdf
+rank_bm25
+scikit-learn
+scipy
+numpy
+pandas
+pillow
+pytesseract
+reportlab
+matplotlib
+rich
