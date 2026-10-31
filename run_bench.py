@@ -28,13 +28,14 @@ def load(split):
 def evaluate(d, levels, with_prof):
     units, res = d["units"], d["res"]; chunks, tables = [], []
     for r, l in zip(res, levels): c = r["res"][PN[l]]; chunks += c["chunks"]; tables += c["tables"]
-    idx = P.Index(chunks, tables); ch = sq = hy = 0; per = collections.defaultdict(lambda: [0, 0])
+    idx = P.Index(chunks, tables, dense=False); ch = sq = hy = 0; mrr = 0.0; per = collections.defaultdict(lambda: [0, 0])
     for q in d["qa"].values():
-        top = idx.search(q["q"]); a = any(P.ev(c, q) for c in top); b = idx.sql.lookup(q["q"]) == q["gold"]
+        top10 = idx.search(q["q"], 10); top = top10[:5]; a = any(P.ev(c, q) for c in top); b = idx.sql.lookup(q["q"]) == q["gold"]
+        mrr += next((1 / (i + 1) for i, c in enumerate(top10) if P.ev(c, q)), 0.0)
         ch += a; sq += b; hy += (a or b); per[q["kind"]][0] += (a or b); per[q["kind"]][1] += 1
     n = len(d["qa"]); sec = sum(d["S"][i, l] for i, l in enumerate(levels)) + (d["prof"].sum() if with_prof else 0)
     loc = sum(d["G"][i, l] for i, l in enumerate(levels))
-    return dict(hybrid_recall=hy / n, chunk_recall=ch / n, sql_hit=sq / n, total_sec=sec, local_gain=int(loc),
+    return dict(hybrid_recall=hy / n, chunk_recall=ch / n, sql_hit=sq / n, mrr10=mrr / n, total_sec=sec, local_gain=int(loc),
                frac_fast=np.mean(np.array(levels) == 0), frac_medium=np.mean(np.array(levels) == 1), frac_heavy=np.mean(np.array(levels) == 2)), {k: v[0] / v[1] for k, v in per.items()}
 
 

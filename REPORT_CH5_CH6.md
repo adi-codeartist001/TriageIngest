@@ -11,7 +11,7 @@ The proposed pipeline was implemented in Python (PyMuPDF, Tesseract OCR, scikit-
 | Medium path | Layout-aware table detection (PyMuPDF `find_tables`, cells rebuilt from word coordinates), markdown chunks with the header repeated every 12 rows and the nearest caption as context. |
 | Heavy path | Medium table handling plus row-serialised chunks (`Col=value`) and a SQL table store; OCR for pages without a text layer (grid-line removal by morphological opening, Tesseract, table recovery from OCR lines); OCR of raster figures. |
 | Router | Random-forest regressors predict, per page, the extra questions answerable under medium/heavy versus fast and the log-cost of each path. A greedy solver over the concave hull of each page's (cost, gain) options maximises predicted gain subject to extra cost <= B. Upgrades with predicted gain < 0.1 question are ignored. |
-| Index | BM25 and TF-IDF (1-2 grams) fused by reciprocal-rank fusion, plus SQL lookup over recovered tables. |
+| Index | Multi-signal index fused by reciprocal-rank fusion: BM25, TF-IDF (1-2 grams), an **entity graph** (bipartite chunk-entity graph, IDF-weighted, hub entities pruned, queried with 2-hop personalised PageRank), optional dense vectors (offline LSA, or a neural sentence-transformer via `RAG_EMBEDDER=minilm`), plus SQL lookup over recovered tables. The production fusion is chosen on the calibration split. |
 
 ## 5.3 Design decisions found during implementation
 1. **Mixed chunk granularity breaks lexical ranking.** First implementation emitted one chunk per table row (~15 words). Average chunk length in the mixed index fell from ~120 to ~34 words, BM25 length normalisation then pushed long fast-path chunks to rank 130, and routed recall fell *below* the all-fast baseline. Fix: pack 8 serialised rows per chunk and remove stopwords from the retrieval tokenizer. Applied to every configuration.
@@ -43,11 +43,25 @@ Per page type (share of questions whose evidence survives extraction, fast / med
 
 At equal cost, page-level routing recovers 3-4 points more recall than document-level routing and 5 points more than random page selection, and stays 1.7-3 points below an oracle that knows each page's true gain and cost. The page-level router reaches 0.943 recall at 73 % of the heavy-everywhere cost (-1.7 points). The router's gain predictions rank pages well (ROC-AUC 0.974 medium, 0.979 heavy on held-out pages); cost predictions correlate with measured cost at Spearman 0.71 (medium) and 0.93 (heavy).
 
-## 6.4 Findings and honest limits
+## 6.4 Retriever ablation (extraction fixed to heavy; `ablate.py`, `ablation.csv`)
+| Index signals | Recall@5 cal / test | MRR@10 cal / test | nDCG@10 cal / test |
+|---|---|---|---|
+| BM25 | 0.937 / 0.960 | 0.934 / 0.952 | 0.932 / 0.946 |
+| TF-IDF | 0.937 / 0.960 | 0.814 / 0.838 | 0.843 / 0.860 |
+| Dense (LSA) | 0.774 / 0.744 | 0.547 / 0.528 | 0.614 / 0.593 |
+| Entity graph (PPR) | 0.937 / 0.960 | 0.930 / 0.958 | 0.930 / 0.953 |
+| BM25 + TF-IDF | 0.937 / 0.960 | 0.926 / 0.947 | 0.924 / 0.942 |
+| BM25 + TF-IDF + dense | 0.911 / 0.916 | 0.759 / 0.765 | 0.798 / 0.801 |
+| **BM25 + TF-IDF + graph (selected on cal)** | 0.937 / 0.960 | 0.935 / 0.959 | 0.934 / 0.953 |
+| All four | 0.937 / 0.960 | 0.928 / 0.949 | 0.928 / 0.946 |
+
+Recall@5 saturates at the extraction ceiling (0.960): evidence lost at extraction cannot be retrieved, so **extraction routing, not retrieval, is the bottleneck**; index signals only change ranking quality (MRR/nDCG). The entity graph is the strongest single signal and the best fusion partner. Dense LSA vectors are weak on this entity/number-centric corpus and degrade fusion; a neural embedder was not evaluated because model downloads were unavailable in the build environment (supported through `RAG_EMBEDDER=minilm`, untested here).
+
+## 6.5 Findings and honest limits
 - The synopsis hypothesis (accuracy near heavy at cost near cheap) is **only partly confirmed**: in this corpus ~30 % of pages are scans or charts, only OCR recovers them, and OCR dominates heavy cost. Savings are therefore proportional (e.g. 0.870 recall for 46 % of the cost), not near-free.
 - The SQL route returned correct values for 3-17 % of questions but added **no questions beyond chunk retrieval** (hybrid recall equals chunk recall in every configuration). Its expected benefit is on aggregate queries (sum, average, filter), which are not yet evaluated.
 - Scanned tables remain the weakest case (64 % even on the heavy path), limited by OCR digit errors.
 - Limitations: the corpus is synthetic with templated factoid questions; the metric is evidence recall, not LLM answer accuracy; one seed; Tesseract on CPU; each (page, path) was extracted once and routed configurations were assembled from the measured per-page times.
 
-## 6.5 Remaining work (about 40 %)
-Graph index; evaluation on real public benchmarks (TEDS, CER, parse F1); LLM answer generation (EM/F1, faithfulness); aggregate-query evaluation of the SQL route; multi-seed confidence intervals; a vision-model path for diagrams.
+## 6.6 Remaining work
+Neural dense embeddings; vision-model path for diagrams; evaluation on real public benchmarks (TEDS, CER, parse F1); LLM answer generation (EM/F1, faithfulness); aggregate-query evaluation of the SQL route; multi-seed confidence intervals.

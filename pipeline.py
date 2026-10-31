@@ -3,11 +3,11 @@ import os
 os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 import re, csv, json, time, sqlite3, pathlib, functools
 import numpy as np, pymupdf, pytesseract
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 from PIL import Image
 from scipy import ndimage as ndi
 from rank_bm25 import BM25Okapi
 from sklearn.feature_extraction.text import TfidfVectorizer
+from collections import Counter as collections_counter
 
 PATHS = ["fast", "medium", "heavy"]
 FEATS = ["n_words", "digit_ratio", "num_tok_frac", "num_line_frac", "n_lines", "n_imgs", "img_area", "n_draw", "has_text", "fmt_csv", "avg_word_len"]
@@ -213,17 +213,80 @@ class SqlStore:
         return vals.pop() if len(vals) == 1 else None
 
 
-class Index:
-    def __init__(self, chunks, tables):
-        self.chunks = chunks; self.sql = SqlStore(tables)
-        self.bm = BM25Okapi([tok_ret(c) for c in chunks]); self.tf = TfidfVectorizer(token_pattern=r"\w+", ngram_range=(1, 2), sublinear_tf=True, stop_words=sorted(STOP))
-        self.M = self.tf.fit_transform(chunks)
+ENT_RE = re.compile(r"[A-Z][A-Za-z]+(?:-\d+)?|[TF]\d{3,}")
+ALL_USE = ("bm25", "tfidf", "dense", "graph")
+DEFAULT_USE = ("bm25", "tfidf", "graph")   # chosen on the CALIBRATION split by ablate.py (best MRR/nDCG@10); dense-LSA hurt ranking
+_EMB = {}
 
-    def search(self, q, k=5):
-        s1 = self.bm.get_scores(tok_ret(q)); s2 = (self.M @ self.tf.transform([q]).T).toarray().ravel(); sc = {}
-        for s in (s1, s2):
+
+def dense_encoder():
+    """Dense vectors. Offline default = LSA (TF-IDF -> truncated SVD, fit on the index itself, no model download).
+    RAG_EMBEDDER=minilm switches to a neural sentence-transformer (needs HuggingFace access)."""
+    return os.environ.get("RAG_EMBEDDER", "lsa")
+
+
+def _l2(a):
+    n = np.linalg.norm(a, axis=1, keepdims=True); return a / np.maximum(n, 1e-9)
+
+
+class Index:
+    """Multi-signal index: BM25 + TF-IDF (sparse), dense vectors, entity graph (personalised PageRank), SQL tables.
+    Each signal is a ranked list; the lists chosen by `use` are fused with reciprocal-rank fusion."""
+
+    def __init__(self, chunks, tables, graph=True, dense=True):
+        self.chunks = chunks; self.sql = SqlStore(tables); n = len(chunks)
+        self.bm = BM25Okapi([tok_ret(c) for c in chunks]); self.tf = TfidfVectorizer(token_pattern=r"\w+", ngram_range=(1, 2), sublinear_tf=True, stop_words=sorted(STOP))
+        self.M = self.tf.fit_transform(chunks); self.Z = None; self.W = None
+        if dense and n > 3:
+            if dense_encoder() == "minilm":
+                from sentence_transformers import SentenceTransformer
+                self.st = _EMB.setdefault("m", SentenceTransformer("all-MiniLM-L6-v2")); self.Z = _l2(self.st.encode(chunks, batch_size=64))
+            else:
+                from sklearn.decomposition import TruncatedSVD
+                self.svd = TruncatedSVD(min(128, n - 1), random_state=0, algorithm="randomized", n_iter=3); self.Z = _l2(self.svd.fit_transform(self.M))
+        if graph: self._build_graph()
+
+    # ---- entity graph: bipartite chunk--entity, edge weight = IDF; hubs (entities in >3 % of chunks) pruned
+    def _build_graph(self):
+        from scipy import sparse
+        ents = [set(m.lower() for m in ENT_RE.findall(c)) for c in self.chunks]; df = collections_counter(e for s in ents for e in s)
+        n = len(self.chunks); keep = {e: j for j, e in enumerate(sorted(e for e, c in df.items() if c <= max(3, 0.03 * n)))}
+        r, c, v = [], [], []
+        for i, s in enumerate(ents):
+            for e in s:
+                if e in keep: r.append(i); c.append(keep[e]); v.append(np.log(n / df[e]))
+        self.vocab = keep; self.W = sparse.csr_matrix((v, (r, c)), shape=(n, max(len(keep), 1)))
+        self.cs = np.asarray(self.W.sum(0)).ravel() + 1e-9; self.rs = np.asarray(self.W.sum(1)).ravel() + 1e-9
+
+    def graph_scores(self, q, alpha=0.5, hops=2):
+        e0 = np.zeros(self.W.shape[1])
+        for t in ENT_RE.findall(q.title() if q.islower() else q):
+            j = self.vocab.get(t.lower())
+            if j is not None: e0[j] = 1.0
+        if e0.sum() == 0: return np.zeros(len(self.chunks))
+        e0 /= e0.sum(); e = e0
+        for _ in range(hops):
+            c = self.W @ (e / self.cs); e = alpha * e0 + (1 - alpha) * (self.W.T @ (c / self.rs))
+        return self.W @ (e / self.cs)
+
+    def lists(self, q, use):
+        out = []
+        if "bm25" in use: out.append(self.bm.get_scores(tok_ret(q)))
+        if "tfidf" in use: out.append((self.M @ self.tf.transform([q]).T).toarray().ravel())
+        if "dense" in use and self.Z is not None:
+            z = self.st.encode([q]) if dense_encoder() == "minilm" else self.svd.transform(self.tf.transform([q]))
+            out.append(self.Z @ _l2(np.asarray(z)).ravel())
+        if "graph" in use and self.W is not None: out.append(self.graph_scores(q))
+        return out
+
+    def rank(self, q, k=10, use=None):
+        sc = {}
+        for s in self.lists(q, use or DEFAULT_USE):
+            if not np.any(s): continue
             for r, i in enumerate(np.argsort(-s)[:50]): sc[i] = sc.get(i, 0) + 1 / (60 + r)   # reciprocal-rank fusion
-        return [self.chunks[i] for i in sorted(sc, key=lambda i: -sc[i])[:k]]
+        return sorted(sc, key=lambda i: -sc[i])[:k]
+
+    def search(self, q, k=5, use=None): return [self.chunks[i] for i in self.rank(q, k, use)]
 
 
 def local_hits(res, qs):

@@ -9,6 +9,7 @@ Page-level, learned, budget-constrained routing between three extraction paths
 - `pipeline.py`    profiler, 3 extraction paths, hybrid index, evidence checker
 - `router.py`      learned gain/cost predictor + budget-constrained greedy planner
 - `run_bench.py`   calibrate on `data/cal`, evaluate on `data/test`, writes results.csv / per_kind.csv / kind_truth.csv / meta.json
+- `ablate.py`      retriever ablation (BM25 / TF-IDF / dense / entity-graph / fusions), fusion chosen on cal split, reported on test
 - `plot.py`        pareto.png and by_kind.png from the csv files
 - `demo.py`        terminal demo (rich): page-by-page routing of one mixed PDF, fast-only vs routed answers
 - `REPORT_CH5_CH6.md`  draft report chapters with the measured numbers
@@ -20,6 +21,7 @@ pip install -r requirements.txt rich
 python gen_corpus.py data/cal 1 30 6   # outdir seed n_pdf_docs n_csv
 python gen_corpus.py data/test 2 45 9
 python run_bench.py                     # first run extracts + caches (~5 min), later runs ~1 min
+python ablate.py
 python plot.py
 python demo.py                         # run once before the presentation (trains router.pkl)
 ```
