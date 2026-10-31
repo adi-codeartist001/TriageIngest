@@ -9,3 +9,5 @@ pytesseract
 reportlab
 matplotlib
 rich
+pytest
+pymupdf4llm

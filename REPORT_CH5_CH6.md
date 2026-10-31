@@ -55,7 +55,30 @@ Router trained once on the calibration split, then evaluated on **4 independent 
 
 Paired, document-clustered bootstrap (2,000 resamples) of the page-level advantage: over doc-level **+1.7 pts (95 % CI -0.1 to +3.5, not significant) at 15 %**, +2.9 (0.2 to 5.6) at 30 %, +3.6 (0.9 to 6.2) at 45 %, +4.2 (2.6 to 5.7) at 70 %; over random pages +3.0 to +6.7 pts, CI excludes 0 at every budget. The gap to the oracle (-2.3 to -3.6 pts) is also significant. The single-split numbers in 6.3 are therefore slightly optimistic; **use these multi-seed means in the report**.
 
-**Cascade baseline** (run fast, cheap check on profile signals, escalate scans/charts to heavy and table-like pages to medium/heavy; pays fast cost plus escalated cost): recall 0.954 at 164 s versus heavy-everywhere 0.954 at 183 s, i.e. a simple rule saves ~10 % of cost with no measurable loss. It has no lower-cost operating point. The learned router's advantage is therefore the **budget dial**: at 126 s it gives 0.928 and at 81 s 0.854, where the cascade cannot operate. At the high-quality end the cascade is on or slightly above the learned frontier (interpolating the learned router to 164 s gives ~0.945). We conclude that learned routing is justified when a cost budget is binding, not when near-full quality is required.
+**Cascade baseline** (run fast, cheap check on profile signals, escalate scans/charts to heavy and table-like pages to medium/heavy; pays fast cost plus escalated cost): recall 0.954 at 164 s versus heavy-everywhere 0.954 at 183 s, i.e. a simple rule saves ~10 % of cost with no measurable loss. It has no lower-cost operating point. The learned router's advantage is therefore the **budget dial**: at 126 s it gives 0.928 and at 81 s 0.854, where the cascade cannot operate. Extending the sweep to budgets 0.8-1.0 (`frontier.py`), the learned router saturates at **0.951 recall for 147 s** (it stops upgrading pages with no predicted gain), versus 0.954 at 164 s for the cascade and 0.954 at 183 s for heavy-everywhere; interpolated at the cascade's cost the learned curve gives 0.953 versus 0.954. At the high-quality end the two are indistinguishable (the learned router is ~10 % cheaper for -0.3 pts), and the learned router additionally covers the whole range below 147 s. Doc-level routing needs 175 s to reach 0.950. (An earlier draft of this section interpolated towards the heavy-everywhere endpoint and wrongly placed the cascade above the learned frontier.)
+
+## 6.3c Off-the-shelf parser baseline (`baselines.py`)
+`pymupdf4llm` (layout-aware markdown with built-in adaptive Tesseract OCR) applied uniformly to every page, standard 120-word chunking, same index and metric (no SQL store; CSV read as text):
+
+| | Recall (test / test3) | Cost (s) |
+|---|---|---|
+| pymupdf4llm everywhere | 0.905 / 0.867 | 243 / 256 |
+| Ours, heavy everywhere | 0.960 / 0.953 | 183 / 177 |
+| Ours, cascade | 0.960 / 0.953 | 164 / 160 |
+
+Per page type (mean of the two splits): text 100 %, digital tables 100 %, charts 93 %, scanned text 90 %, text+table 89 %, **scanned tables 14 %**, **CSV 19 %**. Our structure-preserving path is better on scanned tables (64 %, grid-line removal and table recovery) and CSV (100 %, schema-preserving serialisation) and costs 25-30 % less; the tool matches us on clean text and digital tables. Part of the gap is architectural (no table store, no header repetition in chunks) rather than parser quality, so this is a comparison of ingestion pipelines, not of OCR engines. Docling and Unstructured were not run (their models require downloads unavailable in the build environment).
+
+## 6.3d Aggregate queries: where the SQL table store pays off (`agg_eval.py`)
+Point lookups do not need SQL (6.5). Aggregates do. 60 tables (40 digital-table PDF pages, 20 CSVs of 40-200 rows) in one index, 360 questions (sum, argmax, count-above-median; gold computed from the generating data):
+
+| Question type | RAG top-5 + *perfect* aggregating reader | SQL table store |
+|---|---|---|
+| sum | 0.500 | 1.000 |
+| argmax | 0.758 | 1.000 |
+| count above threshold | 0.517 | 1.000 |
+| all (n = 360) | **0.592** | **1.000** |
+
+The RAG column is an upper bound for chunk-only RAG (a reader that aggregates every row it was shown is at least as good as an LLM; it fails because the top-5 chunks rarely contain every row of a large table). The SQL column is an upper bound for the table store: intents are parsed by templates and tables are extracted cleanly, so it measures what the schema-preserving store *enables*, not an end-to-end text-to-SQL system, which an LLM translator would have to supply and would score lower.
 
 ## 6.4 Retriever ablation (extraction fixed to heavy; `ablate.py`, `ablation.csv`)
 | Index signals | Recall@5 cal / test | MRR@10 cal / test | nDCG@10 cal / test |
@@ -74,6 +97,7 @@ Recall@5 saturates at the extraction ceiling (0.960): evidence lost at extractio
 ## 6.5 Findings and honest limits
 - The synopsis hypothesis (accuracy near heavy at cost near cheap) is **only partly confirmed**: in this corpus ~30 % of pages are scans or charts, only OCR recovers them, and OCR dominates heavy cost. Savings are therefore proportional (e.g. 0.870 recall for 46 % of the cost), not near-free.
 - The SQL route returned correct values for 3-17 % of questions but added **no questions beyond chunk retrieval** (hybrid recall equals chunk recall in every configuration). Its expected benefit is on aggregate queries (sum, average, filter), which are not yet evaluated.
+- Known limitation (documented by `tests/test_core.py` and `linepx_check.py`): rule removal treats straight runs of >= 40 px (200 dpi) as table rules, which also erases strokes of fonts above ~18 pt. Raising the threshold to 100 px protects large fonts but lowers scanned-table recall from 0.643 to 0.571 (rotated scans break long straight runs), so a deskew step is needed to remove the trade-off. The measured corpus uses 9-11 pt text and is unaffected.
 - Scanned tables remain the weakest case (64 % even on the heavy path), limited by OCR digit errors.
 - Limitations: the corpus is synthetic with templated factoid questions; the metric is evidence recall, not LLM answer accuracy; single generator (templated pages); Tesseract on CPU; each (page, path) was extracted once and routed configurations were assembled from the measured per-page times.
 
