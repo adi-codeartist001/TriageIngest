@@ -43,6 +43,20 @@ Per page type (share of questions whose evidence survives extraction, fast / med
 
 At equal cost, page-level routing recovers 3-4 points more recall than document-level routing and 5 points more than random page selection, and stays 1.7-3 points below an oracle that knows each page's true gain and cost. The page-level router reaches 0.943 recall at 73 % of the heavy-everywhere cost (-1.7 points). The router's gain predictions rank pages well (ROC-AUC 0.974 medium, 0.979 heavy on held-out pages); cost predictions correlate with measured cost at Spearman 0.71 (medium) and 0.93 (heavy).
 
+## 6.3b Multi-seed validation and cascade baseline (`multiseed.py`, `multiseed.csv`, `bootstrap_ci.csv`)
+Router trained once on the calibration split, then evaluated on **4 independent test splits** (different seeds and documents; 216 documents, ~3,700 questions). Mean recall (std across splits) at equal extra-cost budget:
+
+| Budget | Page-level learned | Doc-level learned | Random pages | Oracle |
+|---|---|---|---|---|
+| 15 % | 0.745 (0.034) | 0.727 (0.035) | 0.714 (0.039) | 0.767 |
+| 30 % | 0.803 (0.031) | 0.774 (0.032) | 0.754 (0.035) | 0.835 |
+| 45 % | 0.854 (0.028) | 0.818 (0.028) | 0.793 (0.031) | 0.890 |
+| 70 % | 0.928 (0.022) | 0.887 (0.023) | 0.862 (0.022) | 0.953 |
+
+Paired, document-clustered bootstrap (2,000 resamples) of the page-level advantage: over doc-level **+1.7 pts (95 % CI -0.1 to +3.5, not significant) at 15 %**, +2.9 (0.2 to 5.6) at 30 %, +3.6 (0.9 to 6.2) at 45 %, +4.2 (2.6 to 5.7) at 70 %; over random pages +3.0 to +6.7 pts, CI excludes 0 at every budget. The gap to the oracle (-2.3 to -3.6 pts) is also significant. The single-split numbers in 6.3 are therefore slightly optimistic; **use these multi-seed means in the report**.
+
+**Cascade baseline** (run fast, cheap check on profile signals, escalate scans/charts to heavy and table-like pages to medium/heavy; pays fast cost plus escalated cost): recall 0.954 at 164 s versus heavy-everywhere 0.954 at 183 s, i.e. a simple rule saves ~10 % of cost with no measurable loss. It has no lower-cost operating point. The learned router's advantage is therefore the **budget dial**: at 126 s it gives 0.928 and at 81 s 0.854, where the cascade cannot operate. At the high-quality end the cascade is on or slightly above the learned frontier (interpolating the learned router to 164 s gives ~0.945). We conclude that learned routing is justified when a cost budget is binding, not when near-full quality is required.
+
 ## 6.4 Retriever ablation (extraction fixed to heavy; `ablate.py`, `ablation.csv`)
 | Index signals | Recall@5 cal / test | MRR@10 cal / test | nDCG@10 cal / test |
 |---|---|---|---|
@@ -61,7 +75,7 @@ Recall@5 saturates at the extraction ceiling (0.960): evidence lost at extractio
 - The synopsis hypothesis (accuracy near heavy at cost near cheap) is **only partly confirmed**: in this corpus ~30 % of pages are scans or charts, only OCR recovers them, and OCR dominates heavy cost. Savings are therefore proportional (e.g. 0.870 recall for 46 % of the cost), not near-free.
 - The SQL route returned correct values for 3-17 % of questions but added **no questions beyond chunk retrieval** (hybrid recall equals chunk recall in every configuration). Its expected benefit is on aggregate queries (sum, average, filter), which are not yet evaluated.
 - Scanned tables remain the weakest case (64 % even on the heavy path), limited by OCR digit errors.
-- Limitations: the corpus is synthetic with templated factoid questions; the metric is evidence recall, not LLM answer accuracy; one seed; Tesseract on CPU; each (page, path) was extracted once and routed configurations were assembled from the measured per-page times.
+- Limitations: the corpus is synthetic with templated factoid questions; the metric is evidence recall, not LLM answer accuracy; single generator (templated pages); Tesseract on CPU; each (page, path) was extracted once and routed configurations were assembled from the measured per-page times.
 
 ## 6.6 Remaining work
 Neural dense embeddings; vision-model path for diagrams; evaluation on real public benchmarks (TEDS, CER, parse F1); LLM answer generation (EM/F1, faithfulness); aggregate-query evaluation of the SQL route; multi-seed confidence intervals.
