@@ -110,9 +110,12 @@ def sql_cost_touch(tables):
     con.close()
 
 
+LINE_PX = 40   # minimum straight-run length (px at 200 dpi) treated as a table rule; glyph strokes longer than this (fonts > ~18 pt) get erased
+
+
 def remove_lines(img):
     a = np.asarray(img); dark = a < 150
-    m = ndi.binary_opening(dark, structure=np.ones((1, 40))) | ndi.binary_opening(dark, structure=np.ones((40, 1)))
+    m = ndi.binary_opening(dark, structure=np.ones((1, LINE_PX))) | ndi.binary_opening(dark, structure=np.ones((LINE_PX, 1)))
     m = ndi.binary_dilation(m, structure=np.ones((3, 3)))
     return Image.fromarray(np.where(m, 255, a).astype("uint8"))
 
