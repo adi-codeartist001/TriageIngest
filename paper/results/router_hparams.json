@@ -1,0 +1,44 @@
+{
+ "gbt": {
+  "gain_medium": {
+   "learning_rate": 0.05,
+   "max_depth": 2,
+   "n_estimators": 100
+  },
+  "gain_heavy": {
+   "learning_rate": 0.05,
+   "max_depth": 3,
+   "n_estimators": 100
+  },
+  "logcost_medium": {
+   "learning_rate": 0.05,
+   "max_depth": 2,
+   "n_estimators": 300
+  },
+  "logcost_heavy": {
+   "learning_rate": 0.05,
+   "max_depth": 2,
+   "n_estimators": 300
+  }
+ },
+ "ridge": {
+  "gain_medium": {
+   "ridge__alpha": 10.0
+  },
+  "gain_heavy": {
+   "ridge__alpha": 10.0
+  },
+  "logcost_medium": {
+   "ridge__alpha": 10.0
+  },
+  "logcost_heavy": {
+   "ridge__alpha": 10.0
+  }
+ },
+ "rf": {
+  "n_estimators": 300,
+  "min_samples_leaf": 2,
+  "random_state": 0,
+  "note": "fixed project setting, not tuned"
+ }
+}
