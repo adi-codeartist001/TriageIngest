@@ -1,0 +1,12 @@
+{
+ "split": "test",
+ "recall": 0.9090909090909091,
+ "sec": 685.1830283379941,
+ "recall_text": 1.0,
+ "recall_table": 1.0,
+ "recall_mixed": 0.9032258064516129,
+ "recall_scan_text": 0.9279279279279279,
+ "recall_scan_table": 0.19642857142857142,
+ "recall_chart": 1.0,
+ "recall_csv": 0.25925925925925924
+}
