@@ -10,14 +10,77 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from collections import Counter as collections_counter
 
 PATHS = ["fast", "medium", "heavy"]
+# switchable improvements, all OFF by default (so every cache and result made before stays valid). Turn on with the environment
+# variable TRIAGE_OPTS="guard,..." or by adding names to this set; refresh_cache.py --variant NAME --opts ... builds a cache with them.
+OPTS = set(filter(None, os.environ.get("TRIAGE_OPTS", "").split(",")))
+GUARD_MIN = 0.9   # "guard": a rebuilt table must keep at least this share of the words that were inside its box
 FEATS = ["n_words", "digit_ratio", "num_tok_frac", "num_line_frac", "n_lines", "n_imgs", "img_area", "n_draw", "has_text", "fmt_csv", "avg_word_len"]
 NUM = re.compile(r"^-?\d+(?:\.\d+)?$")
 _docs = {}
 
 
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")
+STRUCT_EXT = (".txt", ".md", ".tsv", ".xlsx", ".docx")          # non-PDF formats read natively (CSV keeps its own branch)
+SUPPORTED_EXT = (".pdf", ".csv") + IMAGE_EXT + STRUCT_EXT
+
+
 def _doc(p):
-    if p not in _docs: _docs[p] = pymupdf.open(p)
+    """PDF pages; an image file becomes a one-page PDF with no text layer, so it is profiled and routed like a scan"""
+    if p not in _docs:
+        if p.lower().endswith(IMAGE_EXT):
+            src = pymupdf.open(p); _docs[p] = pymupdf.open("pdf", src.convert_to_pdf()); src.close()
+        else: _docs[p] = pymupdf.open(p)
     return _docs[p]
+
+
+def n_units(path):
+    """how many routable units a file has: PDF pages, spreadsheet sheets, otherwise 1"""
+    s = path.lower()
+    if s.endswith(".pdf") or s.endswith(IMAGE_EXT): return len(_doc(path))
+    if s.endswith(".xlsx"):
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True); n = len(wb.sheetnames); wb.close(); return n
+    return 1
+
+
+def _rows_to_table(rows, ctx):
+    """first non-empty row = header; keep rows with the header's width; entity column must be non-empty"""
+    rows = [[("" if v is None else (f"{v:g}" if isinstance(v, float) else str(v))).strip() for v in r] for r in rows]
+    rows = [r for r in rows if any(r)]
+    if len(rows) < 2: return None
+    w = max(len(r) for r in rows); rows = [r + [""] * (w - len(r)) for r in rows]
+    while w > 1 and not any(r[w - 1] for r in rows): rows = [r[:w - 1] for r in rows]; w -= 1
+    header, body = rows[0], [r for r in rows[1:] if r[0]]
+    return dict(ctx=ctx, header=header, rows=body) if len(header) >= 2 and body else None
+
+
+@functools.lru_cache(maxsize=256)
+def read_struct(path, page=0):
+    """(text, tables) for .txt / .md / .tsv / .xlsx (one sheet per unit) / .docx (paragraphs + native tables)"""
+    p = pathlib.Path(path); s = p.suffix.lower()
+    if s in (".txt", ".md"): return p.read_text(errors="replace"), []
+    if s == ".tsv":
+        t = _rows_to_table(list(csv.reader(p.read_text(errors="replace").splitlines(), delimiter="\t")), p.stem); return "", [t] if t else []
+    if s == ".xlsx":
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True); ws = wb[wb.sheetnames[page]]
+        t = _rows_to_table(list(ws.iter_rows(values_only=True)), f"{p.stem} {ws.title}"); wb.close(); return "", [t] if t else []
+    if s == ".docx":
+        import docx
+        d = docx.Document(path); paras = [x.text for x in d.paragraphs if x.text.strip()]; tables = []
+        for tb in d.tables:   # caption = nearest non-empty paragraph before the table, else the file name
+            from docx.text.paragraph import Paragraph
+            prev = tb._element.getprevious(); ctx = p.stem
+            while prev is not None:
+                if prev.tag.endswith("}p") and Paragraph(prev, d).text.strip(): ctx = Paragraph(prev, d).text.strip(); break
+                prev = prev.getprevious()
+            t = _rows_to_table([[c.text for c in r.cells] for r in tb.rows], ctx)
+            if t: tables.append(t)
+        return "\n".join(paras), tables
+    raise ValueError(f"unsupported format: {path}")
+
+
+def _table_text(tables): return "\n".join(" ".join([t["ctx"]] + t["header"]) + "\n" + "\n".join(" ".join(r) for r in t["rows"]) for t in tables)
 
 
 STOP = set("a an the of in on at to is are was were what which who whom how many much did does do for by with and or from as it its this that".split())
@@ -50,6 +113,9 @@ def profile(u):
     if u["path"].endswith(".csv"):
         lines = [l.split() for l in pathlib.Path(u["path"]).read_text().replace(",", " ").splitlines() if l.strip()]
         imgs = area = draw = 0; csvf = 1
+    elif u["path"].lower().endswith(STRUCT_EXT):
+        text, tabs = read_struct(u["path"], u["page"])
+        lines = [l.split() for l in (text + "\n" + _table_text(tabs)).splitlines() if l.strip()]; imgs = area = draw = 0; csvf = int(bool(tabs))
     else:
         pg = _doc(u["path"])[u["page"]]; lines = lines_from_words(pg.get_text("words")); csvf = 0
         infos = pg.get_image_info(); imgs = len(infos)
@@ -80,8 +146,17 @@ def pdf_tables(pg, words):
                 cells.append(" ".join(words[i][4] for i in sorted(np.where(m)[0], key=lambda i: (round(words[i][1]), words[i][0]))))
             rows.append(cells)
         if len(rows) >= 3 and len(rows[0]) >= 2 and not any(NUM.match(h) for h in rows[0][1:]):
-            out.append((pymupdf.Rect(tb.bbox), rows[0], [r for r in rows[1:] if len(r) == len(rows[0]) and r[0]]))
+            # keep every full-width row that has ANY text. (Before: only rows whose FIRST cell was filled, which silently dropped
+            # rows of real tables where the first column is blank for sub-items, and the dropped words also vanished from the page text.)
+            out.append((pymupdf.Rect(tb.bbox), rows[0], [r for r in rows[1:] if len(r) == len(rows[0]) and any(c.strip() for c in r)]))
     return out
+
+
+def table_retention(words, bb, header, rows):
+    """share of the words inside the table box that survive in the rebuilt table (1.0 = nothing lost)"""
+    inside = collections_counter(w[4] for w in words if bb.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)))
+    got = collections_counter(t for cell in list(header) + [c for r in rows for c in r] for t in cell.split()); tot = sum(inside.values())
+    return 1.0 if tot == 0 else sum(min(v, got[k]) for k, v in inside.items()) / tot
 
 
 def ctx_above(words, bbox):
@@ -98,7 +173,7 @@ def md_chunks(prefix, ctx, header, rows, per=12):
 def row_chunks(prefix, ctx, header, rows, per=8):
     """row-serialised ("Col=value") so every value stays bound to its column; packed `per` rows per chunk so chunk
     length matches the other paths (tiny per-row chunks skew BM25 length normalisation across a mixed index)"""
-    ser = ["; ".join(f"{h}={v}" for h, v in zip(header, r)) for r in rows]
+    ser = ["; ".join(f"{h}={v}" for h, v in zip(header, r) if v.strip()) for r in rows]   # blank cells are left out, not written as "col="
     return [f"{prefix}{ctx} | " + " || ".join(ser[i:i + per]) for i in range(0, len(ser), per)]
 
 
@@ -155,11 +230,20 @@ def extract(u, path):
             else:
                 chunks = row_chunks(prefix, ctx, header, rows); tables = [dict(ctx=ctx, header=header, rows=rows)]; sql_cost_touch(tables)
         return dict(chunks=chunks, tables=tables, sec=time.perf_counter() - t0)
+    if u["path"].lower().endswith(STRUCT_EXT):   # native formats: fast = flattened text, medium = markdown tables, heavy = row-bound chunks + SQL
+        text, tabs = read_struct(u["path"], u["page"]); chunks = [prefix + c for c in chunk_text(text)]
+        if path == "fast": chunks += [prefix + c for c in chunk_text(_table_text(tabs).replace(",", " "))]
+        else:
+            for t in tabs:
+                chunks += md_chunks(prefix, t["ctx"], t["header"], t["rows"]) if path == "medium" else row_chunks(prefix, t["ctx"], t["header"], t["rows"])
+            if path == "heavy" and tabs: tables = [dict(t) for t in tabs]; sql_cost_touch(tables)
+        return dict(chunks=chunks, tables=tables, sec=time.perf_counter() - t0)
     pg = _doc(u["path"])[u["page"]]
     if path == "fast":
         chunks = [prefix + c for c in chunk_text(pg.get_text("text"))]
         return dict(chunks=chunks, tables=[], sec=time.perf_counter() - t0)
     words = pg.get_text("words"); tbs = pdf_tables(pg, words); rest = []
+    if "guard" in OPTS: tbs = [t for t in tbs if table_retention(words, *t) >= GUARD_MIN]   # a table that lost words stays plain text
     for w in words:
         if not any(bb.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)) for bb, _, _ in tbs): rest.append(w)
     text = " ".join(" ".join(l) for l in lines_from_words(rest))

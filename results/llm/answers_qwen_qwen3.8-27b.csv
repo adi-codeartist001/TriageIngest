@@ -1,0 +1,593 @@
+config,qid,kind,question,gold,pred,evidence_retrieved,sql_value,extraction_sec,em,f1,correct,abstain,grounded,faithful,hallucinated
+uniform_heavy,4,text,What budget (in crore) did the Iyer Council approve for Project Vikas-251?,824.8,824.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,7,mixed,How many thousand beneficiaries did the Nair Authority record under Project Sanjeevani-818?,90.6,90.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,8,mixed,How many thousand beneficiaries did the Reddy Committee record under Project Setu-998?,299.6,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,9,mixed,"In Table T1205, what is the Output of Sarsarrawal?",5051.2,5051.2,1.0,5051.2,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,12,text,How many thousand beneficiaries did the Bose Committee record under Project Kavach-608?,760.3,760.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,27,text,What budget (in crore) did the Mehra Committee approve for Project Pragati-928?,653.9,653.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,28,mixed,How many thousand beneficiaries did the Kapoor Council record under Project Nirman-62?,924.9,924.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,29,mixed,How many thousand beneficiaries did the Banerjee Board record under Project Udaan-161?,500.0,500.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,31,table,"In Table T1232, what is the Capacity of Kutriganwal?",5252.6,7595.6,1.0,,165.8076809440081,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_heavy,42,scan_text,What budget (in crore) did the Verma Mission approve for Project Pragati-370?,609.6,609.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,49,table,"In Table T1244, what is the Capacity of Mipabhapur?",3240.1,3240.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,55,mixed,"In Table T1248, what is the Revenue of Kaseginagar?",9856.4,9856.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,57,chart,"In Figure F1251 (Expenditure index by city), what is the value for Mumbai?",17.4,17.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,59,text,How many thousand beneficiaries did the Joshi Commission record under Project Setu-945?,435.9,435.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,68,table,"In Table T1260, what is the Imports of Rapapaganj?",6104.3,6104.3,1.0,6104.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,72,table,"In Table T1266, what is the Enrolment of Labhatriwal?",3071.4,3071.4,1.0,3071.4,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,78,text,What budget (in crore) did the Gupta Foundation approve for Project Jal-222?,221.4,221.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,87,mixed,"In Table T1284, what is the Coverage of Pamuhanagar?",904.0,904.0,0.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,98,text,What budget (in crore) did the Gupta Foundation approve for Project Abhiyan-195?,684.1,684.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,101,chart,"In Figure F1300 (Exports index by city), what is the value for Mumbai?",45.1,45.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,106,scan_table,"In Table T1301, what is the Utilisation of Sarnihapur?",6273.8,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,116,scan_text,What budget (in crore) did the Joshi Commission approve for Project Vikas-850?,156.2,156.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,121,table,"In Table T1309, what is the Exports of Orajowal?",8692.9,8692.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,123,text,What budget (in crore) did the Sinha Mission approve for Project Abhiyan-486?,919.5,919.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,127,table,"In Table T1310, what is the Output of Shanagnagar?",5370.3,5370.3,1.0,5370.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,129,table,"In Table T1311, what is the Capacity of Kusargarh?",3742.8,3742.8,1.0,4861.8,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,134,text,What budget (in crore) did the Das Authority approve for Project Nirman-580?,173.3,173.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,136,text,How many thousand beneficiaries did the Banerjee Commission record under Project Aarogya-938?,403.1,403.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,139,text,How many thousand beneficiaries did the Khanna Mission record under Project Tarang-796?,473.5,473.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,145,chart,"In Figure F1327 (Yield index by city), what is the value for Kochi?",19.4,19.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,152,text,How many thousand beneficiaries did the Tiwari Committee record under Project Samarth-30?,804.1,804.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,163,text,What budget (in crore) did the Nair Commission approve for Project Jal-645?,934.5,934.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,168,table,"In Table T1356, what is the Yield of Devvannaggarh?",4633.1,4633.1,1.0,4633.1,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,172,text,What budget (in crore) did the Bose Committee approve for Project Disha-797?,218.1,218.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,177,text,How many thousand beneficiaries did the Desai Authority record under Project Suraksha-451?,12.0,12.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,185,text,How many thousand beneficiaries did the Khanna Trust record under Project Gyan-292?,257.3,257.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,197,text,What budget (in crore) did the Kulkarni Authority approve for Project Sanjeevani-65?,419.5,419.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,199,text,How many thousand beneficiaries did the Menon Mission record under Project Aarogya-430?,61.7,61.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,206,text,How many thousand beneficiaries did the Yadav Mission record under Project Samarth-547?,735.2,735.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,215,chart,"In Figure F1371 (Savings index by city), what is the value for Indore?",63.6,63.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,225,text,What budget (in crore) did the Saxena Mission approve for Project Setu-944?,884.2,884.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,241,scan_text,How many thousand beneficiaries did the Gupta Committee record under Project Disha-874?,153.8,153.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,260,text,How many thousand beneficiaries did the Kulkarni Board record under Project Sanjeevani-325?,34.0,34.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,261,scan_table,"In Table T1405, what is the Rainfall of Latrinagar?",4505.2,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,264,mixed,How many thousand beneficiaries did the Saxena Authority record under Project Tarang-468?,549.0,549.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,269,text,How many thousand beneficiaries did the Saxena Trust record under Project Gyan-890?,251.4,251.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,280,text,How many thousand beneficiaries did the Kulkarni Foundation record under Project Jal-275?,750.6,750.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,282,table,"In Table T1427, what is the Expenditure of Kuvannagar?",844.5,844.5,1.0,588.0,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,288,table,"In Table T1433, what is the Capacity of Seoradevnagar?",4904.4,4904.4,1.0,4904.4,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,290,text,What budget (in crore) did the Sinha Committee approve for Project Aarogya-907?,250.0,250.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,297,text,What budget (in crore) did the Kulkarni Authority approve for Project Abhiyan-564?,945.7,945.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,302,chart,"In Figure F1448 (Revenue index by city), what is the value for Kolkata?",80.1,80.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,303,text,What budget (in crore) did the Desai Trust approve for Project Disha-926?,293.2,293.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,312,mixed,"In Table T1459, what is the Expenditure of Shashajoabad?",2807.2,2807.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,323,mixed,What budget (in crore) did the Menon Foundation approve for Project Harit-317?,806.3,806.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,325,scan_text,What budget (in crore) did the Reddy Foundation approve for Project Nirman-376?,145.0,145.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,335,scan_text,How many thousand beneficiaries did the Yadav Trust record under Project Gyan-717?,645.7,645.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,336,scan_text,What budget (in crore) did the Menon Board approve for Project Gyan-903?,503.6,503.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,342,scan_text,How many thousand beneficiaries did the Bose Board record under Project Aarogya-217?,924.5,924.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,352,scan_table,"In Table T1491, what is the Exports of Kajomugarh?",3669.2,3669.2,1.0,3669.2,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,371,chart,"In Figure F1506 (Revenue index by city), what is the value for Bhopal?",70.4,70.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,375,mixed,"In Table T1512, what is the Output of Tigiwal?",113.8,1609.3,0.0,1609.3,165.8076809440081,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_heavy,391,table,"In Table T1531, what is the Coverage of Kunitrinagar?",1173.2,1173.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,393,text,How many thousand beneficiaries did the Kapoor Trust record under Project Abhiyan-146?,743.2,743.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,398,scan_text,How many thousand beneficiaries did the Desai Foundation record under Project Abhiyan-704?,603.4,603.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,406,chart,"In Figure F1548 (Expenditure index by city), what is the value for Bhopal?",13.8,13.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,410,mixed,How many thousand beneficiaries did the Kulkarni Commission record under Project Nirman-9?,836.9,836.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,416,text,What budget (in crore) did the Pillai Trust approve for Project Nirman-569?,762.2,762.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,426,table,"In Table T1565, what is the Yield of Semiabad?",3178.1,3178.1,0.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,427,scan_text,How many thousand beneficiaries did the Rao Committee record under Project Tarang-624?,613.6,613.6,0.0,,165.8076809440081,1.0,1.0,1.0,0.0,0.0,0.0,1.0
+uniform_heavy,439,text,What budget (in crore) did the Tiwari Authority approve for Project Vikas-882?,137.9,137.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,453,text,What budget (in crore) did the Gupta Council approve for Project Udaan-540?,172.0,172.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,461,table,"In Table T1591, what is the Yield of Vanmunagar?",6097.1,6097.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,467,table,"In Table T1598, what is the Coverage of Halamiabad?",2102.4,2102.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,468,chart,"In Figure F1600 (Output index by city), what is the value for Kochi?",11.6,11.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,476,text,What budget (in crore) did the Nair Mission approve for Project Abhiyan-641?,107.4,107.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,479,scan_text,What budget (in crore) did the Tiwari Commission approve for Project Vikas-614?,223.6,223.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,483,table,"In Table T1608, what is the Savings of Ladhavanpur?",9896.2,9896.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,492,scan_text,What budget (in crore) did the Verma Trust approve for Project Suraksha-781?,679.0,679.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,497,text,How many thousand beneficiaries did the Desai Committee record under Project Nirman-684?,954.2,954.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,517,scan_text,How many thousand beneficiaries did the Tiwari Mission record under Project Harit-610?,293.0,293.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,520,scan_table,"In Table T1622, what is the Revenue of Kudevmiwal?",7554.1,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,521,scan_table,"In Table T1622, what is the Coverage of Kadevgarh?",7527.6,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,522,table,"In Table T1625, what is the Output of Hadevwal?",182.3,182.3,1.0,182.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,547,scan_text,How many thousand beneficiaries did the Gupta Council record under Project Sanjeevani-347?,74.7,74.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,552,table,"In Table T1656, what is the Output of Musargarh?",8949.9,8949.9,1.0,8949.9,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,558,scan_text,How many thousand beneficiaries did the Das Board record under Project Samarth-342?,376.4,376.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,564,chart,"In Figure F1665 (Coverage index by city), what is the value for Jaipur?",15.6,15.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,565,text,How many thousand beneficiaries did the Gupta Commission record under Project Gyan-924?,341.3,341.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,571,table,"In Table T1668, what is the Output of Nagmugannagar?",7831.0,7831.0,1.0,7831.0,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,573,text,How many thousand beneficiaries did the Khanna Committee record under Project Vikas-309?,173.9,173.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,576,text,What budget (in crore) did the Khanna Authority approve for Project Disha-393?,199.8,199.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,585,text,What budget (in crore) did the Rao Council approve for Project Tarang-769?,11.0,11.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,588,text,How many thousand beneficiaries did the Khanna Authority record under Project Samarth-389?,188.2,188.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,589,text,How many thousand beneficiaries did the Nair Mission record under Project Samarth-527?,67.7,67.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,592,text,What budget (in crore) did the Malhotra Mission approve for Project Samarth-542?,291.7,291.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,607,text,What budget (in crore) did the Chopra Committee approve for Project Jal-145?,901.0,901.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,611,chart,"In Figure F1689 (Expenditure index by city), what is the value for Kolkata?",38.3,38.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,615,mixed,What budget (in crore) did the Desai Authority approve for Project Abhiyan-889?,490.2,490.2,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,622,mixed,How many thousand beneficiaries did the Yadav Board record under Project Abhiyan-804?,104.5,104.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,646,text,What budget (in crore) did the Nair Committee approve for Project Samarth-226?,907.7,907.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,655,scan_text,How many thousand beneficiaries did the Pillai Mission record under Project Aarogya-955?,788.8,788.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,659,text,What budget (in crore) did the Reddy Council approve for Project Sanjeevani-416?,867.1,867.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,665,text,How many thousand beneficiaries did the Kapoor Board record under Project Vikas-954?,951.3,951.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,667,text,What budget (in crore) did the Sethi Foundation approve for Project Vikas-302?,982.4,982.4,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,669,table,"In Table T1712, what is the Revenue of Orakadhanagar?",6207.6,6207.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,670,table,"In Table T1712, what is the Rainfall of Kunagpur?",4621.3,4621.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,674,text,How many thousand beneficiaries did the Reddy Commission record under Project Aarogya-256?,174.7,174.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,682,text,How many thousand beneficiaries did the Nair Board record under Project Abhiyan-900?,929.5,929.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,684,text,What budget (in crore) did the Khanna Council approve for Project Disha-389?,15.1,15.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,685,text,What budget (in crore) did the Malhotra Council approve for Project Sanjeevani-437?,218.3,218.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,689,text,How many thousand beneficiaries did the Bose Council record under Project Udaan-923?,178.1,178.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,692,text,How many thousand beneficiaries did the Tiwari Authority record under Project Tarang-409?,342.6,342.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,699,text,What budget (in crore) did the Desai Commission approve for Project Vikas-131?,418.3,418.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,702,text,How many thousand beneficiaries did the Kapoor Foundation record under Project Suraksha-565?,243.7,243.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,704,text,How many thousand beneficiaries did the Kulkarni Council record under Project Disha-4?,71.7,71.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,708,text,What budget (in crore) did the Gupta Trust approve for Project Sanjeevani-772?,395.7,395.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,712,text,What budget (in crore) did the Kapoor Council approve for Project Pragati-673?,895.7,895.7,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,714,text,How many thousand beneficiaries did the Pillai Commission record under Project Samarth-538?,450.5,450.5,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,719,text,What budget (in crore) did the Sethi Authority approve for Project Gyan-420?,139.8,139.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,720,text,What budget (in crore) did the Chopra Committee approve for Project Aarogya-160?,700.1,700.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,731,scan_text,How many thousand beneficiaries did the Nair Council record under Project Disha-458?,746.8,746.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,735,scan_table,"In Table T1729, what is the Savings of Trinagdhapur?",465.9,465.9,1.0,465.9,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,736,scan_table,"In Table T1729, what is the Output of Semuwal?",6875.4,6875.4,1.0,6875.4,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,741,chart,"In Figure F1738 (Utilisation index by city), what is the value for Delhi?",55.3,55.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,747,table,"In Table T1747, what is the Rainfall of Shapaganj?",6580.3,6580.3,1.0,6580.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,749,text,What budget (in crore) did the Chopra Board approve for Project Sanjeevani-51?,350.0,350.0,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,775,text,How many thousand beneficiaries did the Chopra Trust record under Project Tarang-399?,976.1,976.1,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,782,scan_table,"In Table T1790, what is the Exports of Sarbhanagar?",1744.1,NOT FOUND,0.0,,165.8076809440081,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_heavy,795,scan_text,How many thousand beneficiaries did the Pillai Trust record under Project Tarang-6?,344.8,344.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,800,scan_text,What budget (in crore) did the Mehra Foundation approve for Project Disha-980?,749.6,749.6,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,803,table,"In Table T1808, what is the Expenditure of Nagsarpagarh?",40.3,40.3,0.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,812,table,"In Table T1814, what is the Enrolment of Sarkaganj?",94.7,94.7,1.0,94.7,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,817,table,"In Table T1828, what is the Imports of Kushaganj?",3572.3,8030.7,1.0,,165.8076809440081,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_heavy,825,table,"In Table T1843, what is the Imports of Shasarrawal?",4266.7,4266.7,1.0,4266.7,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,834,table,"In Table T1855, what is the Exports of Triradhawal?",9518.9,9518.9,1.0,9518.9,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,840,mixed,"In Table T1857, what is the Savings of Dhanagtigarh?",5576.3,5576.3,1.0,5576.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,850,chart,"In Figure F1867 (Savings index by city), what is the value for Kolkata?",91.8,91.8,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,856,table,"In Table T1877, what is the Capacity of Bhanagvangarh?",3511.4,2175.5,1.0,,165.8076809440081,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_heavy,860,scan_table,"In Table T1886, what is the Imports of Devhawal?",7070.0,7070.0,1.0,7070.0,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,866,text,What budget (in crore) did the Kapoor Council approve for Project Gyan-594?,153.9,153.9,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,867,text,How many thousand beneficiaries did the Menon Council record under Project Samarth-67?,748.3,748.3,1.0,,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,868,table,"In Table T1897, what is the Exports of Raoraganganj?",6193.8,6193.8,1.0,6193.8,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,869,table,"In Table T1897, what is the Capacity of Mitigarh?",443.3,443.3,1.0,443.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,875,csv,"In dataset T1901, what is the Yield of Jodevmiwal?",3332.3,3332.3,1.0,3332.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,884,csv,"In dataset T1912, what is the Savings of Dhaganabad?",3445.0,3445.0,1.0,3445.0,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,889,csv,"In dataset T1913, what is the Savings of Gannagdevganj?",9946.3,9946.3,1.0,9946.3,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_heavy,897,csv,"In dataset T1921, what is the Utilisation of Gisarnagwal?",9413.5,9413.5,1.0,9413.5,165.8076809440081,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,4,text,What budget (in crore) did the Iyer Council approve for Project Vikas-251?,824.8,824.8,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,7,mixed,How many thousand beneficiaries did the Nair Authority record under Project Sanjeevani-818?,90.6,90.6,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,8,mixed,How many thousand beneficiaries did the Reddy Committee record under Project Setu-998?,299.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,9,mixed,"In Table T1205, what is the Output of Sarsarrawal?",5051.2,5051.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,12,text,How many thousand beneficiaries did the Bose Committee record under Project Kavach-608?,760.3,760.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,27,text,What budget (in crore) did the Mehra Committee approve for Project Pragati-928?,653.9,653.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,28,mixed,How many thousand beneficiaries did the Kapoor Council record under Project Nirman-62?,924.9,924.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,29,mixed,How many thousand beneficiaries did the Banerjee Board record under Project Udaan-161?,500.0,500.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,31,table,"In Table T1232, what is the Capacity of Kutriganwal?",5252.6,7595.6,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,42,scan_text,What budget (in crore) did the Verma Mission approve for Project Pragati-370?,609.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,49,table,"In Table T1244, what is the Capacity of Mipabhapur?",3240.1,3240.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,55,mixed,"In Table T1248, what is the Revenue of Kaseginagar?",9856.4,9856.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,57,chart,"In Figure F1251 (Expenditure index by city), what is the value for Mumbai?",17.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,59,text,How many thousand beneficiaries did the Joshi Commission record under Project Setu-945?,435.9,435.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,68,table,"In Table T1260, what is the Imports of Rapapaganj?",6104.3,6104.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,72,table,"In Table T1266, what is the Enrolment of Labhatriwal?",3071.4,3071.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,78,text,What budget (in crore) did the Gupta Foundation approve for Project Jal-222?,221.4,221.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,87,mixed,"In Table T1284, what is the Coverage of Pamuhanagar?",904.0,904.0,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,98,text,What budget (in crore) did the Gupta Foundation approve for Project Abhiyan-195?,684.1,684.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,101,chart,"In Figure F1300 (Exports index by city), what is the value for Mumbai?",45.1,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,106,scan_table,"In Table T1301, what is the Utilisation of Sarnihapur?",6273.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,116,scan_text,What budget (in crore) did the Joshi Commission approve for Project Vikas-850?,156.2,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,121,table,"In Table T1309, what is the Exports of Orajowal?",8692.9,8692.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,123,text,What budget (in crore) did the Sinha Mission approve for Project Abhiyan-486?,919.5,919.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,127,table,"In Table T1310, what is the Output of Shanagnagar?",5370.3,5370.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,129,table,"In Table T1311, what is the Capacity of Kusargarh?",3742.8,3742.8,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,134,text,What budget (in crore) did the Das Authority approve for Project Nirman-580?,173.3,173.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,136,text,How many thousand beneficiaries did the Banerjee Commission record under Project Aarogya-938?,403.1,403.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,139,text,How many thousand beneficiaries did the Khanna Mission record under Project Tarang-796?,473.5,473.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,145,chart,"In Figure F1327 (Yield index by city), what is the value for Kochi?",19.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,152,text,How many thousand beneficiaries did the Tiwari Committee record under Project Samarth-30?,804.1,804.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,163,text,What budget (in crore) did the Nair Commission approve for Project Jal-645?,934.5,934.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,168,table,"In Table T1356, what is the Yield of Devvannaggarh?",4633.1,4633.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,172,text,What budget (in crore) did the Bose Committee approve for Project Disha-797?,218.1,218.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,177,text,How many thousand beneficiaries did the Desai Authority record under Project Suraksha-451?,12.0,12.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,185,text,How many thousand beneficiaries did the Khanna Trust record under Project Gyan-292?,257.3,257.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,197,text,What budget (in crore) did the Kulkarni Authority approve for Project Sanjeevani-65?,419.5,419.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,199,text,How many thousand beneficiaries did the Menon Mission record under Project Aarogya-430?,61.7,61.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,206,text,How many thousand beneficiaries did the Yadav Mission record under Project Samarth-547?,735.2,735.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,215,chart,"In Figure F1371 (Savings index by city), what is the value for Indore?",63.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,225,text,What budget (in crore) did the Saxena Mission approve for Project Setu-944?,884.2,884.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,241,scan_text,How many thousand beneficiaries did the Gupta Committee record under Project Disha-874?,153.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,260,text,How many thousand beneficiaries did the Kulkarni Board record under Project Sanjeevani-325?,34.0,34.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,261,scan_table,"In Table T1405, what is the Rainfall of Latrinagar?",4505.2,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,264,mixed,How many thousand beneficiaries did the Saxena Authority record under Project Tarang-468?,549.0,549.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,269,text,How many thousand beneficiaries did the Saxena Trust record under Project Gyan-890?,251.4,251.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,280,text,How many thousand beneficiaries did the Kulkarni Foundation record under Project Jal-275?,750.6,750.6,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,282,table,"In Table T1427, what is the Expenditure of Kuvannagar?",844.5,844.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,288,table,"In Table T1433, what is the Capacity of Seoradevnagar?",4904.4,4904.4,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,290,text,What budget (in crore) did the Sinha Committee approve for Project Aarogya-907?,250.0,250.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,297,text,What budget (in crore) did the Kulkarni Authority approve for Project Abhiyan-564?,945.7,945.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,302,chart,"In Figure F1448 (Revenue index by city), what is the value for Kolkata?",80.1,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,303,text,What budget (in crore) did the Desai Trust approve for Project Disha-926?,293.2,293.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,312,mixed,"In Table T1459, what is the Expenditure of Shashajoabad?",2807.2,2807.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,323,mixed,What budget (in crore) did the Menon Foundation approve for Project Harit-317?,806.3,806.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,325,scan_text,What budget (in crore) did the Reddy Foundation approve for Project Nirman-376?,145.0,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,335,scan_text,How many thousand beneficiaries did the Yadav Trust record under Project Gyan-717?,645.7,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,336,scan_text,What budget (in crore) did the Menon Board approve for Project Gyan-903?,503.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,342,scan_text,How many thousand beneficiaries did the Bose Board record under Project Aarogya-217?,924.5,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,352,scan_table,"In Table T1491, what is the Exports of Kajomugarh?",3669.2,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,371,chart,"In Figure F1506 (Revenue index by city), what is the value for Bhopal?",70.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,375,mixed,"In Table T1512, what is the Output of Tigiwal?",113.8,113.8,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,391,table,"In Table T1531, what is the Coverage of Kunitrinagar?",1173.2,1173.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,393,text,How many thousand beneficiaries did the Kapoor Trust record under Project Abhiyan-146?,743.2,743.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,398,scan_text,How many thousand beneficiaries did the Desai Foundation record under Project Abhiyan-704?,603.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,406,chart,"In Figure F1548 (Expenditure index by city), what is the value for Bhopal?",13.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,410,mixed,How many thousand beneficiaries did the Kulkarni Commission record under Project Nirman-9?,836.9,836.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,416,text,What budget (in crore) did the Pillai Trust approve for Project Nirman-569?,762.2,762.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,426,table,"In Table T1565, what is the Yield of Semiabad?",3178.1,3178.1,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,427,scan_text,How many thousand beneficiaries did the Rao Committee record under Project Tarang-624?,613.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,439,text,What budget (in crore) did the Tiwari Authority approve for Project Vikas-882?,137.9,137.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,453,text,What budget (in crore) did the Gupta Council approve for Project Udaan-540?,172.0,172.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,461,table,"In Table T1591, what is the Yield of Vanmunagar?",6097.1,6097.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,467,table,"In Table T1598, what is the Coverage of Halamiabad?",2102.4,2102.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,468,chart,"In Figure F1600 (Output index by city), what is the value for Kochi?",11.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,476,text,What budget (in crore) did the Nair Mission approve for Project Abhiyan-641?,107.4,107.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,479,scan_text,What budget (in crore) did the Tiwari Commission approve for Project Vikas-614?,223.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,483,table,"In Table T1608, what is the Savings of Ladhavanpur?",9896.2,9896.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,492,scan_text,What budget (in crore) did the Verma Trust approve for Project Suraksha-781?,679.0,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,497,text,How many thousand beneficiaries did the Desai Committee record under Project Nirman-684?,954.2,954.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,517,scan_text,How many thousand beneficiaries did the Tiwari Mission record under Project Harit-610?,293.0,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,520,scan_table,"In Table T1622, what is the Revenue of Kudevmiwal?",7554.1,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,521,scan_table,"In Table T1622, what is the Coverage of Kadevgarh?",7527.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,522,table,"In Table T1625, what is the Output of Hadevwal?",182.3,182.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,547,scan_text,How many thousand beneficiaries did the Gupta Council record under Project Sanjeevani-347?,74.7,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,552,table,"In Table T1656, what is the Output of Musargarh?",8949.9,776.4,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,558,scan_text,How many thousand beneficiaries did the Das Board record under Project Samarth-342?,376.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,564,chart,"In Figure F1665 (Coverage index by city), what is the value for Jaipur?",15.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,565,text,How many thousand beneficiaries did the Gupta Commission record under Project Gyan-924?,341.3,341.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,571,table,"In Table T1668, what is the Output of Nagmugannagar?",7831.0,413.8,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,573,text,How many thousand beneficiaries did the Khanna Committee record under Project Vikas-309?,173.9,173.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,576,text,What budget (in crore) did the Khanna Authority approve for Project Disha-393?,199.8,199.8,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,585,text,What budget (in crore) did the Rao Council approve for Project Tarang-769?,11.0,11.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,588,text,How many thousand beneficiaries did the Khanna Authority record under Project Samarth-389?,188.2,188.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,589,text,How many thousand beneficiaries did the Nair Mission record under Project Samarth-527?,67.7,67.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,592,text,What budget (in crore) did the Malhotra Mission approve for Project Samarth-542?,291.7,291.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,607,text,What budget (in crore) did the Chopra Committee approve for Project Jal-145?,901.0,901.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,611,chart,"In Figure F1689 (Expenditure index by city), what is the value for Kolkata?",38.3,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,615,mixed,What budget (in crore) did the Desai Authority approve for Project Abhiyan-889?,490.2,490.2,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,622,mixed,How many thousand beneficiaries did the Yadav Board record under Project Abhiyan-804?,104.5,104.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,646,text,What budget (in crore) did the Nair Committee approve for Project Samarth-226?,907.7,907.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,655,scan_text,How many thousand beneficiaries did the Pillai Mission record under Project Aarogya-955?,788.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,659,text,What budget (in crore) did the Reddy Council approve for Project Sanjeevani-416?,867.1,867.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,665,text,How many thousand beneficiaries did the Kapoor Board record under Project Vikas-954?,951.3,951.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,667,text,What budget (in crore) did the Sethi Foundation approve for Project Vikas-302?,982.4,982.4,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,669,table,"In Table T1712, what is the Revenue of Orakadhanagar?",6207.6,6207.6,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,670,table,"In Table T1712, what is the Rainfall of Kunagpur?",4621.3,4621.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,674,text,How many thousand beneficiaries did the Reddy Commission record under Project Aarogya-256?,174.7,174.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,682,text,How many thousand beneficiaries did the Nair Board record under Project Abhiyan-900?,929.5,929.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,684,text,What budget (in crore) did the Khanna Council approve for Project Disha-389?,15.1,15.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,685,text,What budget (in crore) did the Malhotra Council approve for Project Sanjeevani-437?,218.3,218.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,689,text,How many thousand beneficiaries did the Bose Council record under Project Udaan-923?,178.1,178.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,692,text,How many thousand beneficiaries did the Tiwari Authority record under Project Tarang-409?,342.6,342.6,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,699,text,What budget (in crore) did the Desai Commission approve for Project Vikas-131?,418.3,418.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,702,text,How many thousand beneficiaries did the Kapoor Foundation record under Project Suraksha-565?,243.7,243.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,704,text,How many thousand beneficiaries did the Kulkarni Council record under Project Disha-4?,71.7,71.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,708,text,What budget (in crore) did the Gupta Trust approve for Project Sanjeevani-772?,395.7,395.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,712,text,What budget (in crore) did the Kapoor Council approve for Project Pragati-673?,895.7,895.7,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,714,text,How many thousand beneficiaries did the Pillai Commission record under Project Samarth-538?,450.5,450.5,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,719,text,What budget (in crore) did the Sethi Authority approve for Project Gyan-420?,139.8,139.8,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,720,text,What budget (in crore) did the Chopra Committee approve for Project Aarogya-160?,700.1,700.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,731,scan_text,How many thousand beneficiaries did the Nair Council record under Project Disha-458?,746.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,735,scan_table,"In Table T1729, what is the Savings of Trinagdhapur?",465.9,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,736,scan_table,"In Table T1729, what is the Output of Semuwal?",6875.4,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,741,chart,"In Figure F1738 (Utilisation index by city), what is the value for Delhi?",55.3,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,747,table,"In Table T1747, what is the Rainfall of Shapaganj?",6580.3,6580.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,749,text,What budget (in crore) did the Chopra Board approve for Project Sanjeevani-51?,350.0,350.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,775,text,How many thousand beneficiaries did the Chopra Trust record under Project Tarang-399?,976.1,976.1,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,782,scan_table,"In Table T1790, what is the Exports of Sarbhanagar?",1744.1,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,795,scan_text,How many thousand beneficiaries did the Pillai Trust record under Project Tarang-6?,344.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,800,scan_text,What budget (in crore) did the Mehra Foundation approve for Project Disha-980?,749.6,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,803,table,"In Table T1808, what is the Expenditure of Nagsarpagarh?",40.3,5487.6,0.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,812,table,"In Table T1814, what is the Enrolment of Sarkaganj?",94.7,3172.8,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,817,table,"In Table T1828, what is the Imports of Kushaganj?",3572.3,8030.7,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,825,table,"In Table T1843, what is the Imports of Shasarrawal?",4266.7,5739.2,0.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,834,table,"In Table T1855, what is the Exports of Triradhawal?",9518.9,9518.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,840,mixed,"In Table T1857, what is the Savings of Dhanagtigarh?",5576.3,5576.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,850,chart,"In Figure F1867 (Savings index by city), what is the value for Kolkata?",91.8,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,856,table,"In Table T1877, what is the Capacity of Bhanagvangarh?",3511.4,2175.5,1.0,,0.17999200599024334,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+uniform_fast,860,scan_table,"In Table T1886, what is the Imports of Devhawal?",7070.0,NOT FOUND,0.0,,0.17999200599024334,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+uniform_fast,866,text,What budget (in crore) did the Kapoor Council approve for Project Gyan-594?,153.9,153.9,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,867,text,How many thousand beneficiaries did the Menon Council record under Project Samarth-67?,748.3,748.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,868,table,"In Table T1897, what is the Exports of Raoraganganj?",6193.8,6193.8,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,869,table,"In Table T1897, what is the Capacity of Mitigarh?",443.3,443.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,875,csv,"In dataset T1901, what is the Yield of Jodevmiwal?",3332.3,3332.3,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,884,csv,"In dataset T1912, what is the Savings of Dhaganabad?",3445.0,3445.0,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,889,csv,"In dataset T1913, what is the Savings of Gannagdevganj?",9946.3,9946.3,1.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+uniform_fast,897,csv,"In dataset T1921, what is the Utilisation of Gisarnagwal?",9413.5,9413.5,0.0,,0.17999200599024334,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,4,text,What budget (in crore) did the Iyer Council approve for Project Vikas-251?,824.8,824.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,7,mixed,How many thousand beneficiaries did the Nair Authority record under Project Sanjeevani-818?,90.6,90.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,8,mixed,How many thousand beneficiaries did the Reddy Committee record under Project Setu-998?,299.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,9,mixed,"In Table T1205, what is the Output of Sarsarrawal?",5051.2,5051.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,12,text,How many thousand beneficiaries did the Bose Committee record under Project Kavach-608?,760.3,760.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,27,text,What budget (in crore) did the Mehra Committee approve for Project Pragati-928?,653.9,653.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,28,mixed,How many thousand beneficiaries did the Kapoor Council record under Project Nirman-62?,924.9,924.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,29,mixed,How many thousand beneficiaries did the Banerjee Board record under Project Udaan-161?,500.0,500.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,31,table,"In Table T1232, what is the Capacity of Kutriganwal?",5252.6,7595.6,1.0,,42.010155425996345,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@30,42,scan_text,What budget (in crore) did the Verma Mission approve for Project Pragati-370?,609.6,609.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,49,table,"In Table T1244, what is the Capacity of Mipabhapur?",3240.1,3240.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,55,mixed,"In Table T1248, what is the Revenue of Kaseginagar?",9856.4,9856.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,57,chart,"In Figure F1251 (Expenditure index by city), what is the value for Mumbai?",17.4,17.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,59,text,How many thousand beneficiaries did the Joshi Commission record under Project Setu-945?,435.9,435.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,68,table,"In Table T1260, what is the Imports of Rapapaganj?",6104.3,6104.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,72,table,"In Table T1266, what is the Enrolment of Labhatriwal?",3071.4,3071.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,78,text,What budget (in crore) did the Gupta Foundation approve for Project Jal-222?,221.4,221.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,87,mixed,"In Table T1284, what is the Coverage of Pamuhanagar?",904.0,904.0,0.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,98,text,What budget (in crore) did the Gupta Foundation approve for Project Abhiyan-195?,684.1,684.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,101,chart,"In Figure F1300 (Exports index by city), what is the value for Mumbai?",45.1,45.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,106,scan_table,"In Table T1301, what is the Utilisation of Sarnihapur?",6273.8,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,116,scan_text,What budget (in crore) did the Joshi Commission approve for Project Vikas-850?,156.2,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,121,table,"In Table T1309, what is the Exports of Orajowal?",8692.9,8692.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,123,text,What budget (in crore) did the Sinha Mission approve for Project Abhiyan-486?,919.5,919.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,127,table,"In Table T1310, what is the Output of Shanagnagar?",5370.3,5370.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,129,table,"In Table T1311, what is the Capacity of Kusargarh?",3742.8,3742.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,134,text,What budget (in crore) did the Das Authority approve for Project Nirman-580?,173.3,173.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,136,text,How many thousand beneficiaries did the Banerjee Commission record under Project Aarogya-938?,403.1,403.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,139,text,How many thousand beneficiaries did the Khanna Mission record under Project Tarang-796?,473.5,473.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,145,chart,"In Figure F1327 (Yield index by city), what is the value for Kochi?",19.4,19.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,152,text,How many thousand beneficiaries did the Tiwari Committee record under Project Samarth-30?,804.1,804.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,163,text,What budget (in crore) did the Nair Commission approve for Project Jal-645?,934.5,934.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,168,table,"In Table T1356, what is the Yield of Devvannaggarh?",4633.1,4633.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,172,text,What budget (in crore) did the Bose Committee approve for Project Disha-797?,218.1,218.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,177,text,How many thousand beneficiaries did the Desai Authority record under Project Suraksha-451?,12.0,12.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,185,text,How many thousand beneficiaries did the Khanna Trust record under Project Gyan-292?,257.3,257.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,197,text,What budget (in crore) did the Kulkarni Authority approve for Project Sanjeevani-65?,419.5,419.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,199,text,How many thousand beneficiaries did the Menon Mission record under Project Aarogya-430?,61.7,61.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,206,text,How many thousand beneficiaries did the Yadav Mission record under Project Samarth-547?,735.2,735.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,215,chart,"In Figure F1371 (Savings index by city), what is the value for Indore?",63.6,63.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,225,text,What budget (in crore) did the Saxena Mission approve for Project Setu-944?,884.2,884.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,241,scan_text,How many thousand beneficiaries did the Gupta Committee record under Project Disha-874?,153.8,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,260,text,How many thousand beneficiaries did the Kulkarni Board record under Project Sanjeevani-325?,34.0,34.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,261,scan_table,"In Table T1405, what is the Rainfall of Latrinagar?",4505.2,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,264,mixed,How many thousand beneficiaries did the Saxena Authority record under Project Tarang-468?,549.0,549.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,269,text,How many thousand beneficiaries did the Saxena Trust record under Project Gyan-890?,251.4,251.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,280,text,How many thousand beneficiaries did the Kulkarni Foundation record under Project Jal-275?,750.6,750.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,282,table,"In Table T1427, what is the Expenditure of Kuvannagar?",844.5,844.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,288,table,"In Table T1433, what is the Capacity of Seoradevnagar?",4904.4,4904.4,1.0,4904.4,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,290,text,What budget (in crore) did the Sinha Committee approve for Project Aarogya-907?,250.0,250.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,297,text,What budget (in crore) did the Kulkarni Authority approve for Project Abhiyan-564?,945.7,945.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,302,chart,"In Figure F1448 (Revenue index by city), what is the value for Kolkata?",80.1,80.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,303,text,What budget (in crore) did the Desai Trust approve for Project Disha-926?,293.2,293.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,312,mixed,"In Table T1459, what is the Expenditure of Shashajoabad?",2807.2,2807.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,323,mixed,What budget (in crore) did the Menon Foundation approve for Project Harit-317?,806.3,806.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,325,scan_text,What budget (in crore) did the Reddy Foundation approve for Project Nirman-376?,145.0,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,335,scan_text,How many thousand beneficiaries did the Yadav Trust record under Project Gyan-717?,645.7,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,336,scan_text,What budget (in crore) did the Menon Board approve for Project Gyan-903?,503.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,342,scan_text,How many thousand beneficiaries did the Bose Board record under Project Aarogya-217?,924.5,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,352,scan_table,"In Table T1491, what is the Exports of Kajomugarh?",3669.2,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,371,chart,"In Figure F1506 (Revenue index by city), what is the value for Bhopal?",70.4,70.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,375,mixed,"In Table T1512, what is the Output of Tigiwal?",113.8,113.8,0.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,391,table,"In Table T1531, what is the Coverage of Kunitrinagar?",1173.2,1173.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,393,text,How many thousand beneficiaries did the Kapoor Trust record under Project Abhiyan-146?,743.2,743.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,398,scan_text,How many thousand beneficiaries did the Desai Foundation record under Project Abhiyan-704?,603.4,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,406,chart,"In Figure F1548 (Expenditure index by city), what is the value for Bhopal?",13.8,13.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,410,mixed,How many thousand beneficiaries did the Kulkarni Commission record under Project Nirman-9?,836.9,836.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,416,text,What budget (in crore) did the Pillai Trust approve for Project Nirman-569?,762.2,762.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,426,table,"In Table T1565, what is the Yield of Semiabad?",3178.1,3178.1,0.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,427,scan_text,How many thousand beneficiaries did the Rao Committee record under Project Tarang-624?,613.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,439,text,What budget (in crore) did the Tiwari Authority approve for Project Vikas-882?,137.9,137.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,453,text,What budget (in crore) did the Gupta Council approve for Project Udaan-540?,172.0,172.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,461,table,"In Table T1591, what is the Yield of Vanmunagar?",6097.1,6097.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,467,table,"In Table T1598, what is the Coverage of Halamiabad?",2102.4,2102.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,468,chart,"In Figure F1600 (Output index by city), what is the value for Kochi?",11.6,11.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,476,text,What budget (in crore) did the Nair Mission approve for Project Abhiyan-641?,107.4,107.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,479,scan_text,What budget (in crore) did the Tiwari Commission approve for Project Vikas-614?,223.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,483,table,"In Table T1608, what is the Savings of Ladhavanpur?",9896.2,9896.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,492,scan_text,What budget (in crore) did the Verma Trust approve for Project Suraksha-781?,679.0,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,497,text,How many thousand beneficiaries did the Desai Committee record under Project Nirman-684?,954.2,954.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,517,scan_text,How many thousand beneficiaries did the Tiwari Mission record under Project Harit-610?,293.0,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,520,scan_table,"In Table T1622, what is the Revenue of Kudevmiwal?",7554.1,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,521,scan_table,"In Table T1622, what is the Coverage of Kadevgarh?",7527.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,522,table,"In Table T1625, what is the Output of Hadevwal?",182.3,182.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,547,scan_text,How many thousand beneficiaries did the Gupta Council record under Project Sanjeevani-347?,74.7,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,552,table,"In Table T1656, what is the Output of Musargarh?",8949.9,8949.9,1.0,8949.9,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,558,scan_text,How many thousand beneficiaries did the Das Board record under Project Samarth-342?,376.4,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,564,chart,"In Figure F1665 (Coverage index by city), what is the value for Jaipur?",15.6,15.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,565,text,How many thousand beneficiaries did the Gupta Commission record under Project Gyan-924?,341.3,341.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,571,table,"In Table T1668, what is the Output of Nagmugannagar?",7831.0,7831.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,573,text,How many thousand beneficiaries did the Khanna Committee record under Project Vikas-309?,173.9,173.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,576,text,What budget (in crore) did the Khanna Authority approve for Project Disha-393?,199.8,199.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,585,text,What budget (in crore) did the Rao Council approve for Project Tarang-769?,11.0,11.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,588,text,How many thousand beneficiaries did the Khanna Authority record under Project Samarth-389?,188.2,188.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,589,text,How many thousand beneficiaries did the Nair Mission record under Project Samarth-527?,67.7,67.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,592,text,What budget (in crore) did the Malhotra Mission approve for Project Samarth-542?,291.7,291.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,607,text,What budget (in crore) did the Chopra Committee approve for Project Jal-145?,901.0,901.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,611,chart,"In Figure F1689 (Expenditure index by city), what is the value for Kolkata?",38.3,38.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,615,mixed,What budget (in crore) did the Desai Authority approve for Project Abhiyan-889?,490.2,490.2,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,622,mixed,How many thousand beneficiaries did the Yadav Board record under Project Abhiyan-804?,104.5,104.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,646,text,What budget (in crore) did the Nair Committee approve for Project Samarth-226?,907.7,907.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,655,scan_text,How many thousand beneficiaries did the Pillai Mission record under Project Aarogya-955?,788.8,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,659,text,What budget (in crore) did the Reddy Council approve for Project Sanjeevani-416?,867.1,867.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,665,text,How many thousand beneficiaries did the Kapoor Board record under Project Vikas-954?,951.3,951.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,667,text,What budget (in crore) did the Sethi Foundation approve for Project Vikas-302?,982.4,982.4,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,669,table,"In Table T1712, what is the Revenue of Orakadhanagar?",6207.6,6207.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,670,table,"In Table T1712, what is the Rainfall of Kunagpur?",4621.3,9763.5,1.0,,42.010155425996345,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@30,674,text,How many thousand beneficiaries did the Reddy Commission record under Project Aarogya-256?,174.7,174.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,682,text,How many thousand beneficiaries did the Nair Board record under Project Abhiyan-900?,929.5,929.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,684,text,What budget (in crore) did the Khanna Council approve for Project Disha-389?,15.1,15.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,685,text,What budget (in crore) did the Malhotra Council approve for Project Sanjeevani-437?,218.3,218.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,689,text,How many thousand beneficiaries did the Bose Council record under Project Udaan-923?,178.1,178.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,692,text,How many thousand beneficiaries did the Tiwari Authority record under Project Tarang-409?,342.6,342.6,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,699,text,What budget (in crore) did the Desai Commission approve for Project Vikas-131?,418.3,418.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,702,text,How many thousand beneficiaries did the Kapoor Foundation record under Project Suraksha-565?,243.7,243.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,704,text,How many thousand beneficiaries did the Kulkarni Council record under Project Disha-4?,71.7,71.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,708,text,What budget (in crore) did the Gupta Trust approve for Project Sanjeevani-772?,395.7,395.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,712,text,What budget (in crore) did the Kapoor Council approve for Project Pragati-673?,895.7,895.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,714,text,How many thousand beneficiaries did the Pillai Commission record under Project Samarth-538?,450.5,450.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,719,text,What budget (in crore) did the Sethi Authority approve for Project Gyan-420?,139.8,139.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,720,text,What budget (in crore) did the Chopra Committee approve for Project Aarogya-160?,700.1,700.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,731,scan_text,How many thousand beneficiaries did the Nair Council record under Project Disha-458?,746.8,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,735,scan_table,"In Table T1729, what is the Savings of Trinagdhapur?",465.9,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,736,scan_table,"In Table T1729, what is the Output of Semuwal?",6875.4,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,741,chart,"In Figure F1738 (Utilisation index by city), what is the value for Delhi?",55.3,55.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,747,table,"In Table T1747, what is the Rainfall of Shapaganj?",6580.3,6580.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,749,text,What budget (in crore) did the Chopra Board approve for Project Sanjeevani-51?,350.0,350.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,775,text,How many thousand beneficiaries did the Chopra Trust record under Project Tarang-399?,976.1,976.1,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,782,scan_table,"In Table T1790, what is the Exports of Sarbhanagar?",1744.1,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,795,scan_text,How many thousand beneficiaries did the Pillai Trust record under Project Tarang-6?,344.8,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,800,scan_text,What budget (in crore) did the Mehra Foundation approve for Project Disha-980?,749.6,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,803,table,"In Table T1808, what is the Expenditure of Nagsarpagarh?",40.3,40.3,0.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,812,table,"In Table T1814, what is the Enrolment of Sarkaganj?",94.7,3172.8,1.0,,42.010155425996345,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@30,817,table,"In Table T1828, what is the Imports of Kushaganj?",3572.3,8030.7,1.0,,42.010155425996345,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@30,825,table,"In Table T1843, what is the Imports of Shasarrawal?",4266.7,4266.7,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,834,table,"In Table T1855, what is the Exports of Triradhawal?",9518.9,9518.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,840,mixed,"In Table T1857, what is the Savings of Dhanagtigarh?",5576.3,5576.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,850,chart,"In Figure F1867 (Savings index by city), what is the value for Kolkata?",91.8,91.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,856,table,"In Table T1877, what is the Capacity of Bhanagvangarh?",3511.4,2175.5,1.0,,42.010155425996345,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@30,860,scan_table,"In Table T1886, what is the Imports of Devhawal?",7070.0,NOT FOUND,0.0,,42.010155425996345,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@30,866,text,What budget (in crore) did the Kapoor Council approve for Project Gyan-594?,153.9,153.9,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,867,text,How many thousand beneficiaries did the Menon Council record under Project Samarth-67?,748.3,748.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,868,table,"In Table T1897, what is the Exports of Raoraganganj?",6193.8,6193.8,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,869,table,"In Table T1897, what is the Capacity of Mitigarh?",443.3,443.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,875,csv,"In dataset T1901, what is the Yield of Jodevmiwal?",3332.3,3332.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,884,csv,"In dataset T1912, what is the Savings of Dhaganabad?",3445.0,3445.0,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,889,csv,"In dataset T1913, what is the Savings of Gannagdevganj?",9946.3,9946.3,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@30,897,csv,"In dataset T1921, what is the Utilisation of Gisarnagwal?",9413.5,9413.5,1.0,,42.010155425996345,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,4,text,What budget (in crore) did the Iyer Council approve for Project Vikas-251?,824.8,824.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,7,mixed,How many thousand beneficiaries did the Nair Authority record under Project Sanjeevani-818?,90.6,90.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,8,mixed,How many thousand beneficiaries did the Reddy Committee record under Project Setu-998?,299.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,9,mixed,"In Table T1205, what is the Output of Sarsarrawal?",5051.2,5051.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,12,text,How many thousand beneficiaries did the Bose Committee record under Project Kavach-608?,760.3,760.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,27,text,What budget (in crore) did the Mehra Committee approve for Project Pragati-928?,653.9,653.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,28,mixed,How many thousand beneficiaries did the Kapoor Council record under Project Nirman-62?,924.9,924.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,29,mixed,How many thousand beneficiaries did the Banerjee Board record under Project Udaan-161?,500.0,500.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,31,table,"In Table T1232, what is the Capacity of Kutriganwal?",5252.6,7595.6,1.0,,22.8943557619923,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@15,42,scan_text,What budget (in crore) did the Verma Mission approve for Project Pragati-370?,609.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,49,table,"In Table T1244, what is the Capacity of Mipabhapur?",3240.1,3240.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,55,mixed,"In Table T1248, what is the Revenue of Kaseginagar?",9856.4,9856.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,57,chart,"In Figure F1251 (Expenditure index by city), what is the value for Mumbai?",17.4,17.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,59,text,How many thousand beneficiaries did the Joshi Commission record under Project Setu-945?,435.9,435.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,68,table,"In Table T1260, what is the Imports of Rapapaganj?",6104.3,6104.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,72,table,"In Table T1266, what is the Enrolment of Labhatriwal?",3071.4,3071.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,78,text,What budget (in crore) did the Gupta Foundation approve for Project Jal-222?,221.4,221.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,87,mixed,"In Table T1284, what is the Coverage of Pamuhanagar?",904.0,904.0,0.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,98,text,What budget (in crore) did the Gupta Foundation approve for Project Abhiyan-195?,684.1,684.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,101,chart,"In Figure F1300 (Exports index by city), what is the value for Mumbai?",45.1,45.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,106,scan_table,"In Table T1301, what is the Utilisation of Sarnihapur?",6273.8,6054.3,0.0,,22.8943557619923,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@15,116,scan_text,What budget (in crore) did the Joshi Commission approve for Project Vikas-850?,156.2,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,121,table,"In Table T1309, what is the Exports of Orajowal?",8692.9,8692.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,123,text,What budget (in crore) did the Sinha Mission approve for Project Abhiyan-486?,919.5,919.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,127,table,"In Table T1310, what is the Output of Shanagnagar?",5370.3,5370.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,129,table,"In Table T1311, what is the Capacity of Kusargarh?",3742.8,3742.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,134,text,What budget (in crore) did the Das Authority approve for Project Nirman-580?,173.3,173.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,136,text,How many thousand beneficiaries did the Banerjee Commission record under Project Aarogya-938?,403.1,403.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,139,text,How many thousand beneficiaries did the Khanna Mission record under Project Tarang-796?,473.5,473.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,145,chart,"In Figure F1327 (Yield index by city), what is the value for Kochi?",19.4,19.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,152,text,How many thousand beneficiaries did the Tiwari Committee record under Project Samarth-30?,804.1,804.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,163,text,What budget (in crore) did the Nair Commission approve for Project Jal-645?,934.5,934.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,168,table,"In Table T1356, what is the Yield of Devvannaggarh?",4633.1,4633.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,172,text,What budget (in crore) did the Bose Committee approve for Project Disha-797?,218.1,218.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,177,text,How many thousand beneficiaries did the Desai Authority record under Project Suraksha-451?,12.0,12.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,185,text,How many thousand beneficiaries did the Khanna Trust record under Project Gyan-292?,257.3,257.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,197,text,What budget (in crore) did the Kulkarni Authority approve for Project Sanjeevani-65?,419.5,419.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,199,text,How many thousand beneficiaries did the Menon Mission record under Project Aarogya-430?,61.7,61.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,206,text,How many thousand beneficiaries did the Yadav Mission record under Project Samarth-547?,735.2,735.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,215,chart,"In Figure F1371 (Savings index by city), what is the value for Indore?",63.6,63.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,225,text,What budget (in crore) did the Saxena Mission approve for Project Setu-944?,884.2,884.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,241,scan_text,How many thousand beneficiaries did the Gupta Committee record under Project Disha-874?,153.8,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,260,text,How many thousand beneficiaries did the Kulkarni Board record under Project Sanjeevani-325?,34.0,34.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,261,scan_table,"In Table T1405, what is the Rainfall of Latrinagar?",4505.2,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,264,mixed,How many thousand beneficiaries did the Saxena Authority record under Project Tarang-468?,549.0,549.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,269,text,How many thousand beneficiaries did the Saxena Trust record under Project Gyan-890?,251.4,251.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,280,text,How many thousand beneficiaries did the Kulkarni Foundation record under Project Jal-275?,750.6,750.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,282,table,"In Table T1427, what is the Expenditure of Kuvannagar?",844.5,844.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,288,table,"In Table T1433, what is the Capacity of Seoradevnagar?",4904.4,4904.4,1.0,4904.4,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,290,text,What budget (in crore) did the Sinha Committee approve for Project Aarogya-907?,250.0,250.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,297,text,What budget (in crore) did the Kulkarni Authority approve for Project Abhiyan-564?,945.7,945.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,302,chart,"In Figure F1448 (Revenue index by city), what is the value for Kolkata?",80.1,80.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,303,text,What budget (in crore) did the Desai Trust approve for Project Disha-926?,293.2,293.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,312,mixed,"In Table T1459, what is the Expenditure of Shashajoabad?",2807.2,2807.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,323,mixed,What budget (in crore) did the Menon Foundation approve for Project Harit-317?,806.3,806.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,325,scan_text,What budget (in crore) did the Reddy Foundation approve for Project Nirman-376?,145.0,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,335,scan_text,How many thousand beneficiaries did the Yadav Trust record under Project Gyan-717?,645.7,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,336,scan_text,What budget (in crore) did the Menon Board approve for Project Gyan-903?,503.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,342,scan_text,How many thousand beneficiaries did the Bose Board record under Project Aarogya-217?,924.5,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,352,scan_table,"In Table T1491, what is the Exports of Kajomugarh?",3669.2,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,371,chart,"In Figure F1506 (Revenue index by city), what is the value for Bhopal?",70.4,70.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,375,mixed,"In Table T1512, what is the Output of Tigiwal?",113.8,113.8,0.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,391,table,"In Table T1531, what is the Coverage of Kunitrinagar?",1173.2,1173.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,393,text,How many thousand beneficiaries did the Kapoor Trust record under Project Abhiyan-146?,743.2,743.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,398,scan_text,How many thousand beneficiaries did the Desai Foundation record under Project Abhiyan-704?,603.4,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,406,chart,"In Figure F1548 (Expenditure index by city), what is the value for Bhopal?",13.8,13.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,410,mixed,How many thousand beneficiaries did the Kulkarni Commission record under Project Nirman-9?,836.9,836.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,416,text,What budget (in crore) did the Pillai Trust approve for Project Nirman-569?,762.2,762.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,426,table,"In Table T1565, what is the Yield of Semiabad?",3178.1,3178.1,0.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,427,scan_text,How many thousand beneficiaries did the Rao Committee record under Project Tarang-624?,613.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,439,text,What budget (in crore) did the Tiwari Authority approve for Project Vikas-882?,137.9,137.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,453,text,What budget (in crore) did the Gupta Council approve for Project Udaan-540?,172.0,172.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,461,table,"In Table T1591, what is the Yield of Vanmunagar?",6097.1,6097.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,467,table,"In Table T1598, what is the Coverage of Halamiabad?",2102.4,2102.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,468,chart,"In Figure F1600 (Output index by city), what is the value for Kochi?",11.6,11.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,476,text,What budget (in crore) did the Nair Mission approve for Project Abhiyan-641?,107.4,107.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,479,scan_text,What budget (in crore) did the Tiwari Commission approve for Project Vikas-614?,223.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,483,table,"In Table T1608, what is the Savings of Ladhavanpur?",9896.2,9896.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,492,scan_text,What budget (in crore) did the Verma Trust approve for Project Suraksha-781?,679.0,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,497,text,How many thousand beneficiaries did the Desai Committee record under Project Nirman-684?,954.2,954.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,517,scan_text,How many thousand beneficiaries did the Tiwari Mission record under Project Harit-610?,293.0,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,520,scan_table,"In Table T1622, what is the Revenue of Kudevmiwal?",7554.1,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,521,scan_table,"In Table T1622, what is the Coverage of Kadevgarh?",7527.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,522,table,"In Table T1625, what is the Output of Hadevwal?",182.3,182.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,547,scan_text,How many thousand beneficiaries did the Gupta Council record under Project Sanjeevani-347?,74.7,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,552,table,"In Table T1656, what is the Output of Musargarh?",8949.9,8949.9,1.0,8949.9,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,558,scan_text,How many thousand beneficiaries did the Das Board record under Project Samarth-342?,376.4,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,564,chart,"In Figure F1665 (Coverage index by city), what is the value for Jaipur?",15.6,15.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,565,text,How many thousand beneficiaries did the Gupta Commission record under Project Gyan-924?,341.3,341.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,571,table,"In Table T1668, what is the Output of Nagmugannagar?",7831.0,7831.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,573,text,How many thousand beneficiaries did the Khanna Committee record under Project Vikas-309?,173.9,173.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,576,text,What budget (in crore) did the Khanna Authority approve for Project Disha-393?,199.8,199.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,585,text,What budget (in crore) did the Rao Council approve for Project Tarang-769?,11.0,11.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,588,text,How many thousand beneficiaries did the Khanna Authority record under Project Samarth-389?,188.2,188.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,589,text,How many thousand beneficiaries did the Nair Mission record under Project Samarth-527?,67.7,67.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,592,text,What budget (in crore) did the Malhotra Mission approve for Project Samarth-542?,291.7,291.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,607,text,What budget (in crore) did the Chopra Committee approve for Project Jal-145?,901.0,901.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,611,chart,"In Figure F1689 (Expenditure index by city), what is the value for Kolkata?",38.3,38.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,615,mixed,What budget (in crore) did the Desai Authority approve for Project Abhiyan-889?,490.2,490.2,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,622,mixed,How many thousand beneficiaries did the Yadav Board record under Project Abhiyan-804?,104.5,104.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,646,text,What budget (in crore) did the Nair Committee approve for Project Samarth-226?,907.7,907.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,655,scan_text,How many thousand beneficiaries did the Pillai Mission record under Project Aarogya-955?,788.8,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,659,text,What budget (in crore) did the Reddy Council approve for Project Sanjeevani-416?,867.1,867.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,665,text,How many thousand beneficiaries did the Kapoor Board record under Project Vikas-954?,951.3,951.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,667,text,What budget (in crore) did the Sethi Foundation approve for Project Vikas-302?,982.4,982.4,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,669,table,"In Table T1712, what is the Revenue of Orakadhanagar?",6207.6,6207.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,670,table,"In Table T1712, what is the Rainfall of Kunagpur?",4621.3,4621.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,674,text,How many thousand beneficiaries did the Reddy Commission record under Project Aarogya-256?,174.7,174.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,682,text,How many thousand beneficiaries did the Nair Board record under Project Abhiyan-900?,929.5,929.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,684,text,What budget (in crore) did the Khanna Council approve for Project Disha-389?,15.1,15.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,685,text,What budget (in crore) did the Malhotra Council approve for Project Sanjeevani-437?,218.3,218.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,689,text,How many thousand beneficiaries did the Bose Council record under Project Udaan-923?,178.1,178.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,692,text,How many thousand beneficiaries did the Tiwari Authority record under Project Tarang-409?,342.6,342.6,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,699,text,What budget (in crore) did the Desai Commission approve for Project Vikas-131?,418.3,418.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,702,text,How many thousand beneficiaries did the Kapoor Foundation record under Project Suraksha-565?,243.7,243.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,704,text,How many thousand beneficiaries did the Kulkarni Council record under Project Disha-4?,71.7,71.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,708,text,What budget (in crore) did the Gupta Trust approve for Project Sanjeevani-772?,395.7,395.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,712,text,What budget (in crore) did the Kapoor Council approve for Project Pragati-673?,895.7,895.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,714,text,How many thousand beneficiaries did the Pillai Commission record under Project Samarth-538?,450.5,450.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,719,text,What budget (in crore) did the Sethi Authority approve for Project Gyan-420?,139.8,139.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,720,text,What budget (in crore) did the Chopra Committee approve for Project Aarogya-160?,700.1,700.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,731,scan_text,How many thousand beneficiaries did the Nair Council record under Project Disha-458?,746.8,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,735,scan_table,"In Table T1729, what is the Savings of Trinagdhapur?",465.9,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,736,scan_table,"In Table T1729, what is the Output of Semuwal?",6875.4,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,741,chart,"In Figure F1738 (Utilisation index by city), what is the value for Delhi?",55.3,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,747,table,"In Table T1747, what is the Rainfall of Shapaganj?",6580.3,6580.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,749,text,What budget (in crore) did the Chopra Board approve for Project Sanjeevani-51?,350.0,350.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,775,text,How many thousand beneficiaries did the Chopra Trust record under Project Tarang-399?,976.1,976.1,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,782,scan_table,"In Table T1790, what is the Exports of Sarbhanagar?",1744.1,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,795,scan_text,How many thousand beneficiaries did the Pillai Trust record under Project Tarang-6?,344.8,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,800,scan_text,What budget (in crore) did the Mehra Foundation approve for Project Disha-980?,749.6,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,803,table,"In Table T1808, what is the Expenditure of Nagsarpagarh?",40.3,40.3,0.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,812,table,"In Table T1814, what is the Enrolment of Sarkaganj?",94.7,3172.8,1.0,,22.8943557619923,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@15,817,table,"In Table T1828, what is the Imports of Kushaganj?",3572.3,3865.8,1.0,,22.8943557619923,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@15,825,table,"In Table T1843, what is the Imports of Shasarrawal?",4266.7,4266.7,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,834,table,"In Table T1855, what is the Exports of Triradhawal?",9518.9,9518.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,840,mixed,"In Table T1857, what is the Savings of Dhanagtigarh?",5576.3,5576.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,850,chart,"In Figure F1867 (Savings index by city), what is the value for Kolkata?",91.8,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,856,table,"In Table T1877, what is the Capacity of Bhanagvangarh?",3511.4,2175.5,1.0,,22.8943557619923,0.0,0.0,0.0,0.0,1.0,1.0,0.0
+page_learned@15,860,scan_table,"In Table T1886, what is the Imports of Devhawal?",7070.0,NOT FOUND,0.0,,22.8943557619923,0.0,0.0,0.0,1.0,0.0,1.0,0.0
+page_learned@15,866,text,What budget (in crore) did the Kapoor Council approve for Project Gyan-594?,153.9,153.9,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,867,text,How many thousand beneficiaries did the Menon Council record under Project Samarth-67?,748.3,748.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,868,table,"In Table T1897, what is the Exports of Raoraganganj?",6193.8,6193.8,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,869,table,"In Table T1897, what is the Capacity of Mitigarh?",443.3,443.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,875,csv,"In dataset T1901, what is the Yield of Jodevmiwal?",3332.3,3332.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,884,csv,"In dataset T1912, what is the Savings of Dhaganabad?",3445.0,3445.0,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,889,csv,"In dataset T1913, what is the Savings of Gannagdevganj?",9946.3,9946.3,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_learned@15,897,csv,"In dataset T1921, what is the Utilisation of Gisarnagwal?",9413.5,9413.5,1.0,,22.8943557619923,1.0,1.0,1.0,0.0,1.0,1.0,0.0

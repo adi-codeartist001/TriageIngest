@@ -1,24 +1,24 @@
 {
  "diag": {
-  "auc_gain_medium": 0.9743515850144092,
-  "spearman_cost_medium": 0.42895503847135374,
-  "auc_gain_heavy": 0.9794153260681543,
-  "spearman_cost_heavy": 0.5993747566486574
+  "auc_gain_medium": 0.9760896637608967,
+  "spearman_cost_medium": 0.9403283186313564,
+  "auc_gain_heavy": 0.987589307711259,
+  "spearman_cost_heavy": 0.9423736117173694
  },
  "importance": {
-  "n_words": 0.289,
-  "digit_ratio": 0.025,
-  "num_tok_frac": 0.187,
-  "num_line_frac": 0.093,
-  "n_lines": 0.166,
-  "n_imgs": 0.058,
-  "img_area": 0.08,
-  "n_draw": 0.011,
-  "has_text": 0.063,
-  "fmt_csv": 0.007,
+  "n_words": 0.193,
+  "digit_ratio": 0.014,
+  "num_tok_frac": 0.107,
+  "num_line_frac": 0.154,
+  "n_lines": 0.201,
+  "n_imgs": 0.064,
+  "img_area": 0.079,
+  "n_draw": 0.065,
+  "has_text": 0.07,
+  "fmt_csv": 0.033,
   "avg_word_len": 0.022
  },
- "base_extra_sec": 1041.445741100557,
+ "base_extra_sec": 165.62768893801785,
  "n_pages": 387,
  "n_q": 902,
  "page_mix": {

@@ -1,0 +1,547 @@
+{"key": "e846441d19b9860f5c6ade638a7492e0d8f2c018480d4f72ff444a7727a6c70a", "model": "qwen/qwen3.8-27b", "out": "5707.9"}
+{"key": "4332c89febf39cd0a1a8fde5d8207c1ede07160354da472da4fab158bcee9c54", "model": "qwen/qwen3.8-27b", "out": "1236.8"}
+{"key": "95bc9f5d0d7728c07c43fb2d060b6fb7335c83d580fcb2378b7e8bbfe7a187ed", "model": "qwen/qwen3.8-27b", "out": "357.9"}
+{"key": "ad378c4ebcbdcc0d5cac3bd59dbda30e63fbbdd3d799071f519d4c48d3adffa4", "model": "qwen/qwen3.8-27b", "out": "8966.7"}
+{"key": "72b197e3fe3510c3a7fcaaa734c01b938663908ec5bfa8cafa1c5ac39d6308e4", "model": "qwen/qwen3.8-27b", "out": "645.7"}
+{"key": "8d77285229ae70fc61c541a6ed0090da905da810b4796bdae7d6bf4f4c0c9025", "model": "qwen/qwen3.8-27b", "out": "252.1"}
+{"key": "b1311d22881a09c6644303101605dfec9c913729fa1de842d6f383527c4919e9", "model": "qwen/qwen3.8-27b", "out": "625.6"}
+{"key": "b7073d4013ee8bcfa501cbc3b68790aa97dfb4ba788380f064890061b1ac5689", "model": "qwen/qwen3.8-27b", "out": "720.8"}
+{"key": "13276bb61b19dc100811449a7c7488a1fc294b045cc41c59f74ad6f4234e4958", "model": "qwen/qwen3.8-27b", "out": "84.3"}
+{"key": "bdd118a12c296e34cd9e038385a16f458fc2f4be341445c253bfba146d184e12", "model": "qwen/qwen3.8-27b", "out": "9079.3"}
+{"key": "568303dbac6d86bb91560fbb75f138d1df317504c07cf57309a70f5720bac9e2", "model": "qwen/qwen3.8-27b", "out": "5707.9"}
+{"key": "c751a601329d10dd7911be6fa7a0cb722348e2ea43311107972d63990d739b04", "model": "qwen/qwen3.8-27b", "out": "1236.8"}
+{"key": "d0bc85c15bffdddb7d2af1ed8459dbfb98cc86c511e7b174e529d21ba4521044", "model": "qwen/qwen3.8-27b", "out": "357.9"}
+{"key": "adfbe7708bdafa2923c9fef5fe50a5520d41459e11a4d29f698ca82a32d9730a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "30485073d000b540459f429e127bdb2622163bc3792de016b55d88d45fab3d46", "model": "qwen/qwen3.8-27b", "out": "824.8"}
+{"key": "1488e729db372c91242a90cc36c13450fe305dd4cff527603dca320c3f196c0e", "model": "qwen/qwen3.8-27b", "out": "90.6"}
+{"key": "600c006cf6c604958846e250af49b9ec10058456b8946689c21e1178cd3e9306", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "14069c50a767f133dd1b793d58981dd4c0ba52ccb7d33e26ab4d09f3537a0144", "model": "qwen/qwen3.8-27b", "out": "5051.2"}
+{"key": "6413e2a68b01c84ae10aed9cb8c9248ad749645e3983457bc016ef7482f39883", "model": "qwen/qwen3.8-27b", "out": "760.3"}
+{"key": "9e731c28324a9c3074442cfa1244a4ba344e4120b8e8573818022dd83ffbe8e1", "model": "qwen/qwen3.8-27b", "out": "653.9"}
+{"key": "f581c996d9fef43ef80e9b70ff4c2926517a0f3d2a5069b8eb77a201504958db", "model": "qwen/qwen3.8-27b", "out": "924.9"}
+{"key": "8daa06db43ea4ceee6b5b91bfd7d925e01d32d40f65f175dcd0c4cf5b00ae137", "model": "qwen/qwen3.8-27b", "out": "500.0"}
+{"key": "3c4a12408e414032eb796cb512444fb2d7fce35648028804b8e501aa824e4e65", "model": "qwen/qwen3.8-27b", "out": "7595.6"}
+{"key": "1706bfbc05f2cff57eb558e8410c69cd201562d27c73ba0101381dc451f84b6f", "model": "qwen/qwen3.8-27b", "out": "609.6"}
+{"key": "c40e21431a5ae033c1f20c75638bd862de9c26a90a114aa2d4dbe0febd736e58", "model": "qwen/qwen3.8-27b", "out": "3240.1"}
+{"key": "892b3d96f3bd22e24d0f1f604be20c832e3d0de830218c26bb21bdd94ee37712", "model": "qwen/qwen3.8-27b", "out": "9856.4"}
+{"key": "67a6ad837510c78d266ba464c7099a8d8b89a7c6d107289793a420a3d262af31", "model": "qwen/qwen3.8-27b", "out": "17.4"}
+{"key": "ddf829c152490a98923fdcb738eec2f9f025739a2c1d178851be271891f24cf5", "model": "qwen/qwen3.8-27b", "out": "435.9"}
+{"key": "edba232e96c448a643267dff8ee96c2a26b66e62c3c2aef5a17e7cc529060afe", "model": "qwen/qwen3.8-27b", "out": "6104.3"}
+{"key": "efddf3f763eec82d87d564b74c1c6a13311b11b3d2b364fb38da1e93ce18575a", "model": "qwen/qwen3.8-27b", "out": "3071.4"}
+{"key": "b46c14960517ab9a3855155f3da7c32655d6d2138c82bad30e4032a3ef014b1f", "model": "qwen/qwen3.8-27b", "out": "221.4"}
+{"key": "140b0d2b8679b7779fd0d43930d4512dcf8ca016665925de5b9f0ea15bbc0545", "model": "qwen/qwen3.8-27b", "out": "904.0"}
+{"key": "0fc88dbadc1b863a558bbeb1dc4799358341630d4078eb94ad9e1d0f460a377b", "model": "qwen/qwen3.8-27b", "out": "684.1"}
+{"key": "b1bbaa44630817f6e4bc5f21991232105d58a439d19673d87a3d64aad8634147", "model": "qwen/qwen3.8-27b", "out": "45.1"}
+{"key": "a01e582f557d9a64100162921b0b625ad182d6db988685b5df93a0be64048c84", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "47555b313cee67da0f0f614478a1e5510665c515373b72a456b2e10fcf8b42c3", "model": "qwen/qwen3.8-27b", "out": "156.2"}
+{"key": "4f36f837ef260f3671c21ae268bbe25a680ac7172b2067b657c076bc1d857c95", "model": "qwen/qwen3.8-27b", "out": "8692.9"}
+{"key": "1ecd7e6a749cae48e013618310fb3f39e348f553cf39773030e7d458e75f577c", "model": "qwen/qwen3.8-27b", "out": "919.5"}
+{"key": "0084dd111a6c56a8125554060a2eea44659c23741af7d0d76148054153d0624a", "model": "qwen/qwen3.8-27b", "out": "5370.3"}
+{"key": "0339d570caadc260d635b64011a4f20eff3e4b33f49ee5fb17c1f4e0c1eb04b4", "model": "qwen/qwen3.8-27b", "out": "3742.8"}
+{"key": "d51d50e90727d9a9c25c813cc66a2e9929da0781beacb2221de8bc16a447dfa6", "model": "qwen/qwen3.8-27b", "out": "173.3"}
+{"key": "fb3fc0ab52d786de5c860da4644635ccdcaced8eb4f11410ebf1b759d306d51e", "model": "qwen/qwen3.8-27b", "out": "403.1"}
+{"key": "ba4c36d1612ba21fdcad2faa86e1a23e920957d24bd1608e319b30ff64272b79", "model": "qwen/qwen3.8-27b", "out": "473.5"}
+{"key": "230c9dc1c5cc61503d98d1647fd90794e63c16e65a9415c55a2f023e7d94f3f4", "model": "qwen/qwen3.8-27b", "out": "19.4"}
+{"key": "f689722462a56e664943d4d827dfd4318249cede9190fd250e09fbf2bd193686", "model": "qwen/qwen3.8-27b", "out": "804.1"}
+{"key": "9898ace038bfcd17b92238028840c91b61067b0816dab6c2fccdbe168ed6aa06", "model": "qwen/qwen3.8-27b", "out": "934.5"}
+{"key": "b346c56d236b8fe74e92521f353d09429ed5afbf2e9be8e4186c6e02f26ae66a", "model": "qwen/qwen3.8-27b", "out": "4633.1"}
+{"key": "93edc0956b0a09cf6c94cfcebd4f01ea9e1f521a0e8656ddc55aa7d08dd39cce", "model": "qwen/qwen3.8-27b", "out": "218.1"}
+{"key": "f5606d128218aef362f09f63443a934701e6e55761284df502ed5452946313aa", "model": "qwen/qwen3.8-27b", "out": "12.0"}
+{"key": "7a3cacf28f9314dce2ae470c60a76b141c2c3a3e2dd423a93d0affd485ab7d1d", "model": "qwen/qwen3.8-27b", "out": "257.3"}
+{"key": "0166b147b668ab606b5145bfb9eadc5b2c456b5e9d17739ab6193c2fa8466932", "model": "qwen/qwen3.8-27b", "out": "419.5"}
+{"key": "ea9facae1a1907c6105377e86374dfb3f280b99834305cb764c6f81ec945551f", "model": "qwen/qwen3.8-27b", "out": "61.7"}
+{"key": "65b4a54e964abf5225db5803f167e0be30e760cf64ae5839a79b55efbe35b450", "model": "qwen/qwen3.8-27b", "out": "735.2"}
+{"key": "7a1de8adef3559c930e07a9084e4dc4316cc48405bbbad41ceca47b225aa29b0", "model": "qwen/qwen3.8-27b", "out": "63.6"}
+{"key": "247400073c3035c8818c5f2d6b2b59a6f147d46a9e9ee87b989c4d15f7b9fc34", "model": "qwen/qwen3.8-27b", "out": "884.2"}
+{"key": "5326442a1180cc8483bec1a7a4725a8160826b2e5cffab0c1a6b8565b83dfe7a", "model": "qwen/qwen3.8-27b", "out": "153.8"}
+{"key": "cc091f94be53c5da9f530bb6f8262afd83ccedb2005090e51aeefd74269c45d7", "model": "qwen/qwen3.8-27b", "out": "34.0"}
+{"key": "eca97dd76283bf13506d792442245ff341d4608ed510685d1801aefc28766cd6", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "13231a2f5c210d0fd8c93081c2b98e125c7193f16d0195bde6951b28ad2f570b", "model": "qwen/qwen3.8-27b", "out": "549.0"}
+{"key": "ae102820452a998e2586264938b2e57ae2cdce3f5e4999956c3885cac1445972", "model": "qwen/qwen3.8-27b", "out": "251.4"}
+{"key": "173438550d01dbfcaa1361fefbfca31c2d63fa99c94484fb4eb7f8b5940dd420", "model": "qwen/qwen3.8-27b", "out": "750.6"}
+{"key": "98665d3c9a090c9b81a6f4915a862dcc21869938d700dfd900ade5641d0b7730", "model": "qwen/qwen3.8-27b", "out": "844.5"}
+{"key": "6f93e9cd75d514a82aa2f2c1f5587b5eec87a355e66de4bc2196a9ab90712837", "model": "qwen/qwen3.8-27b", "out": "4904.4"}
+{"key": "909e3bc6c129d5fa29506b72bcc8bc08256511dc77c0f80b5c7edd39a2fd6eec", "model": "qwen/qwen3.8-27b", "out": "250.0"}
+{"key": "c80783cabed2188735b69d5b53147a038ad5360da989e3e7fba50985ca53740a", "model": "qwen/qwen3.8-27b", "out": "945.7"}
+{"key": "36258930cb039545a7f1941378b63d382e474dc3934a29837423c414355a52af", "model": "qwen/qwen3.8-27b", "out": "80.1"}
+{"key": "9c18c4d26988e0f5ea6806e49144aeb502f0e46b41966fe32f593855c22f43d2", "model": "qwen/qwen3.8-27b", "out": "293.2"}
+{"key": "e56fc6718b159c9130b3306e7be029f0a5ff70efe69e4366ccbbf43a0cff77ac", "model": "qwen/qwen3.8-27b", "out": "2807.2"}
+{"key": "54adc342340695fa6b0b7af66046dc3849d396f5091af3e00807563b564df3ee", "model": "qwen/qwen3.8-27b", "out": "806.3"}
+{"key": "c0d41d79af9b86096ebf04e25c4dd03030ddece4e3c4704a773f56b7f9b16ce3", "model": "qwen/qwen3.8-27b", "out": "145.0"}
+{"key": "ce8097482d607e53d9ca3fa7296d342cfeba3ddb3972d1d98828898972a07735", "model": "qwen/qwen3.8-27b", "out": "503.6"}
+{"key": "77a33cfc60394ee478fbf4a9f615e802b8f97380d9fac2410e3a94fd3245bcc0", "model": "qwen/qwen3.8-27b", "out": "924.5"}
+{"key": "64e02bdd0d4d9b668088a77b291f40e5aae70127d47bde53df18a8f4b49b45ad", "model": "qwen/qwen3.8-27b", "out": "3669.2"}
+{"key": "a6eb846bc2d04ef487375eea5ec1722dec8fa4ee694b2d2ed52ab136c0dc00e8", "model": "qwen/qwen3.8-27b", "out": "70.4"}
+{"key": "3f708179c9cfdaa1dd5a1f44f0379bce3e48db30a334839b68cf04b067293263", "model": "qwen/qwen3.8-27b", "out": "1609.3"}
+{"key": "8027aa30dfad50a61465e43e06772f99ba36f7724dd12f6e8ef5c37336f1699c", "model": "qwen/qwen3.8-27b", "out": "1173.2"}
+{"key": "7d203a240e6a5f9fc98f571cdecc781ddec5d84036a83ff5f46ea979798cb2b0", "model": "qwen/qwen3.8-27b", "out": "743.2"}
+{"key": "665cbce2bebb72dc68f78947db8cc57e4ec033f6afad58c24c99c89ba6b047bc", "model": "qwen/qwen3.8-27b", "out": "603.4"}
+{"key": "de39d03b25acf1059235dfb272dee24b5812d892cb6018b31589d77ca5bb40a5", "model": "qwen/qwen3.8-27b", "out": "13.8"}
+{"key": "f30fb928a5a5745a2355a4306077b026a852b591094227cca7abf4e37d3eeef5", "model": "qwen/qwen3.8-27b", "out": "836.9"}
+{"key": "6e0695a33c44c4144180f145d06ec914fdbeb5e5f5c5130e4df442d8e2d698b5", "model": "qwen/qwen3.8-27b", "out": "762.2"}
+{"key": "3810624d066f87492840968b8a6f333526c171a76cb2f2b672decf9d33c5de78", "model": "qwen/qwen3.8-27b", "out": "3178.1"}
+{"key": "02b5e3eb385e7e6c9a1894a46db9775d8384414e20d8dad238e16c582da4fc26", "model": "qwen/qwen3.8-27b", "out": "613.6"}
+{"key": "d298fedb294b264356bd5c7406a516d1fd891ac7199d14ebc93d798b4beb646d", "model": "qwen/qwen3.8-27b", "out": "137.9"}
+{"key": "265f78933acb46078c0eb1a65798fc2827626bac9e051530dff9c95bcad8957b", "model": "qwen/qwen3.8-27b", "out": "172.0"}
+{"key": "b2c4b43dc3ebbca6ab3a895a36ac92912a6c9d7e1a20e74f208290c7726ee2ac", "model": "qwen/qwen3.8-27b", "out": "6097.1"}
+{"key": "6f85d1d43209eb814503243e267ec396b89e5453bd05e88e26dda4973aad8755", "model": "qwen/qwen3.8-27b", "out": "2102.4"}
+{"key": "516e3dad2e78e7eecb89931dde363cbcc5a066e920a4d53bbeb737dfebfdaec7", "model": "qwen/qwen3.8-27b", "out": "11.6"}
+{"key": "d399f8cdd5028fc03003fe14026946a290066975492392e7e74b5ac02d477788", "model": "qwen/qwen3.8-27b", "out": "107.4"}
+{"key": "fbf2bca6759c529dde37314e43048d770858b2c44f5b24c48fbedf3e9145d170", "model": "qwen/qwen3.8-27b", "out": "223.6"}
+{"key": "9c50dd161219d28ae30b5fbc110543487c19e5a881e97159761bfa44e13c4788", "model": "qwen/qwen3.8-27b", "out": "9896.2"}
+{"key": "e1bcfed023fd61b7afe209c50e9b718c2fc3f17d392f866ad9f960c0df7e5aac", "model": "qwen/qwen3.8-27b", "out": "679.0"}
+{"key": "253da13db5e537a8745fdcf76917a7497c353139f1063fe4b678e6e6506627cb", "model": "qwen/qwen3.8-27b", "out": "954.2"}
+{"key": "28b20bf9b0f77da13aa31d8d277a0a591a2da2a74f5f61c1c49eedfdc7669db4", "model": "qwen/qwen3.8-27b", "out": "293.0"}
+{"key": "86783d13f9375da2d2da6be2f3aaf95d66fe9704e3c6e713cb0dbcb4587abac8", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "7243254f8db3fa21672b8993982baf8471a8a920c68b10542a8d418392aa5860", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "b3d447b446133fee891fdc21a60b10091f36c47f58ae5a728a7b5f1dd9b0f299", "model": "qwen/qwen3.8-27b", "out": "182.3"}
+{"key": "f659c877be6ea62818fbfa71e2e58866d6fe5535bd14dfd549c7e7a33aee3578", "model": "qwen/qwen3.8-27b", "out": "74.7"}
+{"key": "5f0e9532f3ad0ce25d2fd3035595d6e089b326c69c8cab0c9e331c5014bf9465", "model": "qwen/qwen3.8-27b", "out": "8949.9"}
+{"key": "5eeedc99f3798b4b163cb4ec8f7b5d896d92e080a1920cd9baabd02d403adf5b", "model": "qwen/qwen3.8-27b", "out": "376.4"}
+{"key": "ffdfb42311870f4c60bb4ea9c489ab30866238fcee870257aaa276eb8796b2ec", "model": "qwen/qwen3.8-27b", "out": "15.6"}
+{"key": "6c9c8da8452dbb10601f27e96475e6d9ed4975d0543172eaae81d4fe48c86027", "model": "qwen/qwen3.8-27b", "out": "341.3"}
+{"key": "2a8901a68d3df08dd12ced3c7064282e5a53ac2e295f902bcd4d8a758f5ae946", "model": "qwen/qwen3.8-27b", "out": "7831.0"}
+{"key": "3eb68e98c1ea2ba64056657ecdc54ba3f3a454f15d120743c2a54265930f34f1", "model": "qwen/qwen3.8-27b", "out": "173.9"}
+{"key": "02da740543c19d205564999bfbf4437423c7948ecf01cba74500f415ea43a179", "model": "qwen/qwen3.8-27b", "out": "199.8"}
+{"key": "50d74742205154c2d0ba5c626c3df427cab47b344f78f81dabf1e3a08af88217", "model": "qwen/qwen3.8-27b", "out": "11.0"}
+{"key": "00a915209739cc8ce8c64067db57d1764b83a546325c3c54441c14536cabbee5", "model": "qwen/qwen3.8-27b", "out": "188.2"}
+{"key": "bd02bbe43562b438ec40a916326b5dbd0f14712e88d54fe126a5d2cef4d2eb25", "model": "qwen/qwen3.8-27b", "out": "67.7"}
+{"key": "6a5b3fc61562acc4ad57affc5dcfb4be99c70919be532132daa08d3c3c1a6430", "model": "qwen/qwen3.8-27b", "out": "291.7"}
+{"key": "882c16ef8b76e0bdf5592018ca1dd70ddeb04ebc347687bc5ba3380f2dcb94f6", "model": "qwen/qwen3.8-27b", "out": "901.0"}
+{"key": "5bdf4684345fbb39686ba38fdce28782c86eb7e6b13cfe619ae8e859a38e5613", "model": "qwen/qwen3.8-27b", "out": "38.3"}
+{"key": "a53c38f399230211987751100b41f044e0cff527094f9e4762f5bf2b6ff6ea31", "model": "qwen/qwen3.8-27b", "out": "490.2"}
+{"key": "b0478862959de2cfc8a4a67febd29b107d79e056c5ae59e8fe659d722d690469", "model": "qwen/qwen3.8-27b", "out": "104.5"}
+{"key": "2cfddd3cd63a2f572e88ad4f1f27beefa5b4b4c52743009ce61ee033322f74f0", "model": "qwen/qwen3.8-27b", "out": "907.7"}
+{"key": "8a1d2287132bd0fb4614669459c890373fc07f49a45bde63d96b4d7f91f01a6c", "model": "qwen/qwen3.8-27b", "out": "788.8"}
+{"key": "b0e3c8e2e569538f64fe86f00d528a5e9a165d02ae8ae1ee17f82557fa091bcc", "model": "qwen/qwen3.8-27b", "out": "867.1"}
+{"key": "77542143882518aede2e5736809e526a7b00d52466f95aa81702ad6505e20e4b", "model": "qwen/qwen3.8-27b", "out": "951.3"}
+{"key": "24c0f369029c3e4c569ae096dc574b2bb10788f0c084ca0a2aa65cac340450e8", "model": "qwen/qwen3.8-27b", "out": "982.4"}
+{"key": "b13649780408a171ba158d390c52730d387c03d83446fa4c3a5d699ed0ee7b69", "model": "qwen/qwen3.8-27b", "out": "6207.6"}
+{"key": "854308d50326f912752ca1e14c7ac8fdbbe0f1e694600f172be63f906b34cac9", "model": "qwen/qwen3.8-27b", "out": "4621.3"}
+{"key": "a3db3f8d5acb4470b37bf4eec155b50be5ca461519766c0abd733796de9f661c", "model": "qwen/qwen3.8-27b", "out": "174.7"}
+{"key": "0d03bc0d10a102ecd3dfb3e98fb72c596c36d91ab1d4d7f44093b09561e84466", "model": "qwen/qwen3.8-27b", "out": "929.5"}
+{"key": "afb6caa644cec4f00b739578c8719e37eec0c6509c5a1ee6c054638ac6d433a4", "model": "qwen/qwen3.8-27b", "out": "15.1"}
+{"key": "c84f44ef252b1fa1b804c607b481f46795de0d185eace51648c9fdb2edad92e6", "model": "qwen/qwen3.8-27b", "out": "218.3"}
+{"key": "fc5a6cfc8f6d9994c6995dfafbc075a481d771dc74a5719b16343fcd78d6417c", "model": "qwen/qwen3.8-27b", "out": "178.1"}
+{"key": "af91b84441c5d0e25c4c4bd53ad1e693c57c124e2107684494413a8cad22b071", "model": "qwen/qwen3.8-27b", "out": "342.6"}
+{"key": "ca11172f78e0ff78f1caf68ef68f696ee692b2ab56f19370091eb2d805cb8d4b", "model": "qwen/qwen3.8-27b", "out": "418.3"}
+{"key": "718594f07fc126dbf5d15976539f5ac86d0b79596e6ea40cdd10919cb807376e", "model": "qwen/qwen3.8-27b", "out": "243.7"}
+{"key": "97ec9c89ca4d85af3f50dc6a07152975f509e0c2257f9a51f9eb907ee3a064c1", "model": "qwen/qwen3.8-27b", "out": "71.7"}
+{"key": "052648e891e85fe2081be0d872b6c68709f8acf57813a5138843cf931bda6849", "model": "qwen/qwen3.8-27b", "out": "395.7"}
+{"key": "b52e38b7321987281a80ad173377e7ef2f4e54ac8737463f8561103ad87b3884", "model": "qwen/qwen3.8-27b", "out": "895.7"}
+{"key": "27263a8b1ab46a5326e083bea8ab74f159a47ffa9ac125ce5ac4f7c2e905296a", "model": "qwen/qwen3.8-27b", "out": "450.5"}
+{"key": "05ba71c1a6158f68210673175b00690ef2d6f9118b9bdab2eb4d16adb0376561", "model": "qwen/qwen3.8-27b", "out": "139.8"}
+{"key": "31aa9c015d437004bce031a1bb0c241e2b60ca7543998493fdfc1a9f559e38ea", "model": "qwen/qwen3.8-27b", "out": "700.1"}
+{"key": "150f035da2fb67be08e43cf724d17f35b0e412ef43bec76dd484dd1a7a9c9494", "model": "qwen/qwen3.8-27b", "out": "746.8"}
+{"key": "1169613239a21a33b66609f12f235bcb143ffbe51e7fd4443affc13a962ba665", "model": "qwen/qwen3.8-27b", "out": "465.9"}
+{"key": "9ea3fd73d2489befe76315ced69556c38053849ce6248cbeb92ae7cd6f3955e2", "model": "qwen/qwen3.8-27b", "out": "6875.4"}
+{"key": "47173be483a22b635b488a2520d66d40dc2d7c1eebe80599cee71195b480a2f4", "model": "qwen/qwen3.8-27b", "out": "55.3"}
+{"key": "b89aa447b3b89ff9c447d7da3d24de4b5ff6335e18b13e08ca3d3c4f3f7c9cdd", "model": "qwen/qwen3.8-27b", "out": "6580.3"}
+{"key": "fa7d39900cbea0bf3c4c6838ec6b7b0aad73e19f21b92782cf8eb74163bb4e45", "model": "qwen/qwen3.8-27b", "out": "350.0"}
+{"key": "bba7b8be1d081a548a33c909853fe2157e2912999ba0b73082b0ddb91cdacbdf", "model": "qwen/qwen3.8-27b", "out": "976.1"}
+{"key": "f6c7d4915851bf54df616d3b1149c87fc771b59d9e51a9e41d495c65c2797d0c", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "aa69ffdb38cdf2fb74942cd45f7a58a6eccdf3181094e92747ae19826941f4b8", "model": "qwen/qwen3.8-27b", "out": "344.8"}
+{"key": "d36b73af67d917451639520d3e266b7958adefe83dafb67a71d406b8372c18d3", "model": "qwen/qwen3.8-27b", "out": "749.6"}
+{"key": "40b6ed62ec2ab26d309141b178b8f189400c6481a7ea8184b816919cddf82d34", "model": "qwen/qwen3.8-27b", "out": "40.3"}
+{"key": "0d5245f09812805c322f236c7ee9e68ad114ea8eb66efbd2848daddd6e862b90", "model": "qwen/qwen3.8-27b", "out": "94.7"}
+{"key": "db8f81787bacc0ba21a23f59053435c5797b79f675df04f02b8f591bed33b685", "model": "qwen/qwen3.8-27b", "out": "8030.7"}
+{"key": "4cb51909738ce32271a3a51f331737d29cab6c7c127f1029efb7bad8b7149af2", "model": "qwen/qwen3.8-27b", "out": "4266.7"}
+{"key": "c1fea66edf623c1e284ea11045a734ef03063aeeb3a938840227e8267c1aead9", "model": "qwen/qwen3.8-27b", "out": "9518.9"}
+{"key": "403bb3eabd082132ab1d695bf2d0aba0552892e26f25b509ed3dcd9572932d18", "model": "qwen/qwen3.8-27b", "out": "5576.3"}
+{"key": "72c7000445e912df230b1a54f9ee5133e53f25dab8fad66359cb8b5774024b75", "model": "qwen/qwen3.8-27b", "out": "91.8"}
+{"key": "909a808e98177c7ce5532c09f78fd382737345502d502edd22582e572a565615", "model": "qwen/qwen3.8-27b", "out": "2175.5"}
+{"key": "ee5dea1aa6daaed273adde6682c52cf351cef40e135213167c010aa998c8fbd6", "model": "qwen/qwen3.8-27b", "out": "7070.0"}
+{"key": "c58db2a7156ed95015ebda37d563e6e0c37c5e8ce85706ef944e2ec34884f402", "model": "qwen/qwen3.8-27b", "out": "153.9"}
+{"key": "c0eaecbe2c8a7a37cad191d6e48b1dc11493faf19bb2f799df516ccad0b4505c", "model": "qwen/qwen3.8-27b", "out": "748.3"}
+{"key": "a18ff5d7128204002b9876deb69c579623b6022bceb8e6d06d229ff122039995", "model": "qwen/qwen3.8-27b", "out": "6193.8"}
+{"key": "b9a31c35e7b399ad7f02620a290f3d122ceb873e6d49382deb476e96757b41a9", "model": "qwen/qwen3.8-27b", "out": "443.3"}
+{"key": "cc92e013a60e35f1ae00d2664f00df0b8c890a44ae4d109e9ab9ab920e5a0973", "model": "qwen/qwen3.8-27b", "out": "3332.3"}
+{"key": "380052d92794e5791c2c56abc48db8b25cdc850b6a47a786ea9f601b073ed756", "model": "qwen/qwen3.8-27b", "out": "3445.0"}
+{"key": "cb7185810ed50ef52b9821ec933384c970f89de80e205f43222beca0ce9be446", "model": "qwen/qwen3.8-27b", "out": "9946.3"}
+{"key": "269c89cb9bbdce41906fcb6d5357f80cd38ce6583cceff82f11f262886710957", "model": "qwen/qwen3.8-27b", "out": "9413.5"}
+{"key": "d56216f21d3b07e01a8a7675f08eb2322d69f4aef983b5f89cd9200030878d10", "model": "qwen/qwen3.8-27b", "out": "824.8"}
+{"key": "63095af9b4eca278014d8be1f65a41b0c1feb1906288d4f7f3299536834002b1", "model": "qwen/qwen3.8-27b", "out": "90.6"}
+{"key": "7d58320bedf2d0daf868042e4ba1086497934b009af2ad52c0d4fab27e21f1c3", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "7e2114daa4e5dd32cb5eccd7712ad283cdba1406ecf6f8c6d54bf5db1732f411", "model": "qwen/qwen3.8-27b", "out": "5051.2"}
+{"key": "7881223b81e5a27b3faf572b1fa940f361b4843a4b616fe200aa85bd9bd6bcbe", "model": "qwen/qwen3.8-27b", "out": "760.3"}
+{"key": "13dac74fd1a60adb6f9ed22e493cfc29970209b78b6e178a55844c2fcabd6934", "model": "qwen/qwen3.8-27b", "out": "653.9"}
+{"key": "f45a3812ec35b7e44c2f3a5f0c9435403bcff75fc571e27b326f36bdbc1667ef", "model": "qwen/qwen3.8-27b", "out": "924.9"}
+{"key": "aebfbc9fea0fa5978a3464fb0bdbe4735bc520bd85b88924bbeea4f30e647b5a", "model": "qwen/qwen3.8-27b", "out": "500.0"}
+{"key": "cc8394c0bfe006c3375242031810e5ac04cbdc17eb8e5892a30ad7bf6f7b3b3b", "model": "qwen/qwen3.8-27b", "out": "7595.6"}
+{"key": "2c8c0d817d8f0d7fd01d939ad4b30786fc6c2a9930e67e82cb6ff4cf5c0411a6", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "7c3cb86e291bcf61387bf84ace6a0d7702d08f9ec4314aa78a1b840d2b8cd2d6", "model": "qwen/qwen3.8-27b", "out": "3240.1"}
+{"key": "c71afbe45666ea3ec7d2d3d0f7570c3987c53b3ee02ae37d8a5b615c511eb29f", "model": "qwen/qwen3.8-27b", "out": "9856.4"}
+{"key": "a4f68348e9c7fd565d1bd8e779d21398fd93a906042c7763a381871e020b1179", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "ad535296e775df245d5b459fdd2825e5ac4c622acb3300dc3fab7e4789214ecc", "model": "qwen/qwen3.8-27b", "out": "435.9"}
+{"key": "841c299ff6f96eaa310c7832afeed5097dbec6aee44d07a0db8e084f75b1214f", "model": "qwen/qwen3.8-27b", "out": "6104.3"}
+{"key": "f89826f5a2a58a743481314942fd0d90682e97c647760c19b94ad6d2c16595e9", "model": "qwen/qwen3.8-27b", "out": "3071.4"}
+{"key": "ece59b94bfa53833a22fb95a240023b14424cc41c3eb9ccbc6ca7df965e40029", "model": "qwen/qwen3.8-27b", "out": "221.4"}
+{"key": "e8b3a595bdc985c63f6eadc721e92e7631b3c2b30efadc3113309f7cb9f7dc56", "model": "qwen/qwen3.8-27b", "out": "904.0"}
+{"key": "5f68bd6cb7d4d9a1be52b7dc4acb789f607067e6ae9695d8dd0fbf2f6aa3e113", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "c3ff9bdddb09cccd0d3eab499a689881c59d15f748fbb121c70db8816b4b466a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "54f8e11d2a1873379370aedb0c9d3690cc3168c88416d57c36544de3dcb2a665", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "ff733e128a0198735f9c70075550f28fa1a5c498f276a7ab6a660394f395a805", "model": "qwen/qwen3.8-27b", "out": "8692.9"}
+{"key": "38bbb1158368ef140e3ee828be83ec6a8506464365e02178f8ba60d55783bfc2", "model": "qwen/qwen3.8-27b", "out": "919.5"}
+{"key": "6a31cf341d539ada234de639a81f0af5b6edc31533b82d32380b9362b41d2981", "model": "qwen/qwen3.8-27b", "out": "5370.3"}
+{"key": "89900ec42f432573e4b231c83e9cb5beff013a1e1b8e602d8dfa2bb8dca3815c", "model": "qwen/qwen3.8-27b", "out": "3742.8"}
+{"key": "03ff076f7bd1edb290afeaafca2d85e944fd2e17eeaf9072a4bc0002c51081b0", "model": "qwen/qwen3.8-27b", "out": "173.3"}
+{"key": "0407866c07df6db6690e5abdd1c5824b4e38534b88abd5066855c5c26756eb35", "model": "qwen/qwen3.8-27b", "out": "403.1"}
+{"key": "3636136fb1ec285e4e5213cef660bd3d1831b7118680bd359dc09ac675021d38", "model": "qwen/qwen3.8-27b", "out": "473.5"}
+{"key": "b567b49220452f4fd999a19cc4154bff578419807f3c95002cdce9b6e6d424cf", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "78353d4cb61a01108230c8d39ac7da990889a3014e837ebc0448532813a063d8", "model": "qwen/qwen3.8-27b", "out": "804.1"}
+{"key": "14c06a770163d1d780e820d6e4110bd94dab130e6606f82adb216a3865e46d88", "model": "qwen/qwen3.8-27b", "out": "934.5"}
+{"key": "87dc068aaa7b87ded20a0621ccbb4f4b993cc724b7ec70a5e36f8ce9384d8993", "model": "qwen/qwen3.8-27b", "out": "4633.1"}
+{"key": "cdd8021d0cf30dc19a7922f42b782d26878a47441e9411ddbbf91419dc800e96", "model": "qwen/qwen3.8-27b", "out": "218.1"}
+{"key": "a59b73b7be6c5d421b909fee56207c884303775a5312e86db8c3595bf4ee2c40", "model": "qwen/qwen3.8-27b", "out": "12.0"}
+{"key": "786c575f87ccc4661b4a5d898d2986b95cf7d4aa3e6c3310e07384e16fe06537", "model": "qwen/qwen3.8-27b", "out": "257.3"}
+{"key": "681302217fd714d74a04328894024bf0c82b225484b3319a5138784b7ce85a3f", "model": "qwen/qwen3.8-27b", "out": "419.5"}
+{"key": "5c92528b0240db1afea46707f0aa6d9aad84716049e141c123cc27a4e3af9097", "model": "qwen/qwen3.8-27b", "out": "61.7"}
+{"key": "3bcbae2e515b27b4a3326ae3613b4d83f90802b160823e2e27abdfb6d78f0ae1", "model": "qwen/qwen3.8-27b", "out": "735.2"}
+{"key": "67d167523ffe4fd8135db1b5acd4eccff198ff4a1ca784024b9c1f9cf2a0abec", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "b5b7cf056d348b98abd95b91788fddbd27dd7609dba8429b7b803f767016f27b", "model": "qwen/qwen3.8-27b", "out": "884.2"}
+{"key": "6116c604a734b5af78cdde6dd5fc6305d6cba40c89fa717bcb3c1da7da6a71b3", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "fe387e080a87fbd7e4045949489909a63265e198913ab1530fa25492807c6c70", "model": "qwen/qwen3.8-27b", "out": "34.0"}
+{"key": "eafa60a8dc97db13634fba3eab7ec071a9e9760b5ea87cf0a1caad682bd1c7db", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1c7e954a517bd6d28b0a6427e1fd1b3e2d2b68d9bf9d989f8fb3c0fdfcf00f52", "model": "qwen/qwen3.8-27b", "out": "549.0"}
+{"key": "5b54043ee72c0b3d63a7ddea5eceabcedf1a7057d1e2571bba791c180304887a", "model": "qwen/qwen3.8-27b", "out": "251.4"}
+{"key": "407ac3f3c4481b53c0fb4a0e3e630b6a9529d8ec15c1773e18702c5966a56eef", "model": "qwen/qwen3.8-27b", "out": "750.6"}
+{"key": "be155442d3d3162e273ffafb89dfd7237f28d4f483c85abc69965cbc2ecaac13", "model": "qwen/qwen3.8-27b", "out": "844.5"}
+{"key": "8e146444c475d9af3a9d4d8f5032e6956a49b0d4b2a9750a08b9f0cb82f99256", "model": "qwen/qwen3.8-27b", "out": "4904.4"}
+{"key": "664c616bc84820834d202ef7cbf1b16c7383bc8eb1d15e270f674f2f12cbe0c9", "model": "qwen/qwen3.8-27b", "out": "945.7"}
+{"key": "d3f6e100c064393a128b20f3a40fdeadfef855fa03996c99917b5b1fd74a2729", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "9f5c2a3d0703be80df5e550360e5662479b15f21ad153ca56598a69852093ba6", "model": "qwen/qwen3.8-27b", "out": "293.2"}
+{"key": "a75fab8bd80491d308b4ab24bbb1c45e41612dce340e5b8171c8d3f23ac0b9c9", "model": "qwen/qwen3.8-27b", "out": "2807.2"}
+{"key": "29e865100499290d0dadbc713eabe3827d5b3d9d22ed6d3ff1ed82fa0e0e625f", "model": "qwen/qwen3.8-27b", "out": "806.3"}
+{"key": "cad55a44277f2e4b33f185f0fc29a34e6b5cc43272cd6ee587a5c52efcf16692", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "330e47507d851a54af0624324b7775feb1772b074ed04020b88476193437168f", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "75a78293bcb17c790a7c236aa518f5bc116f8491a1f250ae96f1c2c2e1b2ebe3", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "465d8793f30c4b414afe82e5246f64e9fc3f155e0a797c009d1c7a76795cfbfe", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "837f2d0e4a156b9ba262e114222bf08a2a892b7afc7ef6fd223e04204ebd74cc", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "507fc197d2bbf89e5ec9f6ce4e4d5bdca516946ec8d99ec9d52f3b28fd8e9f24", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "422add118573fefa071548124f5b6879a8cc07a13ee73b05b48c90f025914a09", "model": "qwen/qwen3.8-27b", "out": "113.8"}
+{"key": "111d37ca0fe5def1339cfe347367221e90927431742df08513eba786c3302b94", "model": "qwen/qwen3.8-27b", "out": "1173.2"}
+{"key": "6ca5163df164b498774fb10ab5b14e55d4d984d4453589044d7dd07765bef7fa", "model": "qwen/qwen3.8-27b", "out": "743.2"}
+{"key": "7d13f8d12d8e303f18cf3e9ecce2888ba4e4b45969a07d6f2b2d645d242a1da9", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1c5232e6450acc9013f08f0dde294a403f05e3733ddf5d1213b9be3fe6e251e2", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "eaf3c6d7c9265c11dab88139383e4a0a59de24e3566d0e4766580c83f8fee830", "model": "qwen/qwen3.8-27b", "out": "836.9"}
+{"key": "60fc8d8bb940749d668af5418bf7ef96750285859b335f1f999e5eeadf05b102", "model": "qwen/qwen3.8-27b", "out": "762.2"}
+{"key": "0d2f3daf74e6be4da14cd1e2c069dcecae8000b04fbf0561262041e78b6c822c", "model": "qwen/qwen3.8-27b", "out": "3178.1"}
+{"key": "6e4cdc36b25feb4f3a036a0e3eaae3505fffe6c905ca47063a6a7ffdc18eb682", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "0a41df1272826efdd6202231acd0da41933e96ce3eee51a24b3cbe6fdbe160cf", "model": "qwen/qwen3.8-27b", "out": "137.9"}
+{"key": "1e24a3402ddf6210d1addb08d3e6264478016436a2e1f1da725f670b844b7199", "model": "qwen/qwen3.8-27b", "out": "172.0"}
+{"key": "f2d618657e639da8ecdfe47c8037b058d8ed195a7139d958feb3a6efe16c2885", "model": "qwen/qwen3.8-27b", "out": "6097.1"}
+{"key": "fc3fac1b7919e007aa6a464fc21b103e5d253f0d33bbd106dcca63db3856dead", "model": "qwen/qwen3.8-27b", "out": "2102.4"}
+{"key": "418898fd5ab50ff060891226d39daae34bb7da293414a5911ab55d1bad0e6ad0", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "5b40797b5994aaecdacdfae4cbd9ec13e3cef8ba149e573bfac3e47e112930ea", "model": "qwen/qwen3.8-27b", "out": "107.4"}
+{"key": "bd7bd3e615f0876174120667f2614e4e1e2418cff16ad09f8a14e0febbdbd4d9", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "e8226f954435327cedce5bb2e16eedbe1875c5fdaaa9ac1a24b3f249824ccab5", "model": "qwen/qwen3.8-27b", "out": "9896.2"}
+{"key": "0e66e95bc5723e57a1344b288260d19252b6364a2b8267314966370c6145c2ca", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1407718a8bfd602d1f51c83da9839f93b7b987317065417f9364b7b303b22674", "model": "qwen/qwen3.8-27b", "out": "954.2"}
+{"key": "9aed848cf33a0eae7bbce3a7070eff587fbfef7474b0807e55c2e27ed4c40140", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "10e98b9b69a7ae374f4ada021c4a240c52afc40883f6e0215272511fc8eb2c3b", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "d1662bafc8a799ae23a3139b1d0dec70f164040a3c1396d312059f6cbe556c2b", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "0dbd3ebd99c125916030c5000d87d6d13ab7bda46c24ef4932dd4d9511a0fb20", "model": "qwen/qwen3.8-27b", "out": "182.3"}
+{"key": "ee4f4430ad802cea381783c653a55144aad5e52ce33402bd86057a270023a959", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "fe5ee24d30c1c706dacdce3e6754973ce804db09f29feef790ca52b290d441dd", "model": "qwen/qwen3.8-27b", "out": "776.4"}
+{"key": "167ff1e71583c09f9fdb7f242fb6520702267e586e56385133a3b358e8c970c5", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "ab8ecb35b2c76da8d0db8f680728037c453f87cdeee407df1fc5cca1414949d7", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "12c117d0a6cea63912863244ddcc20b9d11aa35ea60d2d283c733d8fdd6ae5e8", "model": "qwen/qwen3.8-27b", "out": "341.3"}
+{"key": "de22d5be3192e3b6896d3d3fe46b1af1324c0f1f0ce7bd57d084e335e0c9652e", "model": "qwen/qwen3.8-27b", "out": "413.8"}
+{"key": "0c0714e5c091e4fa01b681145a29e095a0db4966e5525fb3d6c8be2811245e21", "model": "qwen/qwen3.8-27b", "out": "173.9"}
+{"key": "7d023cd62da03ba797b3519ed5613debb8adcad4e21f8905373d69d27bea5acd", "model": "qwen/qwen3.8-27b", "out": "199.8"}
+{"key": "36b74c4aa2afb187956e9581904ebbdd2186be44dc143b88238e138cdff74144", "model": "qwen/qwen3.8-27b", "out": "11.0"}
+{"key": "8d3b3d24ae8bed0e2281412fd2d8bfa4706a574b72f069a3b61d7642f5f1384e", "model": "qwen/qwen3.8-27b", "out": "188.2"}
+{"key": "059223bcd3397fa9f0886cc533a84ac153a0aa037afc38dbb9cb42e0102dc4d9", "model": "qwen/qwen3.8-27b", "out": "67.7"}
+{"key": "609c72ac6ac6ceb8691f26f52b1445a4357c24a7939e7b90b03b6c48fd29fcf0", "model": "qwen/qwen3.8-27b", "out": "291.7"}
+{"key": "c7b2bf4d0958d5b3aaca89e4e263d7e3c5a9c149e5ebc2938c7694cb8de96d23", "model": "qwen/qwen3.8-27b", "out": "901.0"}
+{"key": "488828b14e0b7e4559f7911769325fa185a835ae5a5e99f8b22ff58e24752ead", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "56dc8f61e44cd25943b8069b48417779aceed580553cddd73bc43db3e9098e78", "model": "qwen/qwen3.8-27b", "out": "490.2"}
+{"key": "ebd3f2ab9fa63eb10be1e1699ced98cb76706ec4b9c8d04a1a01a5ef1d833d52", "model": "qwen/qwen3.8-27b", "out": "104.5"}
+{"key": "fa9cf89dea56d8f9817150d2b676f01642e4aa4c07cf76348bc28f147118d524", "model": "qwen/qwen3.8-27b", "out": "907.7"}
+{"key": "01c5dff4da25d90fb18adb1d65be27ea7193fad394dab18a5d322082fd09af17", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "aabd4e42368dff7f32345d288ecc4d8802326d158a83e827e260ec05b07a8f93", "model": "qwen/qwen3.8-27b", "out": "867.1"}
+{"key": "1948121a1552e10783293daa42e163b520d129bdab6b195428eba7953a247a14", "model": "qwen/qwen3.8-27b", "out": "951.3"}
+{"key": "42cc134955867601662a53f0cde1f6a95e33fb8255364f41a106e8655ebe7f22", "model": "qwen/qwen3.8-27b", "out": "982.4"}
+{"key": "7b10789dfe1697d0f04cd01c1a558cbf1a6b9ae496061079b69857a7aadcbae1", "model": "qwen/qwen3.8-27b", "out": "6207.6"}
+{"key": "eb28b24a17663a99dfadfb7d197ad24d6782d28f129afaa1036b888d28cfed6f", "model": "qwen/qwen3.8-27b", "out": "4621.3"}
+{"key": "345aa9cd7052980a6da4fc91eefe2b788fb4b0ad62bd9d143be53e1741f15edf", "model": "qwen/qwen3.8-27b", "out": "174.7"}
+{"key": "951308e7bdba8c6b7cade221c199d1be82df26cf189b54fa89b2d304585511ca", "model": "qwen/qwen3.8-27b", "out": "929.5"}
+{"key": "1edc2bf19058312406b2f44c1ae7d893c383c96a46ad9068dfa4460e02c71bf2", "model": "qwen/qwen3.8-27b", "out": "15.1"}
+{"key": "65c2071ab254fe21de2d07b7d638beccc19bd8d0cffa71db99bbe03d6eb571ee", "model": "qwen/qwen3.8-27b", "out": "218.3"}
+{"key": "aea15189144eb7c70317991712f864f6927e26888f813147392e355f8a149151", "model": "qwen/qwen3.8-27b", "out": "178.1"}
+{"key": "d8768b1dfc4343f7402e35b288b2b9258d0ef7384bcb1f1f562f9bc3e30e69e2", "model": "qwen/qwen3.8-27b", "out": "418.3"}
+{"key": "b6d811c75ba06bd2921088d947e8f497c90754cb20a5ed72821d494f2504c480", "model": "qwen/qwen3.8-27b", "out": "243.7"}
+{"key": "2429ccd0fe7a5bfb55637859d8a69bb846418de3786411cee07fcaba12a6d7e4", "model": "qwen/qwen3.8-27b", "out": "71.7"}
+{"key": "3ed7eae564678d4756c27a5d63d85aaa0ef1508bc9ada0a3a0fff028131cc187", "model": "qwen/qwen3.8-27b", "out": "395.7"}
+{"key": "9d288be937567931f3fe919ae62ad8a517b64794238c13984485778be3b45a71", "model": "qwen/qwen3.8-27b", "out": "895.7"}
+{"key": "5fe411900adedb2f5b50371a614fcd1491761bb684d897fdf2eaf72c6a23ab96", "model": "qwen/qwen3.8-27b", "out": "450.5"}
+{"key": "adcda2b4c1757de543cbea0cc5fb1d6445c96c7a3a0e64c3a506b7a1ea96cc04", "model": "qwen/qwen3.8-27b", "out": "139.8"}
+{"key": "ac8619ee1c76132295a8f42ffc8f8d808ca29ac1571f07d48086bb502aa0969d", "model": "qwen/qwen3.8-27b", "out": "700.1"}
+{"key": "d0723b519851a6e3598e976dcd44d718c92602d04c6579825af9dd89c0a04577", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "9a8623aed686b2c6a9e72cedfa60ef8c6e93d9cb0c68206d53bfcfc0d06f9e8d", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "56a0f2be973cad136cee5c8d3dab8ff5da24a413cde90cd81ea566862b26497c", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "d4b3a0451a6e33c9857c517784ac663c21f7c2efb4d7971e72eaeac3f399db80", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "b47cebf81fb4d943d00687aeabc8bf013ba71fb7f96640ca6e2a56b4ca3c075b", "model": "qwen/qwen3.8-27b", "out": "6580.3"}
+{"key": "182dddc3411e7fee3e5333c108f5208f2dcb1ebcbd7f7842c6c84fc6bcb33e5a", "model": "qwen/qwen3.8-27b", "out": "350.0"}
+{"key": "5309c59c2d457dd4174a220b7e9f554a1b576a437609df49f9c0d0c7a6d6cc89", "model": "qwen/qwen3.8-27b", "out": "976.1"}
+{"key": "a488c9d73c5752870de4fdac94ba89396ad3ce3cdd488325bd41ec16cbfc0ac3", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "f6e7478b10300415d5e247b36013f09f1f4b314166bc9175ef932d1c0a79be5d", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "a86b5c9520c1c2c17f011b280a753b86a554ad701e1f9f9b26fe68a612f581e5", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "d943eb171d67a32c3e445ab70a6a456faf315dbe8de7757dd11fa6eb44822505", "model": "qwen/qwen3.8-27b", "out": "5487.6"}
+{"key": "b47665af4aebd24c4fc6e49f1e7ac65958e42e4bb5844432111b2ea7c9b50d5f", "model": "qwen/qwen3.8-27b", "out": "3172.8"}
+{"key": "8fdcf859dcaa521836b03d31a3870cc45fefc52a7717e134ebe06ab324694c5e", "model": "qwen/qwen3.8-27b", "out": "8030.7"}
+{"key": "41ec10aacd57757d14d568c53e533eb7cb17bae0b1a935e5b588cd7384e22bbe", "model": "qwen/qwen3.8-27b", "out": "5739.2"}
+{"key": "94419e1c6414b6970acd1f64a07c4b2ac1ba32df56f36e6de84acea0d5af88ea", "model": "qwen/qwen3.8-27b", "out": "9518.9"}
+{"key": "7849be69a7adabd7abf5eca9fa861d80a3afcf457a6eb03ff8d0c32c250c6234", "model": "qwen/qwen3.8-27b", "out": "5576.3"}
+{"key": "de40f6cd4a4921562403d8257693b434d8e53d87fa08c3db3e0668b39a16d72f", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1ad57bb928dfd20e189de79913a302f1e299d71e1d813eb5df446d7945517aaf", "model": "qwen/qwen3.8-27b", "out": "2175.5"}
+{"key": "f4e576d3040e71ca1445ad7037850bcc58ae62d95baa207999792ed143660c21", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "b72f966596af1b2db109a3a632e5f632127017527824b9a21ce500f1b74eabb6", "model": "qwen/qwen3.8-27b", "out": "153.9"}
+{"key": "58f87a23c175a21407fc415a97ffaf843103ec1a7344b7fe63578732201b34ac", "model": "qwen/qwen3.8-27b", "out": "748.3"}
+{"key": "49103e225e9923409f505b470821cb33e80a0793077148b326380d80af59bf79", "model": "qwen/qwen3.8-27b", "out": "6193.8"}
+{"key": "f590d64960979242842efda6e83651854ff49c4f0b6b96c01cdab1f6f474eb66", "model": "qwen/qwen3.8-27b", "out": "443.3"}
+{"key": "bd714e96352302c45e5bc12d42c28c02166644a9e41216387fc4478477cf2bff", "model": "qwen/qwen3.8-27b", "out": "3332.3"}
+{"key": "1037a8ad28b463d8a8d3b69dac4e302d2010d3e11c91b82fe49ed0689fc2d341", "model": "qwen/qwen3.8-27b", "out": "3445.0"}
+{"key": "f33fbb24a6048e88084fa55fa026388a3791ef25a533cce9ac6053cd7ebecf19", "model": "qwen/qwen3.8-27b", "out": "9946.3"}
+{"key": "c8838befb6431637785c4f662d3ac2357c441d2fd947be38e8305374c5319d78", "model": "qwen/qwen3.8-27b", "out": "9413.5"}
+{"key": "71cc9983759503e4fdc9d61aa6d94a319b277416bc2b614054b584b6c6a962fa", "model": "qwen/qwen3.8-27b", "out": "824.8"}
+{"key": "4b460fb0f4060ab9de7e3d837100bbd74beeaf7babdbd65ae5b255a21d1df52e", "model": "qwen/qwen3.8-27b", "out": "90.6"}
+{"key": "17b1631a5c8414f038cd454021d7fbbf70b1c15a3ce29b5432691d23ef46a1ef", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "34bc921fe0bb6f65cd790f798ea2490d331af26545ac2da9824e79d925004f0b", "model": "qwen/qwen3.8-27b", "out": "5051.2"}
+{"key": "11c5eb609967eab8198e48bca89307e3692e4c8386ee72d181bd4f0526ddbaaa", "model": "qwen/qwen3.8-27b", "out": "760.3"}
+{"key": "a2b10ead9a7f0f4eeed306bf9193bc023cbc244483925c46dc6e743772660374", "model": "qwen/qwen3.8-27b", "out": "924.9"}
+{"key": "405cc2ba1dc9d655af21ab54128a4190e75e7d14c52792ac2caf495527e4f907", "model": "qwen/qwen3.8-27b", "out": "500.0"}
+{"key": "2d979ed5b0d777fe1cbad72893a944529f8ae11c9785d162ba991bc828286944", "model": "qwen/qwen3.8-27b", "out": "7595.6"}
+{"key": "3e84e5b812806bc7215773389f0901a7db8b5d747367ade006cd279453886001", "model": "qwen/qwen3.8-27b", "out": "609.6"}
+{"key": "5b63686a95323fe3666c97b428f5f200ddd418c7524291ca3104a0aa19fbf469", "model": "qwen/qwen3.8-27b", "out": "3240.1"}
+{"key": "59e8cb3ed8ab3450084f6bb58afa70d9934d2de4b1d955d10b75bad3addf935a", "model": "qwen/qwen3.8-27b", "out": "9856.4"}
+{"key": "146037a2c1ea7dddf2bd7fd7875a92753b18bba2902cd5157f9870b8eb5ee45c", "model": "qwen/qwen3.8-27b", "out": "17.4"}
+{"key": "25b86a4dde448de87343cae87c20e39273751a33b9e1783434e22cb1ea1f8c9f", "model": "qwen/qwen3.8-27b", "out": "6104.3"}
+{"key": "ee2393cfc2f0a5a59cab4a19e22b5b53fbb0f190e32a6bba156ec7a4c3954f09", "model": "qwen/qwen3.8-27b", "out": "3071.4"}
+{"key": "09ef968507dffd75fc7ccb0eb83012552999362fcf63d82fd0f7d1ddf5f6d932", "model": "qwen/qwen3.8-27b", "out": "904.0"}
+{"key": "c8f0f96eaac860b66548291ecf9898baa3e4764c0e83fb493154777f21b580f3", "model": "qwen/qwen3.8-27b", "out": "684.1"}
+{"key": "2ac2eaea282c168f02df9a1cb55f65165176f8235efa2268a410ad366f8b363d", "model": "qwen/qwen3.8-27b", "out": "45.1"}
+{"key": "7bcf02610c4816fac4c5ced667fa4d6de9978e2ac3956c7dcf2215f3d0aead10", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "7e5f90f16cb373cf9c09de33abd66104fa12253317fa0345f590ca41e1031255", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "0ed3ff5cf47df59f85e3fd5980d51520637eec25c353bdeb65bdeca304e7b3d4", "model": "qwen/qwen3.8-27b", "out": "8692.9"}
+{"key": "eb6cb27f53e37400177a6612e131c64122260b2adb4ff463e18c415861e495b4", "model": "qwen/qwen3.8-27b", "out": "919.5"}
+{"key": "080313a0ae8ca96e0ed0ae4aba19ed3a19cb42fe3dbd636a90e4b7128f472e0a", "model": "qwen/qwen3.8-27b", "out": "5370.3"}
+{"key": "ecf77c7958eb609f984b9b34465e5beec6d8643d0d20b0e8dac1ff89c54f4ed8", "model": "qwen/qwen3.8-27b", "out": "3742.8"}
+{"key": "3f988f02a177c48beacdd4911d0c5169e5e265f0848445ca34e38444542367e5", "model": "qwen/qwen3.8-27b", "out": "173.3"}
+{"key": "4720cd134d92bd3d1e13fcb1a30fc584d22a4ccfd83feee8d1fbd63f76cab0dc", "model": "qwen/qwen3.8-27b", "out": "403.1"}
+{"key": "82f9b26ad79c7a27a99598d025f87ea31f4db56fbc3c72ebc4f37c684b3d61df", "model": "qwen/qwen3.8-27b", "out": "473.5"}
+{"key": "f66a6cfd84490f8014cd2cc532dc673fc8745037b9cf16ec1d5b968c81294bbf", "model": "qwen/qwen3.8-27b", "out": "19.4"}
+{"key": "f667adaab36b0d3be1d08a5e456dc09b9272b15673e8826dd9be303ed80fefff", "model": "qwen/qwen3.8-27b", "out": "804.1"}
+{"key": "d3d941f759c4e55d92b0aaf3a0723ae463865dbf8f844143f0e7ca607b60f9df", "model": "qwen/qwen3.8-27b", "out": "934.5"}
+{"key": "b4bce93d4ec86ba7e3e7055b745464e993f6cc4c18eec1b52df7aa2313db8760", "model": "qwen/qwen3.8-27b", "out": "4633.1"}
+{"key": "42682a9d0d4131f7c3dbcb7d7fecf366531018580a4aadc23f4712bbd164d6b2", "model": "qwen/qwen3.8-27b", "out": "218.1"}
+{"key": "ccbfbd8c20b621bc54865919a3d8d9684a353933ad518b1a45c7f5d97223b4e9", "model": "qwen/qwen3.8-27b", "out": "12.0"}
+{"key": "2d85b36c1c5bc1507f09f489b9373dfe449878edccc5b0fa8c6de2c82b454973", "model": "qwen/qwen3.8-27b", "out": "257.3"}
+{"key": "258dcac39d334e651ba0f1234201be07363d4a87413f42fc8bb3cf799bcef608", "model": "qwen/qwen3.8-27b", "out": "61.7"}
+{"key": "7f3234860c0840c70830f4d276ea7b3c8e0bef5554a45cadfaa5af85575bcf02", "model": "qwen/qwen3.8-27b", "out": "735.2"}
+{"key": "7e4e1e81b37845cb1425791710557b2d5173ff5b2f5fd46d61db62f747f3812d", "model": "qwen/qwen3.8-27b", "out": "63.6"}
+{"key": "2692bbeb910ab7946d47a936303c7d224ff641e651ba48a0e4f925da954a71d9", "model": "qwen/qwen3.8-27b", "out": "884.2"}
+{"key": "3ef56cc03ff130dc7b31d641ddc255897a38d441e9c1056ae7f44a0ceacb4829", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "959a709104e681e1bb1f53df31fa965f9b3bb48697f37041b24f176e8e9b70ee", "model": "qwen/qwen3.8-27b", "out": "34.0"}
+{"key": "7ac01ec2d78a05d603ce36bbe07a0be235d89b795af35dc98cac81897ab1c664", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "50d18a711348bc177d367a9022b33960334c75603c20a56e44662fa1b62a8e6e", "model": "qwen/qwen3.8-27b", "out": "549.0"}
+{"key": "cffadc876a7889ed29ee463a4d10f0f6c33ec02ffe8bd04fbd256fd069e3333d", "model": "qwen/qwen3.8-27b", "out": "251.4"}
+{"key": "c55bb76b30383f142193b1863e1a16e0940ae0ffdf6a14c223fd56db470fa44b", "model": "qwen/qwen3.8-27b", "out": "750.6"}
+{"key": "b9a1f07d600b7a13e96da4d875434ad54e565c6ed94392f2f63f8049f806369a", "model": "qwen/qwen3.8-27b", "out": "844.5"}
+{"key": "72da542042332c776fa4a3cc74b7fcdb9045222c9d57e582501e35a1c2c3584e", "model": "qwen/qwen3.8-27b", "out": "4904.4"}
+{"key": "0c8f96dfbca8cfc006d9c3ed911a05bc6a5756e87cfe68436635a048652a4b2b", "model": "qwen/qwen3.8-27b", "out": "250.0"}
+{"key": "26e8a1571fb45220192bc37aeacfffb2168610aeb5eaac10dce7dc0f670314e8", "model": "qwen/qwen3.8-27b", "out": "945.7"}
+{"key": "e6c40e5325701783aa42658002211543ac3df5346091e3e6e1cc913fa75b2484", "model": "qwen/qwen3.8-27b", "out": "80.1"}
+{"key": "fb8fd893d181e1479a64eb8bb9ca4ab1f2e4d266652521185da03684647a1aa1", "model": "qwen/qwen3.8-27b", "out": "293.2"}
+{"key": "4b93e79907aec2941b08c7cfe3efdd505c26a02797d35478d56decc6f042fc0e", "model": "qwen/qwen3.8-27b", "out": "2807.2"}
+{"key": "74a0fdd47420dddb9efbde3703cc65120183efafd900654b9268160144588668", "model": "qwen/qwen3.8-27b", "out": "806.3"}
+{"key": "5d707e502ac0d93c0bf055e50c56d736e16086c370219f3db619cfbcb161519a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "40b879c7419dbe3887ede9ad92a7c5122a713cfd6875152d9265f5764ddaa5c4", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "05106eefaade0fe488c1d45cb9f1b82c12d579980ca1d5e3a965a1522cf89f90", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "203af1e2d553012d142b01a0fc827c06dfdaadb044ad8a5b5d20465daa9edd40", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "ebad4ef1ab7170dd019b8a437ce3755623d6e434da3fc13e5cfb75dd7a2d9b25", "model": "qwen/qwen3.8-27b", "out": "70.4"}
+{"key": "855f126369c99c8441f59ec2fc6cc97a29ef3a43a20a5f39b6e2486ad4ff522c", "model": "qwen/qwen3.8-27b", "out": "113.8"}
+{"key": "0b4b134f2e4b0e0113a9dbfd501f9ea2d2b1ea75696c0e8d5e77f83a67863713", "model": "qwen/qwen3.8-27b", "out": "1173.2"}
+{"key": "b7e4f34acebf3e4f06325e9b6ca4ca291aeef4374cf6b549179578ec20c35704", "model": "qwen/qwen3.8-27b", "out": "743.2"}
+{"key": "bb5bbd2363c7c4ccf84f5d30792a25e7d16bc5cf36c180a7f3bf25ce4a01edf0", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "23e01ee66bb57a95dfff417bc3fc7597880d0eac59b98c3d70d115ba12ffe5e1", "model": "qwen/qwen3.8-27b", "out": "13.8"}
+{"key": "cf4832ef925d615e3ebb51e243fbc33956674e24511d228216c7c9da3077d333", "model": "qwen/qwen3.8-27b", "out": "836.9"}
+{"key": "e7804df34c6e92f70ef9e9c7bc3067a25071e1eb9588955e8b8b9091942d6b72", "model": "qwen/qwen3.8-27b", "out": "762.2"}
+{"key": "a77ec722dcbf9209e6e587d8bdefdbc8e5ad3a9d10ed8ab627d2f2fec696184d", "model": "qwen/qwen3.8-27b", "out": "3178.1"}
+{"key": "2e5605d4d914590b5a438b377a19be0f99e2faab2bcb4567e2757a67301e84cc", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1fd008f53ff5dc8757296d1089342ff21fed2e7a7e48055b336d28d39bec7a67", "model": "qwen/qwen3.8-27b", "out": "137.9"}
+{"key": "c8240c3db947a87d6f3578cf754576fa99ff6eeadbe3e24f7bbe06c4221f238e", "model": "qwen/qwen3.8-27b", "out": "172.0"}
+{"key": "01709c67e13255fc97e11dc7a54a0931c6cac691177c31da6716c082ac32ada6", "model": "qwen/qwen3.8-27b", "out": "6097.1"}
+{"key": "088f982dc04212d35cd1b042631176d72844b71ce2cd4ab5b704295064ade512", "model": "qwen/qwen3.8-27b", "out": "2102.4"}
+{"key": "7ae28d28403eb0de6883bcc278a3fb587fec082ca2cfffacdbe798f7f6965eea", "model": "qwen/qwen3.8-27b", "out": "11.6"}
+{"key": "f876e0e1c7855aed61dd44a9afbc2219b0d0529e6d4185f0c1165090fba2c2c8", "model": "qwen/qwen3.8-27b", "out": "107.4"}
+{"key": "6da33e3471357bf91296ccc95202efdeb43ea6358ea621080bd86ed91a4907b0", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "e38b47c42b7de5ac8b660edd9b940603bb9f4eb27a9095a33911e0940cfdc96b", "model": "qwen/qwen3.8-27b", "out": "9896.2"}
+{"key": "14f70bdf8d9a631613a9f12586c84418b959315fe82a67de8861d2832d5da07a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "5f5477d4cf72b6a78a491833a269dc01226be4668b7eb320ed737d4eaaacc6a0", "model": "qwen/qwen3.8-27b", "out": "954.2"}
+{"key": "c088589bdb15eba35fc1f89567d05008b4ac0bdd774f3bd648114fd1d6bb3264", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "28f0b13dbd08fe90b00971d7563afc6be27561f7f24af63359cc3575fabe3c8c", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "eea3a9ebb676e1cf636b8ecc235d618159e6fa46e5db6073eaba98bf69d8757a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "0726c169c1787acc9b8218daa4dea3c37ea7b553e22f34efa10943924214e1db", "model": "qwen/qwen3.8-27b", "out": "182.3"}
+{"key": "c917c2c89b7d83f8b2f736a613ca979ba50f4adc30cc3fbf282c0d3cef5218d8", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "e2a02ccc537932b6d55639c95b011b747b1b4b11c49ac5466de739f1a095c90c", "model": "qwen/qwen3.8-27b", "out": "8949.9"}
+{"key": "237a5a17a451564dc28aa5335d1cdb9ffa450e3f9408b128dc038fc622e03137", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "863692e7d12fcc83adbfffe4cfed0a31000cf1e316fe98668eac588fa2c5a6fe", "model": "qwen/qwen3.8-27b", "out": "15.6"}
+{"key": "47d37d9fe59272d8b53805381267dc99df31c3f0ecfb96a35555495d76e26c5f", "model": "qwen/qwen3.8-27b", "out": "341.3"}
+{"key": "939ee8ef07263e204ac01b599439832fad362ce34f5fbd6c36bf1e4e4071b5a1", "model": "qwen/qwen3.8-27b", "out": "7831.0"}
+{"key": "c855069e34f8404229d5491c26df7db9d4a0aa7a475e9fcd8205e583ad42c1ff", "model": "qwen/qwen3.8-27b", "out": "173.9"}
+{"key": "53be51d4318bb8b7f6662af708ec2bac9872b6e3c436c6224ed8daf2780ab8f4", "model": "qwen/qwen3.8-27b", "out": "199.8"}
+{"key": "5acbd2cd6855c076fb8c92662c565807989e54423b1e848d332672823c10d10d", "model": "qwen/qwen3.8-27b", "out": "11.0"}
+{"key": "3ac40f7c1d023caece03b373e8b153a30f529cecb29ee88138e76865c19d4814", "model": "qwen/qwen3.8-27b", "out": "188.2"}
+{"key": "8a3b2477ee398a3f09978d905f47b1b87ffc428bc73cd044b1429de8ea52b6f1", "model": "qwen/qwen3.8-27b", "out": "67.7"}
+{"key": "637390d2d392c0f38abaa8222b79aef0612fab9d9d6800e2f1dba63e066daaeb", "model": "qwen/qwen3.8-27b", "out": "291.7"}
+{"key": "f39e4eb5f9811907fe89197e887ade6175de8af243ecba75fce7f2277cc8fc83", "model": "qwen/qwen3.8-27b", "out": "901.0"}
+{"key": "b1e49168f2d2da427abf827ecd15e350b89031a0edcd00ee467677fb54c0e2a4", "model": "qwen/qwen3.8-27b", "out": "38.3"}
+{"key": "b3498c5731e256908c4aea266fa301a969d7aea648b0b167779c2f941147619c", "model": "qwen/qwen3.8-27b", "out": "490.2"}
+{"key": "08aec9b41d90b4764c1e0a0efde9a9fbaaf466d7865dfe7f5178d1365f56cf44", "model": "qwen/qwen3.8-27b", "out": "104.5"}
+{"key": "6061092dbe3fc340fbdb0111a4bb362b3583789295f3125303f5b59b4608fdde", "model": "qwen/qwen3.8-27b", "out": "907.7"}
+{"key": "6a1761c816c71edbdd5ace6f9c6f8c5f79b59104012b5c60deb799b33d413b02", "model": "qwen/qwen3.8-27b", "out": "867.1"}
+{"key": "1d7ddcd4bbd79a2d8ed5771ff285913bde7740358fbb5b42e22bf1a1325cfe8e", "model": "qwen/qwen3.8-27b", "out": "951.3"}
+{"key": "af5ade43aea6e7cddc35e0f5f216b66cffed1f913a4219a4bd9cb5984fdaea7a", "model": "qwen/qwen3.8-27b", "out": "982.4"}
+{"key": "8e83ff4daed705631ab02b26e79f5813c494b82460569f509c567f3c06cfc31f", "model": "qwen/qwen3.8-27b", "out": "6207.6"}
+{"key": "53077dcf0367361ebae8eea22b4cc38fdd70f622e6e07398e5f82cc54cc5570a", "model": "qwen/qwen3.8-27b", "out": "9763.5"}
+{"key": "0d3808a09555b01c3070acf5e36d3db35867dbee9809ff8a1765d0d926e79cd1", "model": "qwen/qwen3.8-27b", "out": "174.7"}
+{"key": "2f7bee21a7332158d8e4b2431c81058449fe841908a49379a076ef8807ad1996", "model": "qwen/qwen3.8-27b", "out": "929.5"}
+{"key": "a1033934b55f8d9fbabf2e7f3144bdbd43baabcd70442024869f35fc0208fd1e", "model": "qwen/qwen3.8-27b", "out": "15.1"}
+{"key": "950502d5846eb67366df41d9ed478c2bd6b9d964f2ae8f24faeb336f40473625", "model": "qwen/qwen3.8-27b", "out": "342.6"}
+{"key": "49a5c2564e22358f57d2ee5bd25d8fa9bb77e27375c4424da5794985e30086c8", "model": "qwen/qwen3.8-27b", "out": "418.3"}
+{"key": "e50b7b9a0769dfccfe307bb551d49c52f6beca8d4bf9dbcb869d5af8d96660f3", "model": "qwen/qwen3.8-27b", "out": "243.7"}
+{"key": "791a6547d026ccfc6f718e0e7c9094b96799348d70c84723502cd71082b958f7", "model": "qwen/qwen3.8-27b", "out": "71.7"}
+{"key": "90b556df7a0affce5f1523bde81cee8486d1aa732011483f0b5bd99f21d68555", "model": "qwen/qwen3.8-27b", "out": "395.7"}
+{"key": "612a39e40ae1d8b0954e07ddc888fa1b4749a17a9cd687e2bcb9552a24bffe4d", "model": "qwen/qwen3.8-27b", "out": "450.5"}
+{"key": "48bdfc85ae44e62e4a6412658da1763ed21eb6ad230996c118a87fae8e84cdee", "model": "qwen/qwen3.8-27b", "out": "139.8"}
+{"key": "734079864eb420ae9e2e637599aaf059f52913800ae489a86f57fc65974b829f", "model": "qwen/qwen3.8-27b", "out": "700.1"}
+{"key": "8b2899cfdce33adb6974f3d132ee0ef775ab0af1d553c3d49dbf2c59ccba4827", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1e8b70de4e80bf7b87acbd90b42fb76cd66c9d496285c7745b9e71fddfd1aee8", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "165976f607ee184206d096c6c61961beb5dc833b9b82d32088d57ed74d0adf5d", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "cd6292c6ad3c3cd306abc16f78758a5e35ffdd2e091e759582c056bf8e258ec1", "model": "qwen/qwen3.8-27b", "out": "55.3"}
+{"key": "2e6e2eef98d8e60d5ca222de7a31fc9fedb5789a34cf2cff61863228527b3f28", "model": "qwen/qwen3.8-27b", "out": "6580.3"}
+{"key": "72ee73b92adfd21e6dca74c837fdb5d337d2f11878f88ff9540ce1c7839b29b6", "model": "qwen/qwen3.8-27b", "out": "350.0"}
+{"key": "b67c6527c47da273cb2c5f3a90c2a1058d6a6209a9fdd0391ccd5abd7b765bb0", "model": "qwen/qwen3.8-27b", "out": "976.1"}
+{"key": "2dbbd8d12043a2eed9724b79c208d00e2983e81a1272a4ed9d0cbd6d9fbc8362", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "3eab100d968ce2bc3aeaa49b5ea9f4fc05c335f64a81b8697cb8d9e438a0c763", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "61ee7cf2de56637fa5c31f866c0212f59431609636debc69e1e3f0fa3a3adc49", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "826ecb535ace9a10093a38ceea48344fc899c953ece36fa71f0173d173e82d68", "model": "qwen/qwen3.8-27b", "out": "40.3"}
+{"key": "3fc9e2facf7e82aae71193a4ed54716d403fe8a1e3e4ebe1dbe5fbca85e89734", "model": "qwen/qwen3.8-27b", "out": "3172.8"}
+{"key": "f3fb856f8a85577b7113d4c8bfb7f25a4eba6e361436663457cd5c642408f2dc", "model": "qwen/qwen3.8-27b", "out": "8030.7"}
+{"key": "a6bf920c504a6bbfa6a4a29878d94dfd63b9d1e2303560cca71b8efa8ec904e8", "model": "qwen/qwen3.8-27b", "out": "4266.7"}
+{"key": "a4103be261a1f76ebda61ff67576e005bdaa4b4e8234282dfc7646d2af64e95f", "model": "qwen/qwen3.8-27b", "out": "9518.9"}
+{"key": "89677de833516b25ad8127710536a2000db19af3fcc74891f643520d084c7bba", "model": "qwen/qwen3.8-27b", "out": "5576.3"}
+{"key": "6e70c331b508aa120796d92fdc90090d5feb736012bf969dee2f585c602f4ed0", "model": "qwen/qwen3.8-27b", "out": "91.8"}
+{"key": "afe7b6c03532516c08a1d2ad8af297b41e479ef34386ce9ad15cc1c1c5643f26", "model": "qwen/qwen3.8-27b", "out": "2175.5"}
+{"key": "ef9b8ec3f4849cea8b8a5d50fe288062f949f942b783b5d801e3f530b71ba880", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "bd656d5d8882c5774ae729006c0be0e6ed939afa068a6b665d7c250e2189e071", "model": "qwen/qwen3.8-27b", "out": "153.9"}
+{"key": "de6cf31f29e92c4eb0c6e76683a4f8fbea4a54fbd303ca45e7b60499e8ec18d3", "model": "qwen/qwen3.8-27b", "out": "748.3"}
+{"key": "e8d062261f81d255f4fffed17b0387ecd12386307e8816300bc969a62680d365", "model": "qwen/qwen3.8-27b", "out": "6193.8"}
+{"key": "b2050661b0ecb4b2de41402d930e24fe3bdc7d63f4796b4e9ecd0dac7edfeb31", "model": "qwen/qwen3.8-27b", "out": "443.3"}
+{"key": "4a70de4fa7e21b940804209682d979e71a4055e2bdc0476ddfae07deb452a17a", "model": "qwen/qwen3.8-27b", "out": "3332.3"}
+{"key": "5d4e989ac0e7e5d4759206b93331df70ad65e1c2aae54cc99be46538bee706b0", "model": "qwen/qwen3.8-27b", "out": "3445.0"}
+{"key": "78e4facbf6ca397e2b886fb04751ecc260b9a2b1c340e1e3e93076c89c8eb59f", "model": "qwen/qwen3.8-27b", "out": "9946.3"}
+{"key": "13a7d9d0cb59e32dc0295eaac84edc128fdf156c3bb4b52d601e86f5e27a3688", "model": "qwen/qwen3.8-27b", "out": "9413.5"}
+{"key": "00d1f1f885d5aa85f41f978828b9ba0e2d4ab9972d18d441152047c84d48b273", "model": "qwen/qwen3.8-27b", "out": "824.8"}
+{"key": "f95e43a15e84c6ba4f034626cce3b432f62b08bcb93bbc170ee3456b70d09a9d", "model": "qwen/qwen3.8-27b", "out": "90.6"}
+{"key": "518496af426f5469d46dd1d4a22cd9b42294219f062192dbe276476bb75b7bc9", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "41696f25a73967092d9902fcb0c28ac0c7fd9c2ac993f9fe60b51c71fb6f5b6f", "model": "qwen/qwen3.8-27b", "out": "5051.2"}
+{"key": "7a6f8b2e57baf0ddce9e89fbf79e6a13ab748ea7dec72876934c65d39fda2681", "model": "qwen/qwen3.8-27b", "out": "760.3"}
+{"key": "033f7a297c2517deb147b8fc526bf6673d4951b65a7b897d84fa9bae69afbd63", "model": "qwen/qwen3.8-27b", "out": "924.9"}
+{"key": "dfbed5fbe6369776d7f1eaaa33ea3bceb3e1951ca83292519c6a6fbb4e60e80e", "model": "qwen/qwen3.8-27b", "out": "7595.6"}
+{"key": "20869d8d9a3819cea6f68fb4c59251e14fdc74efc3d5d8ebecb99ab96f4e683f", "model": "qwen/qwen3.8-27b", "out": "3240.1"}
+{"key": "a3478a7fcd4c5f2d869ef9dd6e32e7c1be121b8e45ab545fb9c2436414d4be64", "model": "qwen/qwen3.8-27b", "out": "9856.4"}
+{"key": "91d04380a4c4aae63efe7dc1f22a335798d465f57e7a46a2a8d46809c66619f7", "model": "qwen/qwen3.8-27b", "out": "17.4"}
+{"key": "cd7fe7fbed3e496f59496af5fcb6784b80bd422d3a7e765f93f45f159ca0f1d7", "model": "qwen/qwen3.8-27b", "out": "435.9"}
+{"key": "73f8264f348160f2879392f941e4032f1fddd8b8d172bdc0665a0e189946d252", "model": "qwen/qwen3.8-27b", "out": "6104.3"}
+{"key": "f268a75654d30de9b1112c1af75914e42063d725d2abfacf424b843e9ffe0e8c", "model": "qwen/qwen3.8-27b", "out": "3071.4"}
+{"key": "dd51b559d213fb166546dfab68dbf8d305e9a8e056dba7219db6108b13cf14cd", "model": "qwen/qwen3.8-27b", "out": "45.1"}
+{"key": "e9c0f79455c0c147ac403830c0c5b9fd040e855a780eaa11fd2a5b0d05df2644", "model": "qwen/qwen3.8-27b", "out": "6054.3"}
+{"key": "bcaef91dcd3b00c6099e143f3acf23073adc51f7805217afeb5fba7663788598", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "2c0fa4b0c5026970d9103971597f608ffa0137cd6bc04cff0c5c7df39d099ec8", "model": "qwen/qwen3.8-27b", "out": "8692.9"}
+{"key": "40300d84afdf0e25bb6219c7654b9d95a2e5e961271d8885fecef28370bc067e", "model": "qwen/qwen3.8-27b", "out": "5370.3"}
+{"key": "be386c4b828fb312cc33ac9f34c6892537b60ce3cef9bfdd7964d3b14a371e16", "model": "qwen/qwen3.8-27b", "out": "3742.8"}
+{"key": "123713b35115b7fbf925cf709adbddd410d3992a743047ee3a415327b8697747", "model": "qwen/qwen3.8-27b", "out": "173.3"}
+{"key": "3f3ec9d49a1055edb8f8ec573e6e4761e2862185403bd2a941f24b21b2f5d5ce", "model": "qwen/qwen3.8-27b", "out": "473.5"}
+{"key": "ec36df2f30551c24c73523fd16fa6831e235e3dbe51bbee80b91ac82b283a445", "model": "qwen/qwen3.8-27b", "out": "19.4"}
+{"key": "02145b7886c3d32512a7f9b1eeede3cbc3a36db51be0a416c2d2d0e8ba9dd7e6", "model": "qwen/qwen3.8-27b", "out": "804.1"}
+{"key": "fd731e57ed68da039ed42d2da8a2da4684393f547be0fe4fbe9a6c0a01f08fcf", "model": "qwen/qwen3.8-27b", "out": "4633.1"}
+{"key": "2051a705a58f268cbfe5ed6fc35c2db40cac627e9794ddbdcba8adead5687e59", "model": "qwen/qwen3.8-27b", "out": "12.0"}
+{"key": "3f09537c9359383cc422977e094ae804c874b8b2e2baf303cd2c77b2e4c0fafe", "model": "qwen/qwen3.8-27b", "out": "257.3"}
+{"key": "75eb45c9f0bf747f01ecdaca88d9f00c2de13239cd05d36549b02c1a2d3b0a3e", "model": "qwen/qwen3.8-27b", "out": "61.7"}
+{"key": "d5e5d0d5281dfd4cc166df32dd0550ac276455e3fb385b3b3448ec552646a9b1", "model": "qwen/qwen3.8-27b", "out": "63.6"}
+{"key": "3b8ef8e2c7a5fc479eedfb559ca6766131b29e802667f6768de59dc0b77a55af", "model": "qwen/qwen3.8-27b", "out": "884.2"}
+{"key": "4873703b3b44c2cf1e156dbd61496d3eda6512cfa5c0ec2478045a8adf96beb2", "model": "qwen/qwen3.8-27b", "out": "34.0"}
+{"key": "3d50197ca46aedf56aef779827031b84ee7546edd88c8f85e4fd712707c16b23", "model": "qwen/qwen3.8-27b", "out": "251.4"}
+{"key": "3e9dd4cebcca938f9cf20ea8b8babdc6e13146ae0b4cd071ff5e6bc0143ea62c", "model": "qwen/qwen3.8-27b", "out": "750.6"}
+{"key": "e6654aeeedd509c03ba3f22a1bd7727ad288b3d405469ec752fe28bd438dfb9d", "model": "qwen/qwen3.8-27b", "out": "844.5"}
+{"key": "fae171b2c8f90b9de52e0e21559186918cb71309ccf1fb385d1ca1f184eeaccc", "model": "qwen/qwen3.8-27b", "out": "4904.4"}
+{"key": "d08a8418edfa653e47c7c9dcde8ecbdcb4dc329c1bcbb8dbbbc467705354a8d7", "model": "qwen/qwen3.8-27b", "out": "250.0"}
+{"key": "8c20acc9446a73c8fd0460274d4f72e23511b177a41a1a7513cdd5a2d4952533", "model": "qwen/qwen3.8-27b", "out": "2807.2"}
+{"key": "be4e7383e52f7a56eb1a8f51d07af60a64ee187a9b00450a64ff9ce1319aeb77", "model": "qwen/qwen3.8-27b", "out": "806.3"}
+{"key": "1305f443cf8049fb081503b29d9b41b03f0b030c9433d8495ff67f21da79ad45", "model": "qwen/qwen3.8-27b", "out": "70.4"}
+{"key": "ca110b6bada91632c0361e42529b58f48014ccb83cdf696a0029fc868be7db62", "model": "qwen/qwen3.8-27b", "out": "113.8"}
+{"key": "2933c3059d6aa8ac709d28e00b5e86d3e5cd41d33244b212b4535d5c1c3a548e", "model": "qwen/qwen3.8-27b", "out": "1173.2"}
+{"key": "f71a3594b75bfe510813662c22d869d88e1a8110c6828077341619226e905196", "model": "qwen/qwen3.8-27b", "out": "743.2"}
+{"key": "8a7c95f67c469e7b645994fd252b43daebe01489a28d4268dea3dedc580fa1c8", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "9276e69c6ad4a2d72d17c0db2c45f9ba08461663f0c75607b9c9c88883c897ca", "model": "qwen/qwen3.8-27b", "out": "13.8"}
+{"key": "2ad73d2a18790e70dfad39a6ce7dae35e73e2869435398b661f6367424b96ff5", "model": "qwen/qwen3.8-27b", "out": "836.9"}
+{"key": "30d56d4d81a6ef628a92e8eed98c8d058a04296fc9867a6b6d87cc376c554bd8", "model": "qwen/qwen3.8-27b", "out": "762.2"}
+{"key": "7d05295c0aab4f732d688ed876e731512bb74eeddea0170d6c70056e52eff6bc", "model": "qwen/qwen3.8-27b", "out": "137.9"}
+{"key": "5ac3593fa61383023621dae51b7c837e6f8d650c4de9188c821fdf9ec51621bf", "model": "qwen/qwen3.8-27b", "out": "6097.1"}
+{"key": "cb24432a9a50fc82876a4dd4a9d36da884068209e72c8bb3ff3024cf675c6ad9", "model": "qwen/qwen3.8-27b", "out": "2102.4"}
+{"key": "b9c42512a7a2da08bf825f99816815c78d9a51d8ca29a2dae1d61c2d93299472", "model": "qwen/qwen3.8-27b", "out": "11.6"}
+{"key": "b5e536ccb45136c87d8531a13db981ce9306ad272e6c2a9d5388cc8d7fe93b88", "model": "qwen/qwen3.8-27b", "out": "107.4"}
+{"key": "0318214a051fbe965c55c81bdc11893dca7bd0d7ebcb2ef73eab6f1eebbc64f8", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "9f28a815940506352e57f261b4b31997948def3ea4b8a2ab7d6c19ee980ae466", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "d3ac6b9f2e9e7cc217e30e0339c4eb348db7afbefd211ca5fde58cf751d72857", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "60fe6298082356eb0ee1914d67275ac3d0a142151f6381be835d13e5c48aa473", "model": "qwen/qwen3.8-27b", "out": "182.3"}
+{"key": "35a6fa9d42855c34953204bf5abf619ed036b1259926746cec361253f7ba33e4", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "cebda246bcfee71c0dae91d4c94c0a9dd075b76cb94b622e39f4f464e1d1524e", "model": "qwen/qwen3.8-27b", "out": "8949.9"}
+{"key": "6906e0838c77fcbfaf8e642d2ecb9aeb57d1a570b0b4c9b354a9941cc4a2ae88", "model": "qwen/qwen3.8-27b", "out": "15.6"}
+{"key": "e6db99c00ef781db44c44ffe05bc8629a1f375fc5d525da7a89f54ab182a983a", "model": "qwen/qwen3.8-27b", "out": "341.3"}
+{"key": "c29a8c894ac3a3ff5991f2f32560ddc100907daba165e53702b07af6b526d32f", "model": "qwen/qwen3.8-27b", "out": "7831.0"}
+{"key": "f306ff87a6cad7a4af92ad898aca46ff060d00109224ba2550890365c53b09ec", "model": "qwen/qwen3.8-27b", "out": "173.9"}
+{"key": "caf18e0092aeffd11ad576fd513ed366cf42dd95fda9db7573d1c77c7d9c40d5", "model": "qwen/qwen3.8-27b", "out": "199.8"}
+{"key": "74bbf2cde25b40ea3fa62fd74523af0263b0cb175a46923b2172652a55e985c4", "model": "qwen/qwen3.8-27b", "out": "11.0"}
+{"key": "54dfd59ffb42e2ec72abc9e29cfb4d6af95c12262d68b3e3a9abeae011433a4f", "model": "qwen/qwen3.8-27b", "out": "188.2"}
+{"key": "d8739d093dfbeb1c8700868f2d1ecf35146e9ee77cbe8cc8cb3f833d249f261f", "model": "qwen/qwen3.8-27b", "out": "67.7"}
+{"key": "7c923d6b0b26440be4227f3c01c39f0ec954324c0a016625c95acb220b530461", "model": "qwen/qwen3.8-27b", "out": "901.0"}
+{"key": "2158a3915c66c0447c07adaecfa1ccb4b5a27b79b1d09f48dc5b534be739ec84", "model": "qwen/qwen3.8-27b", "out": "38.3"}
+{"key": "b75152b54168f31a7e957c0e9522455aad8d5b74664492c3fb1d2b47024f9d4a", "model": "qwen/qwen3.8-27b", "out": "490.2"}
+{"key": "71f76eb1805864e1e1b28d60d8c7eb140d3d33d1cd397ab7b035dff4718cb1af", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "ec9a984c850a511be07e9bbbec1127341f5ef8d7746b3584f01ee355a42163c8", "model": "qwen/qwen3.8-27b", "out": "867.1"}
+{"key": "870f16c29d4bb5f022ab39582a70fb91cf830b3dad665fc64aa4f25f4960f5a3", "model": "qwen/qwen3.8-27b", "out": "982.4"}
+{"key": "8ad86be8eb775a6972a1d08b76455a705780992ac564d81c80189319236310d2", "model": "qwen/qwen3.8-27b", "out": "6207.6"}
+{"key": "65bdcc25e2bb6e5c21b575ff3bec6daf937d922552129f0ad7b3b83232efd484", "model": "qwen/qwen3.8-27b", "out": "4621.3"}
+{"key": "a8969dbca32ef69e0007b86cf63b2f2acec508b1c813b1428ce562bcfde46700", "model": "qwen/qwen3.8-27b", "out": "174.7"}
+{"key": "2cd97e3ab92f6266216dac90f50c64e03108bc9e90ba68a9f3cfcbc69f760e8b", "model": "qwen/qwen3.8-27b", "out": "15.1"}
+{"key": "c3d8b243307cd0005bdbb16875df40fadfe15f2ce50e3e8671df147003eea03a", "model": "qwen/qwen3.8-27b", "out": "218.3"}
+{"key": "08ee6be078d6e4bec826dd12655d2a2ca14ee0ed5ffcab4d6f130b930f2b0772", "model": "qwen/qwen3.8-27b", "out": "178.1"}
+{"key": "c2cdbc81828b3cf7c54ca72df90734be058e4d995018a368d64a033770217ee1", "model": "qwen/qwen3.8-27b", "out": "418.3"}
+{"key": "9bf4c37122a6d494fa448cdfe4563886cc117181c56ab3689333b9bfd99756be", "model": "qwen/qwen3.8-27b", "out": "243.7"}
+{"key": "01504e740d4232146953afed3d907d1ba2cf75e3c1e290bacc569dde47c02404", "model": "qwen/qwen3.8-27b", "out": "395.7"}
+{"key": "370e5ef84c0a920354c6487c90182c06d80b9ff689d72f24f64debbe5f5b006a", "model": "qwen/qwen3.8-27b", "out": "450.5"}
+{"key": "99c760d719329f7a7d937253f6facaf536fdeb65a0c76537b578517235d82f40", "model": "qwen/qwen3.8-27b", "out": "139.8"}
+{"key": "4543960ae9f888ced5b2c342e4448f959ead35e66f52091db2d8ccc8fb981b2a", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "d959f8e69700b0c3c01f108cd36cbf1488748a293d0d0a567412a80f89b06f3e", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "a90950d57a511b2a3549165fb248de75b49ffb3e5268cd15504342d4266a5378", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "6c6e32bd483982c1922e8af83e27015ac8fb41d044ab474dbd1f0f0aae1f5d46", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "179b22df3589c82c25ed3ec1db929729099ddf7793f0fc2f7c0ffb557d8b7eb5", "model": "qwen/qwen3.8-27b", "out": "6580.3"}
+{"key": "e282ea29b4bf05a113a8337bb5bfab0ce5fc7733cd4a3123f8551821a102862f", "model": "qwen/qwen3.8-27b", "out": "350.0"}
+{"key": "68ae8a0c58b1baa6faa3cd96da3d5ad16d09a607758c1fefa408f1284eae9cac", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "1456781a5d468f279d1a1370f45187631c38005c16f2a985dbd31aa2247d0b50", "model": "qwen/qwen3.8-27b", "out": "40.3"}
+{"key": "d2141fd08009c2cef61281ad035e432ebd9618f8114b6265c1b4b206c9f1ff77", "model": "qwen/qwen3.8-27b", "out": "3865.8"}
+{"key": "89c1c96ac302b89c39f23c571d2db3cc4f9841440455df9c1b77efddac8f1bf4", "model": "qwen/qwen3.8-27b", "out": "9518.9"}
+{"key": "88f6c28f40e16662c14d8f49c0bf36444839c53cbb2c0f345b0046dabe2f40d2", "model": "qwen/qwen3.8-27b", "out": "5576.3"}
+{"key": "c4d870ef0b740e74994d217d08e0fbaac3b484f00c760a2046b98dda8a2df534", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "177457efdb358280bc2076444d39ad64ef310bd994aac81d0c8ea19395280650", "model": "qwen/qwen3.8-27b", "out": "2175.5"}
+{"key": "3b4e482c918d29c0a286c9ba7502eb73bf22ae2ecb332abe261a8327c318ac60", "model": "qwen/qwen3.8-27b", "out": "NOT FOUND"}
+{"key": "461af8f54c0ce217aa61cb52107d46c4454bd320957c924c94fa2e1a84025171", "model": "qwen/qwen3.8-27b", "out": "153.9"}
+{"key": "bb72e487ef0d7e2bce27fd0995b5b8b280aa51f2483354ded85f1f4c8466460e", "model": "qwen/qwen3.8-27b", "out": "748.3"}
+{"key": "6d2c2a9c1b4aa0027b4272bd1801927d1c50a2f3ad60997b8c636a4c13d61e68", "model": "qwen/qwen3.8-27b", "out": "443.3"}
+{"key": "f6a6fcfee0d4bced731838ce78084779428dc8d5be71ccc22a444f35c3445680", "model": "qwen/qwen3.8-27b", "out": "3332.3"}
+{"key": "372b98fb4a37dbbceac26a2e78969d76f8b21f2a63a68ca8d0fff32dac5437be", "model": "qwen/qwen3.8-27b", "out": "3445.0"}
+{"key": "aadaef4632361f1fd341694bb48961554522948b905e29563f1ab84e215fd812", "model": "qwen/qwen3.8-27b", "out": "9946.3"}
+{"key": "dbbf4af37083120bc5adb181d1f027755cb8938c6fcd8da210ff6c04d2ca03e6", "model": "qwen/qwen3.8-27b", "out": "9413.5"}

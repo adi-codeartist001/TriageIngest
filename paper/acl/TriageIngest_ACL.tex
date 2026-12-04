@@ -1,0 +1,456 @@
+% TriageIngest -- ACL-format research paper (official acl.sty, final/camera-ready mode).
+% Build:  pdflatex TriageIngest_ACL && bibtex TriageIngest_ACL && pdflatex TriageIngest_ACL && pdflatex TriageIngest_ACL
+% Every number comes from numbers.tex (written by scripts/make_numbers.py from the result files); use \V{key}.
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\input{numbers}
+\input{examples}
+
+\definecolor{cFast}{HTML}{9A9A9A}
+\definecolor{cMed}{HTML}{E8743B}
+\definecolor{cHeavy}{HTML}{2A6FD6}
+\newcommand{\yes}{\checkmark}
+\newcommand{\no}{--}
+\newcommand{\sys}{TriageIngest}
+
+\title{TriageIngest: Efficient Heterogeneous Data Ingestion\\for Retrieval-Augmented Generation}
+
+\author{Aditya Jain\quad Aditya Srivastava\quad Aekta Goley\quad Aastha Yadav \\
+  \textbf{Dr.~Ruby Panwar\quad Chhavi Bajpai} (faculty mentors) \\
+  Department of Computer Engineering and Applications \\
+  GLA University, Mathura, Uttar Pradesh, India}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A retrieval-augmented generation (RAG) system can only retrieve what ingestion has extracted. Real collections mix born-digital text, ruled tables, scans, charts and CSV files, and the right extractor changes from page to page: the PDF text layer costs under a millisecond but misses scans, while OCR with table recovery costs up to two seconds a page. We present \sys{}, which decides page by page how much extraction to spend under a user-set budget. A profiler reads eleven cheap signals per page, random forests predict the extra answerable questions and the time of each stronger path, and a greedy planner spends the budget where predicted gain per second is highest. On a synthetic mixed-format benchmark with exact answer locations (\V{nTestPages} test pages, \V{nTestQ} questions), \sys{} keeps \V{rf30OfHeavy} of the evidence recall of heavy extraction everywhere at \V{rf30CostPct} of its cost and beats random page selection by \V{randMin}--\V{randMax} points at equal budget; its edge over routing whole documents is small and mostly not significant. Removing table rules before OCR raises scanned-table evidence from \V{ruleOffEv} to \V{ruleOnEv}; most remaining losses are low-resolution scans, which the router partly recognises through a generator artifact. Code: \url{https://github.com/adi-codeartist001/TriageIngest}.
+\end{abstract}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2.2mm]},
+  box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=3pt, text width=6.6cm, fill=white},
+  path/.style={draw=#1, line width=0.9pt, rounded corners=2pt, align=center, inner sep=2.5pt, text width=1.95cm, minimum height=1.05cm, fill=#1!8},
+  lab/.style={font=\scriptsize\bfseries, text=black!70},
+  ar/.style={->, draw=black!60, line width=0.6pt}]
+\node[box, fill=black!4] (in) {\textbf{Mixed collection}\\[-1pt]{\footnotesize born-digital text, ruled tables, scans, charts, CSV}};
+\node[box, below=4mm of in] (prof) {\textbf{1\,\,Profiler} {\footnotesize (no OCR, \V{profMs}~ms/page)}\\[-1pt]{\footnotesize 11 signals: words, numeric lines, images, image area, drawings, \dots}};
+\node[box, below=4mm of prof] (rt) {\textbf{2\,\,Router} {\footnotesize (random forests)}\\[-1pt]{\footnotesize predicts, for medium and heavy: extra answerable questions (gain) and seconds (cost)}};
+\node[box, below=4mm of rt] (pl) {\textbf{3\,\,Budget planner}\\[-1pt]{\footnotesize buys the upgrades with the highest predicted gain per second until budget $\beta$ is spent}};
+\node[path=cMed, below=6mm of pl.south, anchor=north] (m) {\textbf{Medium}\\[-1pt]{\scriptsize layout-aware tables\\ 20--33~ms/page}};
+\node[path=cFast, left=1.5mm of m.north west, anchor=north east] (f) {\textbf{Fast}\\[-1pt]{\scriptsize text layer\\ $<$1~ms/page}};
+\node[path=cHeavy, right=1.5mm of m.north east, anchor=north west] (h) {\textbf{Heavy}\\[-1pt]{\scriptsize OCR, table recovery\\ 0.02--1.7~s/page}};
+\node[box, below=6mm of m.south] (ix) {\textbf{4\,\,One store}\\[-1pt]{\footnotesize BM25 + TF-IDF + entity graph, fused by RRF; SQL table store}};
+\node[box, below=4mm of ix, fill=black!4] (out) {{\footnotesize top-5 evidence for a question (input for an LLM)}};
+\draw[ar] (in) -- (prof); \draw[ar] (prof) -- (rt); \draw[ar] (rt) -- (pl);
+\foreach \n in {f,m,h} { \draw[ar] (pl.south -| \n.north) -- (\n.north); \draw[ar] (\n.south) -- (ix.north -| \n.south); }
+\draw[ar] (ix) -- (out);
+\node[draw=black!45, dashed, rounded corners=2pt, align=center, font=\scriptsize, text width=1.45cm, inner sep=2pt, left=3mm of rt, fill=black!2] (cal) {offline, once:\\ calibration split, all three paths run};
+\draw[->, dashed, draw=black!50] (cal) -- (rt);
+\end{tikzpicture}}
+\caption{\sys{} decides the extraction path of every page under a budget $\beta$. The router is trained once, offline, on a calibration split where all three paths were run. Path costs are measured means (Table~\ref{tab:paths}).}
+\label{fig:overview}
+\end{figure}
+
+% =====================================================================
+\section{Introduction}
+
+Retrieval-augmented generation answers a question by first retrieving passages from a document collection and then generating from them \citep{lewis2020rag,gao2023survey}. Consider a finance office that wants an assistant over twenty years of its records. The archive holds born-digital annual reports with ruled tables, circulars that exist only as scans, charts pasted into presentations and CSV exports from accounting software. Whatever the assistant answers is bounded by what \emph{ingestion}, the step that turns these files into searchable chunks, managed to extract. Evidence lost at ingestion cannot be retrieved later by any index.
+
+Pages fail in different ways. The PDF text layer is fast to read, but it flattens a table into a stream of numbers that no longer says which value belongs to which row and column \citep{yu2025tablerag}, returns nothing for a scan, and returns only the caption of a chart. Layout-aware table parsing and OCR avoid these losses, but OCR quality itself limits RAG accuracy \citep{zhang2025ohrbench} and the heavy path is far slower. In our measurements, reading the text layer of about 400 mixed pages takes \V{fastSec}~s and leaves \V{fastMiss} of the questions without evidence, while heavy extraction of every page takes \V{heavySec}~s. Scans and charts are only \V{scanChartShare} of the pages but account for \V{scanChartHeavyTimeShare} of the heavy-extraction time. Uniform heavy extraction therefore spends most of its time on pages that gain nothing from it, and a single cheap parser loses exactly the pages that matter.
+
+\sys{} treats ingestion as a budgeted choice made separately for every page (Figure~\ref{fig:overview}). A profiler reads eleven signals from the text layer and the PDF object list without running OCR. Random forests, trained once on a calibration split, predict how many extra questions the medium and heavy paths would make answerable on that page and how many seconds each would take. A greedy planner then buys the upgrades with the highest predicted gain per second until the budget is spent, which turns the budget into a dial between cheap and complete ingestion. Every path writes the same chunk format into one index, so retrieval does not depend on the routing decision.
+
+We built and measured the whole pipeline, and we report what did not work as clearly as what did. Our contributions are:
+\begin{itemize}\setlength\itemsep{1pt}
+\item A page-level formulation of heterogeneous ingestion as a multiple-choice knapsack problem, solved with learned gain and cost predictors and a greedy planner, together with a three-path extractor that keeps table cells bound to their columns and stores tables in SQL (\S\ref{sec:method}).
+\item A controlled benchmark with exact page-level ground truth and an evaluation that reports recall and extraction time together, against uniform, rule-based, cascade, document-level, random and oracle routing, three router model families and an off-the-shelf parser, with document-clustered confidence intervals (\S\ref{sec:setup}--\ref{sec:results}).
+\item An analysis of where effort pays and where it fails, built from our own runs: a page-by-page case study, an ablation of table-rule removal before OCR, an error analysis by scan quality, a shortcut the router learned from the data generator, and the effect of the PDF library version on the conclusions (\S\ref{sec:analysis}).
+\end{itemize}
+
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{RAG over heterogeneous data.} RAG pairs a retriever with a generator \citep{lewis2020rag}; \citet{gao2023survey} survey its naive, advanced and modular forms. Several systems target mixed data. TableRAG combines text retrieval with SQL over tables and shows that flattening tables loses the structure needed for reasoning \citep{yu2025tablerag}. HM-RAG uses decomposition, retrieval and decision agents over vector, graph and web sources \citep{liu2025hmrag}. HetaRAG argues that vector indices, knowledge graphs, full-text engines and relational databases are complementary and plans to fuse them in one retrieval plane; its technical report describes preliminary work \citep{yan2025hetarag}. HERB builds an enterprise benchmark and finds retrieval to be the main bottleneck \citep{choubey2025herb}. All of them start from text or tables that are already extracted.
+
+\paragraph{Extraction quality.} OHRBench shows that none of the OCR solutions it evaluates is good enough to build a high-quality RAG knowledge base, and that RAG performance falls as OCR noise grows \citep{zhang2025ohrbench}. It compares whole OCR systems; it does not choose an extractor per page or consider cost.
+
+\paragraph{Spending computation where it helps.} \citet{qu2025chunking} find that the cost of semantic chunking is not justified by consistent gains, a cost--benefit question asked about chunking rather than extraction. Adaptive-RAG trains a classifier that picks no retrieval, single-step or multi-step retrieval for each question \citep{jeong2024adaptiverag}, and FrugalGPT cascades language-model calls from cheap to expensive under a budget \citep{chen2023frugalgpt}. Both decide per query, at answer time.
+
+\paragraph{Gaps.} Table~\ref{tab:related} summarises the comparison. Among the works we reviewed, (i) ingestion is assumed to be solved even though OCR noise is known to hurt RAG, (ii) no system chooses the extraction path per page under an explicit budget, and (iii) no study reports the cost and the recall of ingestion together as a frontier. \sys{} addresses all three; like TableRAG and HetaRAG it also keeps tables queryable through SQL.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Work & Decided per & Budget & SQL & Raw files \\
+\midrule
+RAG \citeyearpar{lewis2020rag} & -- & \no & \no & \no \\
+TableRAG \citeyearpar{yu2025tablerag} & -- & \no & \yes & \no \\
+HM-RAG \citeyearpar{liu2025hmrag} & -- & \no & \no & \no \\
+HetaRAG \citeyearpar{yan2025hetarag} & -- & \no & \yes & \no \\
+HERB \citeyearpar{choubey2025herb} & benchmark & \no & \no & \no \\
+OHRBench \citeyearpar{zhang2025ohrbench} & benchmark & \no & \no & \yes \\
+Qu et al. \citeyearpar{qu2025chunking} & chunking & \no & \no & \no \\
+Adaptive-RAG \citeyearpar{jeong2024adaptiverag} & query & \no & \no & \no \\
+FrugalGPT \citeyearpar{chen2023frugalgpt} & query & \yes & \no & \no \\
+\midrule
+\textbf{\sys{}} & \textbf{page} & \yes & \yes & \yes \\
+\bottomrule
+\end{tabular}
+\caption{Related work. \emph{Decided per}: the unit at which a system chooses how much computation to spend (benchmarks and studies choose none). \emph{Raw files}: whether the work measures extraction from raw PDFs or scans.}
+\label{tab:related}
+\end{table}
+
+% =====================================================================
+\section{TriageIngest}
+\label{sec:method}
+
+\subsection{Problem}
+Let $U$ be the pages of a collection (a CSV file counts as one page) and $\ell_u\in\{0,1,2\}$ the path given to page $u$: fast, medium or heavy. Let $g_u(\ell)$ be the number of questions on page $u$ that become answerable under path $\ell$ compared with the fast path, and $c_u(\ell)$ the extraction time. Ingestion under a budget $B$ is
+\begin{equation}
+\max_{\ell}\sum_{u\in U} g_u(\ell_u)\ \ \text{s.t.}\ \sum_{u\in U}\bigl[c_u(\ell_u)-c_u(0)\bigr]\le B
+\label{eq:mckp}
+\end{equation}
+We set $B=\beta\,\bigl[\sum_u c_u(2)-\sum_u c_u(0)\bigr]$, a fraction $\beta$ of the extra cost of running the heavy path everywhere. Problem~(\ref{eq:mckp}) is a multiple-choice knapsack \citep{sinha1979mckp}: every page offers three options with a weight (extra seconds) and a value (extra answers), and exactly one is chosen. The true gains and costs are unknown before extraction, so \sys{} predicts them.
+
+\subsection{Three extraction paths}
+The paths form a ladder of cost and fidelity (Table~\ref{tab:paths}); all emit chunks in one format, prefixed with the file name and page number.
+\textbf{Fast} splits the text layer into 120-word chunks with a 20-word overlap and reads a CSV file as plain text.
+\textbf{Medium} detects tables with PyMuPDF \citep{pymupdf}, rebuilds each cell from the word boxes inside it, and writes markdown chunks of 12 rows that repeat the header and carry the nearest caption; CSV files become markdown tables.
+\textbf{Heavy} uses the same table detection but serialises each row as \texttt{Column=value} pairs, eight rows per chunk, and stores every table in SQLite. Pages with fewer than 20 words (scans, and in our corpus also chart pages, whose captions are short) are rendered at 200~dpi, long horizontal and vertical lines are removed by morphological opening with $1{\times}40$ and $40{\times}1$ pixel structuring elements, and Tesseract \citep{smith2007tesseract} reads the page as one text block, replacing the text layer. A table is then recovered from the OCR lines: the header is the nearest line above the first numeric row that has at least three tokens and no numbers. A page with more text and an embedded image is read in Tesseract's sparse-text mode instead, and the OCR text is appended to its text layer.
+
+Two details came from failures during development. Tesseract returned unusable text on ruled tables until the rules were removed (\S\ref{sec:scans} measures this). Row serialisation keeps each value next to its column name, so a lexical retriever can match the entity, the column and the value of a question in one chunk.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Mean extraction time per page (ms)} \\
+\cmidrule(l){2-6}
+Path & Text & Table & Scanned text & Scanned table & Chart \\
+\midrule
+Fast   & \V{fastMsText} & \V{fastMsTable} & \V{fastMsScantext} & \V{fastMsScantable} & \V{fastMsChart} \\
+Medium & \V{medMsText} & \V{medMsTable} & \V{medMsScantext} & \V{medMsScantable} & \V{medMsChart} \\
+Heavy  & \V{hvMsText} & \V{hvMsTable} & \V{hvMsScantext} & \V{hvMsScantable} & \V{hvMsChart} \\
+\bottomrule
+\end{tabular}
+\caption{Measured time of each path by page type (means over the four test splits). The heavy path is cheap on digital pages and expensive only where it runs OCR. Text-with-table pages cost like digital tables, and CSV files take under 1~ms on every path.}
+\label{tab:paths}
+\end{table}
+
+\subsection{Profiler, router and planner}
+\paragraph{Profiler.} For every page the profiler computes eleven features from the text layer and the PDF object list: word count, digit ratio, share of numeric tokens, share of lines with at least three numbers, line count, number of images, share of the page covered by images, number of vector drawings, a text-layer flag, a CSV flag and mean word length (Appendix~\ref{app:features}). A page with no words and one page-sized image is probably a scan; many numeric lines suggest a table; a short caption with an image suggests a chart. Profiling costs \V{profMs}~ms per page, \V{profShare} of the heavy-path cost.
+
+\paragraph{Router.} Four random-forest regressors \citep{breiman2001rf} with 300 trees and a minimum leaf size of two are fitted on the calibration split. Two predict the gains $g_u(1)$ and $g_u(2)$ and two predict the logarithm of the costs, because cost spans four orders of magnitude, from 0.1~ms for a CSV file to about 2~s for a scan. Predictions are then made consistent with the ladder (gains are non-negative, the heavy gain is at least the medium gain, costs increase along the ladder). We chose random forests because the target is near zero on most pages and jumps on scans and charts, the calibration set has only \V{calPages} pages, and averaging many decorrelated trees learns such thresholds without tuning. Section~\ref{sec:routers} compares gradient boosting \citep{friedman2001gbm} and ridge regression \citep{hoerl1970ridge}.
+
+\paragraph{Planner.} For each page the planner builds upgrade steps from its current path to a higher one and scores each step by its predicted gain per extra second, $\rho=\Delta\hat g/\Delta\hat c$. Starting from the fast path it always takes the steepest step, which traces the upper concave hull of the page's options; steps with a predicted gain below 0.1 questions are dropped as regressor noise. All steps are sorted by $\rho$ and taken in that order whenever they still fit in the remaining budget (two passes, so a page can take its second step). On concave hulls this greedy order is optimal for the linear relaxation of the knapsack and loses at most one item in the discrete problem \citep{sinha1979mckp}. It needs one sort and no solver.
+
+\subsection{One index for every path}
+All chunks enter one index whichever path produced them. Three ranked lists are computed for a question: BM25 \citep{robertson2009bm25} over stopword-filtered tokens, TF-IDF cosine over word unigrams and bigrams \citep{salton1988tfidf}, and an entity graph that links chunks to the capitalised names and table or figure codes they mention, spreading relevance from the question's entities with two steps of personalised PageRank \citep{haveliwala2002ppr}. Entities found in more than 3\% of chunks are dropped as hubs. The lists are fused by reciprocal-rank fusion with $k=60$ \citep{cormack2009rrf}; this combination was chosen on the calibration split. In parallel, the SQL store answers a question directly when a stored table has a column named in the question and a row whose entity is named in it.
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Benchmark.} No public mixed-format corpus records where every answer lies on every page, which is what we need to measure what each path loses. We therefore wrote a generator that typesets real PDFs with fixed seeds. Pages belong to seven types: text, digital table (full grid or header rules only), text with a table, chart (a bar-chart image with a caption), scanned text, scanned table and CSV. Scans are rendered to images and degraded by a rotation of up to $\pm1.2^\circ$, blur, Gaussian noise and JPEG compression; 30\% of them are made poor (100~dpi instead of 150, stronger blur and noise). Documents of 6 to 12 pages follow four mixes (narrative, financial, scanned archive, mixed), so most documents contain several page types. Each page carries two or three questions whose answer exists only on that page; names, codes and numbers are random and unique, so retrieval cannot succeed by chance (Tables~\ref{tab:splits} and~\ref{tab:examples} in Appendix~\ref{app:data}). The calibration split (seed 1) has \V{calDocs} PDF documents and \V{calCsv} CSV files, \V{calPages} pages and \V{calQ} questions. Four test splits (seeds 2--5) have \V{nTestDocs} documents (including 36 CSV files), \V{nTestPages} pages and \V{nTestQ} questions: \V{kindtext} text, \V{kindtable} digital-table, \V{kindmixed} text-with-table, \V{kindchart} chart, \V{kindscantext} scanned-text, \V{kindscantable} scanned-table and \V{kindcsv} CSV pages. A separate workload of 60 tables (40 PDF tables of 12--40 rows and 20 CSV files of 40--200 rows) with \V{aggN} sum, argmax and count questions tests the SQL store.
+
+\paragraph{Metric.} A question counts as answered if one of the top five retrieved chunks contains all of its key strings as whole tokens (the answer value and the names that locate it: entity and column for a table cell, organisation and project for a sentence, city for a chart bar), or if the SQL store returns the gold answer. This \emph{answer-evidence recall@5} measures whether the fact, still bound to its row and column, survived extraction and reached the top five. It does not measure whether a language model then writes the right answer.
+
+\paragraph{Compared methods.} Uniform fast, medium and heavy extraction; a \emph{document rule} (heavy if more than 15\% of a document's pages look scanned or contain charts, medium if more than 15\% look tabular); a \emph{cascade} that runs the fast path everywhere and escalates pages without a text layer or with a large image to heavy and table-like pages to medium; the same learned predictor and planner applied to whole documents (\emph{document-level}); \emph{random} page selection with the same budget; an \emph{oracle} that uses the true gains and costs with the same planner and spend; gradient-boosting and ridge routers; and PyMuPDF4LLM \citep{pymupdf}, an off-the-shelf layout-aware parser with built-in OCR, applied to every page.
+
+\paragraph{Protocol.} Every page was extracted once with all three paths on two cores of an Intel Core i5-12450H without a GPU, and the wall-clock time of each path was recorded. A routed configuration is assembled from these cached results; its cost is the sum of the chosen paths' times plus profiling (the oracle is charged without profiling). The budget $B$ is computed from the measured path totals of each split, so every method receives the same budget in seconds; in deployment these totals would be predicted. Random selection uses one fixed seed. The router is trained once on the calibration split and applied unchanged to the four test splits; we report means over the splits. Differences between methods are tested with a paired bootstrap that resamples whole documents (216 clusters, 2,000 resamples), because questions from one document are not independent \citep{efron1993bootstrap}.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/survival_by_type.pdf}
+\caption{Share of questions whose evidence survives each path, by page type. Labels under the groups give the heavy-path cost per page.}
+\label{fig:survival}
+\end{figure}
+
+\subsection{Where each path pays off}
+Figure~\ref{fig:survival} shows the share of questions whose evidence survives each path. Text pages are fully served by the fast path. Layout-aware extraction lifts digital tables from \V{survtablefast} to \V{survtablemedium} and CSV files from \V{survcsvfast} to \V{survcsvmedium}. Charts, scanned text and scanned tables yield nothing without OCR; the heavy path recovers \V{survchartheavy}, \V{survscantextheavy} and \V{survscantableheavy} of them. The cost is just as uneven: the heavy path takes \V{heavyMstext}--\V{heavyMstable} on a digital page but \V{heavyMschart} on a chart and \V{heavyMsscantext}--\V{heavyMsscantable} on a scan. This unevenness is what page-level routing exploits.
+
+\subsection{Cost and recall together}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/frontier.pdf}
+\caption{Answer-evidence recall against ingestion cost (means over four test splits). Points on the learned curves are budgets $\beta$ from 3\% to 100\%.}
+\label{fig:frontier}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pipeline & Recall@5 & Time (s) & \% heavy \\
+\midrule
+Fast everywhere & \V{fastRecall}\,{\scriptsize$\pm$\V{fastSd}} & \V{fastSec} & \V{fastCostPct} \\
+Medium everywhere & \V{mediumRecall}\,{\scriptsize$\pm$\V{mediumSd}} & \V{mediumSec} & \V{mediumCostPct} \\
+Heavy everywhere & \V{heavyRecall}\,{\scriptsize$\pm$\V{heavySd}} & \V{heavySec} & \V{heavyCostPct} \\
+Document rule & \V{docruleRecall}\,{\scriptsize$\pm$\V{docruleSd}} & \V{docruleSec} & \V{docruleCostPct} \\
+Cascade (fast, rules) & \V{cascadeRecall}\,{\scriptsize$\pm$\V{cascadeSd}} & \V{cascadeSec} & \V{cascadeCostPct} \\
+\midrule
+\sys{}, $\beta=15\%$ & \V{rf15Recall}\,{\scriptsize$\pm$\V{rf15Sd}} & \V{rf15Sec} & \V{rf15CostPct} \\
+\sys{}, $\beta=30\%$ & \V{rf30Recall}\,{\scriptsize$\pm$\V{rf30Sd}} & \V{rf30Sec} & \V{rf30CostPct} \\
+\sys{}, $\beta=45\%$ & \V{rf45Recall}\,{\scriptsize$\pm$\V{rf45Sd}} & \V{rf45Sec} & \V{rf45CostPct} \\
+\sys{}, $\beta=70\%$ & \V{rf70Recall}\,{\scriptsize$\pm$\V{rf70Sd}} & \V{rf70Sec} & \V{rf70CostPct} \\
+\sys{}, $\beta=100\%$ & \V{rf100Recall}\,{\scriptsize$\pm$\V{rf100Sd}} & \V{rf100Sec} & \V{rf100CostPct} \\
+\bottomrule
+\end{tabular}
+\caption{Recall ($\pm$ standard deviation over the four test splits) and extraction time per split of about 400 pages. Time includes profiling for the routed pipelines.}
+\label{tab:main}
+\end{table}
+
+The learned router traces a smooth frontier between the two uniform extremes (Figure~\ref{fig:frontier}, Table~\ref{tab:main}). At $\beta=30\%$ it reaches \V{rf30Recall} recall for \V{rf30CostPct} of the heavy cost: \V{rf30OfHeavy} of the heavy recall and \V{rf30OverFastPts} points above the fast path. At $\beta=70\%$ it reaches \V{rf70Recall} for \V{rf70CostPct} of the cost. It saturates at \V{rf100Recall}, below heavy extraction everywhere (\V{heavyRecall}). On the test split the gap is \V{satLost} questions (\V{satRouted} against \V{satHeavy}): \V{satFloor} sit on table pages whose predicted gain (\V{satGainMin}--\V{satGainMax}) falls below the planner's noise floor, and \V{satPoor} on poor scans that the router skips (\S\ref{sec:shortcut}). The rule-based pipelines sit at the expensive end: the document rule sends \V{docruleHeavyShare} of the pages to the heavy path, and the cascade matches heavy extraction everywhere while saving only \V{cascadeSaving} of its cost. Neither offers a cheaper operating point. The budget dial is what learned routing adds.
+
+\subsection{Comparison at equal budget}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\beta$ & vs.\ random pages & vs.\ document-level & vs.\ oracle \\
+\midrule
+15\% & \V{ciRand15}\V{sigRand15} & \V{ciDoc15}\V{sigDoc15} & \V{ciOracle15}\V{sigOracle15} \\
+30\% & \V{ciRand30}\V{sigRand30} & \V{ciDoc30}\V{sigDoc30} & \V{ciOracle30}\V{sigOracle30} \\
+45\% & \V{ciRand45}\V{sigRand45} & \V{ciDoc45}\V{sigDoc45} & \V{ciOracle45}\V{sigOracle45} \\
+70\% & \V{ciRand70}\V{sigRand70} & \V{ciDoc70}\V{sigDoc70} & \V{ciOracle70}\V{sigOracle70} \\
+\bottomrule
+\end{tabular}}
+\caption{Recall difference of \sys{} against each comparator at the same budget, in points, with 95\% document-clustered bootstrap intervals. $^{*}$: the interval excludes zero.}
+\label{tab:equal}
+\end{table}
+
+At each budget in Table~\ref{tab:equal} the page-level router recovers significantly more evidence than random page selection, by \V{randMin} to \V{randMax} points, and the interval excludes zero at every budget of the sweep from 3\% to 100\% (\V{randAllMin} to \V{randAllMax} points), so its predictions carry real information. It stays \V{oracleMin} to \V{oracleMax} points below the oracle, which bounds what better prediction could add. Its advantage over the same router applied to whole documents is consistent in sign but small: \V{docMin} to \V{docMax} points at equal budget and \V{eqDocMin} to \V{eqDocMax} points at equal actual time (point estimates). None of the four intervals in Table~\ref{tab:equal} excludes zero; over the whole sweep only the smallest budget, \V{docSigBudgets}, is significant (\V{ciDocThree}). Expressed as cost, reaching 0.85 recall takes \V{tgtRf85} of the heavy cost with page-level routing, \V{tgtDoc85} with document-level routing and \V{tgtRand85} with random selection (Table~\ref{tab:target} in Appendix~\ref{app:more}). Document-level routing is close because, in this software stack, the heavy path is almost free on digital pages; \S\ref{sec:case} shows this on one document and \S\ref{sec:stack} shows that the gap was larger with an older library version.
+
+\subsection{Which model should the router use?}
+\label{sec:routers}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & RF (ours) & GBT & Ridge \\
+\midrule
+Tuning & fixed & 5-fold CV & 5-fold CV \\
+AUC of heavy gain & \V{aucrfheavy} & \V{aucgbtheavy} & \V{aucridgeheavy} \\
+Spearman of heavy cost & \V{sprfheavy} & \V{spgbtheavy} & \V{spridgeheavy} \\
+False heavy upgrades & \V{furrfheavy} & \V{furgbtheavy} & \V{furridgeheavy} \\
+Runs over budget & \V{overrf} & \V{overgbt} & \V{overridge} \\
+Recall at 40\% cost & \V{eq40rf} & \V{eq40gbt} & \V{eq40ridge} \\
+Recall at 80\% cost & \V{eq80rf} & \V{eq80gbt} & \V{eq80ridge} \\
+\bottomrule
+\end{tabular}
+\caption{Router model families under the same planner (four test splits): random forest (RF), gradient boosting (GBT) and ridge regression. False upgrades: pages with a predicted heavy gain above 0.1 that gain nothing. Runs over budget: share of the \V{nBudgetRuns} split-by-budget runs whose actual spend exceeded $B$.}
+\label{tab:routers}
+\end{table}
+
+Table~\ref{tab:routers} compares the three families under the same planner, with gradient boosting and ridge tuned by five-fold cross-validation on the calibration split. At equal actual time their recall differs by at most \V{eqFamilyMaxDiff} points, so the benefit of routing does not depend on the family. At equal nominal budget ridge appears \V{ridgeNomMin}--\V{ridgeNomMax} points better (significant from $\beta=$~\V{ridgeSigFrom}), but only because it spends \V{ridgeExtraMin}--\V{ridgeExtraMax}\% more seconds at the main budgets. The differences lie in the predictions. Ridge ranks heavy costs least accurately and proposes useless heavy upgrades on \V{furridgeheavy} of the pages, most likely because a linear model cannot represent the ``no text layer and a page-sized image'' interaction; its underestimated costs made it overspend in \V{overridge} of the runs. Gradient boosting matches the random forest but needed a search over learning rate, depth and rounds for each of its four targets. The random forest gives the same recall with fixed settings, the best cost ranking and no budget overruns, which is why \sys{} uses it. Figure~\ref{fig:routing} in Appendix~\ref{app:more} shows how it spends the budget by page type. Its most important features are line count (\V{impnlines}), word count (\V{impnwords}) and the share of numeric lines (\V{impnumlinefrac}).
+
+\subsection{Off-the-shelf parser and aggregate questions}
+On the test and test~3 splits, PyMuPDF4LLM applied to every page reaches \V{pfRecall} recall in \V{pfSec}~s, against \V{oursTwoRecall} in \V{oursTwoSec}~s for our heavy path: \V{oursVsPfPts} points more evidence at \V{oursVsPfCost} lower cost, and the router matches the parser's recall in \V{routerAtPfSec}~s. The parser is better on digital tables (\V{pftable} against \V{ourstwotable}) and text-with-table pages (\V{pfmixed} against \V{ourstwomixed}), probably because its layout analysis finds tables that our detector misses (\S\ref{sec:case} shows a page where ours finds none); our pipeline is far better on CSV files (\V{ourstwocsv} against \V{pfcsv}) because it keeps their schema, and on scanned tables (\V{ourstwoscantable} against \V{pfscantable}) because of rule removal and table recovery. Table~\ref{tab:parser} in Appendix~\ref{app:more} gives all page types. This compares whole pipelines, not OCR engines. For point lookups the SQL store adds nothing beyond chunk retrieval: on the test split, recall with and without it is identical. Aggregates are different. For \V{aggN} sum, argmax and count questions, the SQL query is built from the gold table, column and operation, and the chunk reader gets the same gold table and column, so both are oracle readers. The SQL store then answers \V{aggSql}, while the top five chunks followed by a perfect aggregating reader answer \V{aggRag}, because five chunks rarely contain every row of a table with 12 to 200 rows. The SQL figure is therefore an upper bound; in deployment a text-to-SQL model would have to write the query.
+
+% =====================================================================
+\section{Analysis}
+\label{sec:analysis}
+
+\subsection{One document, page by page}
+\label{sec:case}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/case_study.pdf}
+\caption{Test document \V{caseDoc} under the corpus-wide plan at $\beta=30\%$. Under each page: profile (words, images), the router's predicted heavy gain and cost, answers found by fast-only and by routed ingestion, and the chosen path (border colour). Routing finds \V{caseRouted} of \V{caseQ} answers, the same as heavy extraction everywhere; fast-only finds \V{caseFast}.}
+\label{fig:case}
+\end{figure*}
+
+Figure~\ref{fig:case} follows the test document with the most page types (\V{casePages} pages, \V{caseKinds} types) through the corpus-wide plan at $\beta=30\%$. The three scans have no words and one page-sized image; the router predicts a heavy gain of about two questions at about two seconds and buys OCR for all of them. The chart has a ten-word caption and one image and is upgraded too, since OCR of a chart costs less than half as much. The four digital pages get a predicted gain near zero and stay on the fast path. Routing finds \V{caseRouted} of the \V{caseQ} answers, the same as heavy extraction everywhere, and fast-only finds \V{caseFast}. The one miss is a table cell on page~2 that every path loses: PyMuPDF detects no table on that page, and the flat text layer separates the value from its column name.
+
+The example also shows why document-level routing is close. The \V{caseNHeavy} upgraded pages account for almost all of the heavy cost of this document: in a re-run, routed ingestion took \V{caseRoutedSec}~s against \V{caseHeavySec}~s for heavy extraction of all eight pages.\footnote{Timings in this paragraph come from a re-run with identical outputs; absolute times were about 30\% higher than in the main run because the machine was shared.} Sending the whole document to the heavy path would have cost little more. Page-level routing saves the most when the heavy path is expensive on pages that do not need it.
+
+\subsection{Why scanned tables fail}
+\label{sec:scans}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scanned tables & Evidence & Table & SQL \\
+\midrule
+Rules kept (plain OCR) & \V{ruleOffEv} & \V{ruleOffTab} & \V{ruleOffSql} \\
+Rules removed (ours) & \V{ruleOnEv} & \V{ruleOnTab} & \V{ruleOnSql} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{rules removed, by scan quality}} \\
+\quad normal, 150 dpi (\V{sqTabNormalPages} pages) & \V{sqTabNormalEv} & & \\
+\quad poor, 100 dpi (\V{sqTabPoorPages} pages) & \V{sqTabPoorEv} & & \\
+\bottomrule
+\end{tabular}
+\caption{Scanned-table pages of the calibration and test splits (\V{rulePages} pages, \V{ruleQ} questions). \emph{Table}: a table was recovered from the OCR text. \emph{SQL}: questions answered by the table store alone.}
+\label{tab:scans}
+\end{table}
+
+Scanned tables are the weakest page type even on the heavy path. We kept the OCR text of every heavy run and re-ran OCR on the same pages without rule removal (Table~\ref{tab:scans}). With the table rules left in, OCR garbles the ruled header row (on one normal scan the header came out as ``Ee ee i eee'' while every data row was read correctly), so a table is recovered on only \V{ruleOffTab} of the pages and evidence survives for \V{ruleOffEv} of the questions. Removing the rules raises this to \V{ruleOnEv}, and the SQL store alone then answers \V{ruleOnSql}.
+
+Almost all remaining losses come from scan quality. On normal scans the heavy path finds \V{sqTabNormalEv} of the scanned-table evidence; on poor scans it finds \V{sqTabPoorEv}. Of the \V{errMiss} missed questions, \V{errnotablerecovered} fail because no table is recovered at all; no table is recovered on \V{sqNoTabPages} pages, \V{sqNoTabPoor} of them poor scans. The typical failure is the header: on a poor scan the header ``Entity Imports Expenditure Revenue'' came out as ``Enity perspire Revere'', so the recovery step never found a header line. On one normal scan the header was read correctly but OCR added a ``\textcopyright'' from the table border, which made the header one token longer than every row, so all rows were rejected. The other four misses are small OCR errors, namely misread entity names (``Devdewwal'' for ``Devdevwal'', ``Gimigan'' for ``Gimiganj'') and a dropped decimal point (``41710'' for ``4171.0''), plus one lost row. Scanned text is more robust (\V{sqTxtNormalEv} on normal and \V{sqTxtPoorEv} on poor scans of the test split), probably because a sentence survives a few misread characters while table recovery needs a clean header.
+
+\subsection{A shortcut the router learned}
+\label{sec:shortcut}
+The profiler does not measure scan resolution, yet the router predicts a lower heavy gain for poor scans (\V{shortGainPoor} questions) than for normal ones (\V{shortGainNormal}) and at the budgets where it upgrades scans at all (30, 45 and 70\%) it upgrades none of the poor ones. On inspection, the eleven features of a normal and a poor scan are identical except the image-area share: \V{imgAreaNormal} against \V{imgAreaPoor}. This is an artifact of our generator: the page image is placed with its aspect ratio kept, and the 100-dpi image ($827{\times}1{,}170$ pixels) fills slightly more of the page than the 150-dpi one ($1{,}241{\times}1{,}754$). The forest learned this from the calibration split; real scans would not carry such a signal reliably. When we set the image-area share of every test scan to the normal value, the router upgrades poor scans like the others and recall falls by \V{short15Drop}, \V{short30Drop}, \V{short45Drop} and \V{short70Drop} points at $\beta=15$, 30, 45 and 70\% on the test split. Part of the router's advantage at high budgets therefore rests on a generator artifact. Random selection uses no predictions, so the artifact also widens the gap to random, and at $\beta=70\%$ it is larger than the whole page- versus document-level difference. A real deployment needs an explicit resolution or quality feature (for example, the pixel density of the embedded image), which is cheap to compute and would make this behaviour legitimate.
+
+\subsection{Choices that mattered less than expected}
+\textbf{Noise floor.} Dropping upgrade steps with a predicted gain below 0.1 questions removes upgrades that gain nothing: on the test split it cuts them from \V{floor30WasteOff} to \V{floor30WasteOn} at $\beta=30\%$ and from \V{floor70WasteOff} to \V{floor70WasteOn} at $\beta=70\%$, at a recall cost of \V{floor30Drop} points. \textbf{Rows per chunk.} With one, four, eight or sixteen serialised rows per chunk, recall@5 on the test split stays at \V{chunkRecall8}; only the ranking changes (MRR@10 \V{chunkMrr1} with one row against \V{chunkMrr8} with eight). \textbf{Retrieval signals.} With extraction fixed to the heavy path, every non-dense combination of signals reaches the same recall@5 (\V{abRecall}); the entity graph is the strongest single ranker (MRR@10 \V{abGraphMrr}) and dense LSA vectors \citep{deerwester1990lsa} are weak on this name- and number-centric data (recall@5 \V{abLsaRecall}). Extraction, not retrieval, is the bottleneck.
+
+\subsection{Sensitivity to the software stack}
+\label{sec:stack}
+An earlier run of the same code by our team used older library releases, in which PyMuPDF's table detection was about \V{oldSpeedup} times slower and also found more tables (medium-path survival on digital tables \V{oldTableMedium} against \V{survtablemedium} now): the heavy path took about \V{oldHeavyMsText}~ms on a text page, and heavy extraction of the test split took \V{oldHeavySec}~s and reached \V{oldHeavyRecall} recall (\V{heavyTestRecall} now). There, page-level routing beat document-level routing by \V{oldDoc15} points at $\beta=15\%$ (not significant) and by \V{oldDoc30}, \V{oldDoc45} and \V{oldDoc70} points at 30, 45 and 70\%, all significant. With the current release the edge shrinks to \V{docMin}--\V{docMax} points. Page-level routing pays off in proportion to how expensive the heavy path is on pages that do not need it, and a change of library release, with no change to our code, was enough to move that.
+
+% =====================================================================
+\section{Conclusion}
+\sys{} decides, page by page and under an explicit budget, how much extraction each page of a mixed collection receives, using a cheap profiler, random-forest predictors of gain and cost, and a greedy knapsack planner, with every path feeding one hybrid index and a SQL table store. On a synthetic benchmark with exact ground truth it turns the extraction budget into a dial: \V{rf30Recall} answer-evidence recall at about a quarter of the cost of heavy extraction and \V{rf70Recall} at \V{rf70CostPct}, with \V{randMin}--\V{randMax} points more evidence than random selection at equal budget. Its edge over document-level routing is small and, at our main budgets, not significant with today's faster table detection. Our analysis points to where the next gains are: OCR quality on low-resolution scans, not routing or retrieval, limits scanned tables, and the router needs an explicit scan-quality feature instead of the artifact it found. Next we will validate on real PDFs, add answer generation with a fixed language model, add deskewing and a quality-aware feature, and test neural embeddings.
+
+\section*{Limitations}
+The corpus is synthetic and templated, and the router has already shown that it can exploit generator artifacts (\S\ref{sec:shortcut}); validation on real documents is the most important next step. Answer-evidence recall checks that the bound fact survives and is retrieved, not that a language model writes the right answer, so exact match, F1 and faithfulness are not measured. Table-structure metrics such as TEDS \citep{zhong2020pubtabnet} and OCR character error rates need ground-truth layouts from real benchmarks. Rule removal treats straight runs of 40 pixels or more at 200~dpi as table rules, which also erases strokes of fonts above about 18~pt; our test suite records this as a known failure. Charts are read by OCR only, without a vision-language model, and neural embeddings were not evaluated. Costs are wall-clock seconds on one laptop CPU, assembled from cached per-page timings, and some analyses in \S\ref{sec:analysis} use only the test split.
+
+\section*{Ethics Statement}
+All documents are generated; entity names are random syllables and numbers are random, so the benchmark contains no personal or proprietary data. The pipeline runs locally on a CPU and sends no data to external services.
+
+\bibliography{refs}
+
+% =====================================================================
+\appendix
+
+\section{Profiler features}
+\label{app:features}
+Table~\ref{tab:features} lists the eleven features the router sees.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Feature & Meaning \\
+\midrule
+\texttt{n\_words} & words in the text layer \\
+\texttt{digit\_ratio} & share of characters that are digits \\
+\texttt{num\_tok\_frac} & share of tokens that are numbers \\
+\texttt{num\_line\_frac} & share of lines with $\ge$3 numbers \\
+\texttt{n\_lines} & text lines \\
+\texttt{n\_imgs} & embedded images \\
+\texttt{img\_area} & share of the page covered by images \\
+\texttt{n\_draw} & vector drawings (capped at 3,000) \\
+\texttt{has\_text} & at least 20 words in the text layer \\
+\texttt{fmt\_csv} & the input is a CSV file \\
+\texttt{avg\_word\_len} & mean word length \\
+\bottomrule
+\end{tabular}
+\caption{The eleven profiler features. All come from the text layer and the PDF object list; none needs OCR or rendering.}
+\label{tab:features}
+\end{table}
+
+\section{Benchmark details}
+\label{app:data}
+Table~\ref{tab:splits} gives the splits and Table~\ref{tab:examples} one generated question per page type.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Split & Seed & Pages & Questions & Role \\
+\midrule
+Calibration & 1 & \V{calPages} & \V{calQ} & train the router \\
+Test & 2 & \V{pagestest} & \V{qtest} & evaluation \\
+Test 3 & 3 & \V{pagestest3} & \V{qtest3} & evaluation \\
+Test 4 & 4 & \V{pagestest4} & \V{qtest4} & evaluation \\
+Test 5 & 5 & \V{pagestest5} & \V{qtest5} & evaluation \\
+\bottomrule
+\end{tabular}
+\caption{Splits. The calibration split has \V{calDocs} PDF documents and \V{calCsv} CSV files; each test split has 45 PDF documents and 9 CSV files. Splits use different seeds and disjoint documents, and the router never sees a test split.}
+\label{tab:splits}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.45cm}p{4.55cm}r@{}}
+\toprule
+Page type & Example question (test split) & Answer \\
+\midrule
+\ExampleRows
+\bottomrule
+\end{tabular}
+\caption{One generated question per page type. Each answer exists only on its page, so the gain of each path on each page can be measured exactly.}
+\label{tab:examples}
+\end{table}
+
+\section{Additional results}
+\label{app:more}
+Table~\ref{tab:target} gives the time needed to reach a recall target, Table~\ref{tab:parser} the parser comparison by page type, and Figure~\ref{fig:routing} how the router spends the budget.
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target recall & Ours & Doc-level & Random & Oracle \\
+\midrule
+0.75 & \V{tgtRf75} & \V{tgtDoc75} & \V{tgtRand75} & \V{tgtOracle75} \\
+0.80 & \V{tgtRf80} & \V{tgtDoc80} & \V{tgtRand80} & \V{tgtOracle80} \\
+0.85 & \V{tgtRf85} & \V{tgtDoc85} & \V{tgtRand85} & \V{tgtOracle85} \\
+0.90 & \V{tgtRf90} & \V{tgtDoc90}$^{\dagger}$ & \V{tgtRand90}$^{\dagger}$ & \V{tgtOracle90} \\
+\bottomrule
+\end{tabular}
+\caption{Time needed to reach a recall target, as a share of the heavy-everywhere time (lower is better; mean over the splits that reach it). $^{\dagger}$Reached on \V{tgtCntDoc90} of 4 splits (document level) and \V{tgtCntRand90} of 4 (random).}
+\label{tab:target}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Page type & Our heavy path & PyMuPDF4LLM \\
+\midrule
+Digital table & \V{ourstwotable} & \V{pftable} \\
+Text + table & \V{ourstwomixed} & \V{pfmixed} \\
+CSV & \V{ourstwocsv} & \V{pfcsv} \\
+Scanned text & \V{ourstwoscantext} & \V{pfscantext} \\
+Scanned table & \V{ourstwoscantable} & \V{pfscantable} \\
+\bottomrule
+\end{tabular}
+\caption{Recall by page type on the test and test~3 splits, pooled over questions, same index and metric. Text and chart pages reach 100\% with both.}
+\label{tab:parser}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/routing_by_type.pdf}
+\caption{Share of pages of each type that the router sends to each path, at three budgets (four test splits, \V{nTestPages} pages). At low budgets it upgrades charts first (about 0.7~s of OCR for nearly certain answers); scans follow as the budget grows; plain text is never upgraded.}
+\label{fig:routing}
+\end{figure}
+
+\section{Reproducibility}
+\label{app:repro}
+Software: Python 3.10, PyMuPDF 1.28.2, Tesseract 4.1.1, scikit-learn 1.7.2 \citep{pedregosa2011sklearn}, rank-bm25, SQLite. PyMuPDF4LLM must match the PyMuPDF release (1.28.2); its 2.0 package on PyPI contains no code. Tesseract is limited to one thread per process (\texttt{OMP\_THREAD\_LIMIT=1}) because extraction runs in a two-process pool. The repository contains the corpus generator, the pipeline, the router and planner, the benchmark scripts and a test suite (13 tests pass; one expected failure documents the large-font limitation). The scripts that produced every number in this paper are in \texttt{paper/} and \texttt{paper/acl/scripts/}; the numbers in the text are read from \texttt{numbers.tex}, which \texttt{make\_numbers.py} writes from the result files (the earlier-run numbers in \S\ref{sec:stack} are parsed from the team's report, \texttt{reports/REPORT\_CH5\_CH6.md}). Because our sandbox limited each command to about three minutes, extraction and evaluation are written to resume in batches.
+
+\end{document}

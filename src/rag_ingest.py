@@ -1,4 +1,5 @@
-"""Command-line tool: budgeted, page-routed ingestion of a folder of PDFs/CSVs/TXT, and querying of the resulting store.
+"""Command-line tool: budgeted, page-routed ingestion of a folder of mixed files (PDF, scanned PDF, PNG/JPG/TIFF images,
+CSV, TSV, XLSX, DOCX, TXT, MD), and querying of the resulting store (optionally with an LLM-generated answer).
 
   python rag_ingest.py train                                  # fit the router on data/cal (once; writes router.pkl)
   python rag_ingest.py ingest ./docs --budget 0.3 --out store # route every page under 30 % of the full-heavy extra cost
@@ -11,11 +12,11 @@ from router import LearnedRouter, plan
 
 
 def build_units(folder):
+    """format detection: one routable unit per PDF page / image / spreadsheet sheet / CSV / TXT / MD / TSV / DOCX file"""
     units = []
     for f in sorted(pathlib.Path(folder).rglob("*")):
-        if f.suffix.lower() == ".pdf":
-            for p in range(len(P._doc(str(f)))): units.append(dict(path=str(f), page=p, id=f"{f.name}#{p}"))
-        elif f.suffix.lower() == ".csv": units.append(dict(path=str(f), page=0, id=f"{f.name}#0"))
+        if f.is_file() and f.suffix.lower() in P.SUPPORTED_EXT and not f.name.startswith(("~$", ".")):
+            for p in range(P.n_units(str(f))): units.append(dict(path=str(f), page=p, id=f"{f.name}#{p}"))
     return units
 
 
@@ -33,7 +34,7 @@ def choose(feats, router, budget_frac):
 
 def ingest(folder, budget, out, router=None):
     units = build_units(folder)
-    if not units: raise SystemExit(f"no PDF/CSV pages found in {folder}")
+    if not units: raise SystemExit(f"no supported files ({', '.join(P.SUPPORTED_EXT)}) found in {folder}")
     router = router or get_router(); t0 = time.perf_counter(); prof = [P.profile(u) for u in units]; lv, G, C = choose([p[0] for p in prof], router, budget)
     chunks, tables, log = [], [], []
     for u, l, g, c in zip(units, lv, G, C):
@@ -46,18 +47,24 @@ def ingest(folder, budget, out, router=None):
     return log
 
 
-def query(store, q, k=5):
+def query(store, q, k=5, llm=False):
     store = pathlib.Path(store); chunks = json.load(open(store / "chunks.json")); tables = json.load(open(store / "tables.json"))
-    idx = P.Index(chunks, tables, dense=False); sql = idx.sql.lookup(q)
+    idx = P.Index(chunks, tables, dense=False); sql = idx.sql.lookup(q); top = idx.search(q, k)
     if sql is not None: print(f"[table store] {sql}")
-    for i, c in enumerate(idx.search(q, k), 1): print(f"{i}. {c[:240]}")
+    for i, c in enumerate(top, 1): print(f"{i}. {c[:240]}")
+    if llm:   # full RAG: retrieved chunks + SQL value -> Groq LLM (key in .env)
+        import generate as GEN
+        g = GEN.GroqLLM(cache_path=store / "llm_cache.jsonl", verbose=False); a = GEN.answer(g, q, top, sql)
+        print(f"\n[answer, {g.model}] {a}   (grounded in retrieved context: {GEN.grounded(a, top, sql) if not GEN.abstained(a) else 'n/a'})")
+        return a
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("train"); a = sp.add_parser("ingest"); a.add_argument("folder"); a.add_argument("--budget", type=float, default=0.3); a.add_argument("--out", default="store")
     b = sp.add_parser("query"); b.add_argument("store"); b.add_argument("question"); b.add_argument("-k", type=int, default=5)
+    b.add_argument("--llm", action="store_true", help="also generate the answer with the Groq LLM (GROQ_API_KEY in .env)")
     args = ap.parse_args()
     if args.cmd == "train": pathlib.Path("router.pkl").unlink(missing_ok=True); get_router(); print("router.pkl written")
     elif args.cmd == "ingest": ingest(args.folder, args.budget, args.out)
-    else: query(args.store, args.question, args.k)
+    else: query(args.store, args.question, args.k, args.llm)

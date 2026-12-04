@@ -1,5 +1,5 @@
 """Calibrate router on data/cal, evaluate on data/test (disjoint docs, different seed). Outputs results.csv, per_kind.csv, pareto.png."""
-import json, pathlib, pickle, time, collections, sys
+import json, os, pathlib, pickle, time, collections, sys
 import numpy as np, pandas as pd
 from multiprocessing import Pool
 from scipy.stats import spearmanr
@@ -13,7 +13,9 @@ PN = P.PATHS
 def load(split):
     D = pathlib.Path("data") / split; m = json.load(open(D / "manifest.json")); qa = {q["id"]: q for q in m["qa"]}
     units = [dict(id=f"{p['doc']}#{p['page']}", path=str(D / p["doc"]), doc=p["doc"], page=p["page"], kind=p["kind"], qids=p["qids"]) for p in m["pages"]]
-    cf = D / "cache.pkl"
+    variant = os.environ.get("TRIAGE_VARIANT", "")   # e.g. "guard": uses cache_guard.pkl built by refresh_cache.py --variant guard
+    cf = D / (f"cache_{variant}.pkl" if variant else "cache.pkl")
+    if variant and not cf.exists(): raise SystemExit(f"{cf} not found: build it with  python scripts/refresh_cache.py {split} --variant {variant} --opts <options> --scope <digital|scan>")
     if cf.exists(): res = pickle.load(open(cf, "rb"))
     else:
         t = time.time()

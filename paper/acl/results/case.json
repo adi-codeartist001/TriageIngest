@@ -1,0 +1,341 @@
+{
+ "doc": "doc2_005.pdf",
+ "n_pages": 8,
+ "kinds": [
+  "chart",
+  "mixed",
+  "scan_table",
+  "scan_text",
+  "table",
+  "text"
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "kind": "scan_text",
+   "words": 0,
+   "images": 1,
+   "num_line_frac": 0.0,
+   "img_area": 0.9987549145951549,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 2.175308016839737,
+   "pred_cost_medium_ms": 0.642599409795871,
+   "pred_cost_heavy_ms": 1879.591638449506,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 2,
+   "sec_fast_ms": 0.3930869997930131,
+   "sec_medium_ms": 1.3036610007475247,
+   "sec_heavy_ms": 2242.381851000573,
+   "path": "heavy",
+   "n_q": 2,
+   "fast_found": 0,
+   "routed_found": 2,
+   "heavy_found": 2
+  },
+  {
+   "page": 2,
+   "kind": "mixed",
+   "words": 162,
+   "images": 0,
+   "num_line_frac": 0.5454545454545454,
+   "img_area": 0.0,
+   "pred_gain_medium": 0.03188888888888889,
+   "pred_gain_heavy": 0.03761111111111111,
+   "pred_cost_medium_ms": 33.52321888875613,
+   "pred_cost_heavy_ms": 33.86608954650441,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 0,
+   "sec_fast_ms": 0.8513190005032811,
+   "sec_medium_ms": 41.714875000252505,
+   "sec_heavy_ms": 42.41893600010371,
+   "path": "fast",
+   "n_q": 3,
+   "fast_found": 2,
+   "routed_found": 2,
+   "heavy_found": 2
+  },
+  {
+   "page": 3,
+   "kind": "mixed",
+   "words": 131,
+   "images": 0,
+   "num_line_frac": 0.375,
+   "img_area": 0.0,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 0.0,
+   "pred_cost_medium_ms": 24.879727598895272,
+   "pred_cost_heavy_ms": 24.879727598895272,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 0,
+   "sec_fast_ms": 0.6944459992155316,
+   "sec_medium_ms": 31.702797999969334,
+   "sec_heavy_ms": 31.87753000020166,
+   "path": "fast",
+   "n_q": 3,
+   "fast_found": 3,
+   "routed_found": 3,
+   "heavy_found": 3
+  },
+  {
+   "page": 4,
+   "kind": "scan_text",
+   "words": 0,
+   "images": 1,
+   "num_line_frac": 0.0,
+   "img_area": 0.9987549145951549,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 2.175308016839737,
+   "pred_cost_medium_ms": 0.642599409795871,
+   "pred_cost_heavy_ms": 1879.591638449506,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 3,
+   "sec_fast_ms": 0.2308490002178587,
+   "sec_medium_ms": 0.7651410005564685,
+   "sec_heavy_ms": 2202.737172000525,
+   "path": "heavy",
+   "n_q": 3,
+   "fast_found": 0,
+   "routed_found": 3,
+   "heavy_found": 3
+  },
+  {
+   "page": 5,
+   "kind": "table",
+   "words": 115,
+   "images": 0,
+   "num_line_frac": 0.8947368421052632,
+   "img_area": 0.0,
+   "pred_gain_medium": 0.0011111111111111111,
+   "pred_gain_heavy": 0.0033333333333333335,
+   "pred_cost_medium_ms": 19.774898049385968,
+   "pred_cost_heavy_ms": 20.41290308127556,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 0,
+   "sec_fast_ms": 0.8130209998853388,
+   "sec_medium_ms": 27.02155400038464,
+   "sec_heavy_ms": 28.23836300012772,
+   "path": "fast",
+   "n_q": 2,
+   "fast_found": 2,
+   "routed_found": 2,
+   "heavy_found": 2
+  },
+  {
+   "page": 6,
+   "kind": "scan_table",
+   "words": 0,
+   "images": 1,
+   "num_line_frac": 0.0,
+   "img_area": 0.9987549145951549,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 2.175308016839737,
+   "pred_cost_medium_ms": 0.642599409795871,
+   "pred_cost_heavy_ms": 1879.591638449506,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 2,
+   "sec_fast_ms": 0.29301399990799837,
+   "sec_medium_ms": 0.9983179998016567,
+   "sec_heavy_ms": 2049.1163439992306,
+   "path": "heavy",
+   "n_q": 2,
+   "fast_found": 0,
+   "routed_found": 2,
+   "heavy_found": 2
+  },
+  {
+   "page": 7,
+   "kind": "text",
+   "words": 149,
+   "images": 0,
+   "num_line_frac": 0.0,
+   "img_area": 0.0,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 0.0,
+   "pred_cost_medium_ms": 28.407263137024884,
+   "pred_cost_heavy_ms": 28.684851240112152,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 0,
+   "sec_fast_ms": 0.6749530002707615,
+   "sec_medium_ms": 29.644772999745328,
+   "sec_heavy_ms": 30.561725999177725,
+   "path": "fast",
+   "n_q": 3,
+   "fast_found": 3,
+   "routed_found": 3,
+   "heavy_found": 3
+  },
+  {
+   "page": 8,
+   "kind": "chart",
+   "words": 10,
+   "images": 1,
+   "num_line_frac": 0.0,
+   "img_area": 0.2029220835124092,
+   "pred_gain_medium": 0.0,
+   "pred_gain_heavy": 2.0,
+   "pred_cost_medium_ms": 2.7245856846865886,
+   "pred_cost_heavy_ms": 781.9035975937309,
+   "true_gain_medium": 0,
+   "true_gain_heavy": 2,
+   "sec_fast_ms": 0.3278260001025046,
+   "sec_medium_ms": 3.1028039993543644,
+   "sec_heavy_ms": 903.2797619993289,
+   "path": "heavy",
+   "n_q": 2,
+   "fast_found": 0,
+   "routed_found": 2,
+   "heavy_found": 2
+  }
+ ],
+ "totals": {
+  "n_q": 20,
+  "fast_found": 10,
+  "routed_found": 19,
+  "heavy_found": 19,
+  "fast_ms": 4.278514999896288,
+  "routed_ms": 7400.548867999532,
+  "heavy_ms": 7530.611683999268
+ },
+ "questions": [
+  {
+   "page": 1,
+   "q": "What budget (in crore) did the Mehra Foundation approve for Project Disha-254?",
+   "gold": "818.2",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 1,
+   "q": "How many thousand beneficiaries did the Mehra Trust record under Project Suraksha-363?",
+   "gold": "565.9",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 2,
+   "q": "How many thousand beneficiaries did the Saxena Mission record under Project Udaan-461?",
+   "gold": "374.6",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 2,
+   "q": "How many thousand beneficiaries did the Sinha Committee record under Project Suraksha-205?",
+   "gold": "352.2",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 2,
+   "q": "In Table T1284, what is the Coverage of Pamuhanagar?",
+   "gold": "904.0",
+   "fast": 0,
+   "routed": 0
+  },
+  {
+   "page": 3,
+   "q": "What budget (in crore) did the Bose Trust approve for Project Harit-185?",
+   "gold": "524.6",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 3,
+   "q": "What budget (in crore) did the Banerjee Committee approve for Project Pragati-98?",
+   "gold": "92.2",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 3,
+   "q": "In Table T1288, what is the Exports of Devvansarnagar?",
+   "gold": "7791.1",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 4,
+   "q": "How many thousand beneficiaries did the Yadav Board record under Project Vikas-852?",
+   "gold": "920.0",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 4,
+   "q": "How many thousand beneficiaries did the Khanna Board record under Project Tarang-472?",
+   "gold": "123.6",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 4,
+   "q": "What budget (in crore) did the Reddy Commission approve for Project Vikas-319?",
+   "gold": "726.3",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 5,
+   "q": "In Table T1291, what is the Revenue of Nitiabad?",
+   "gold": "8369.9",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 5,
+   "q": "In Table T1291, what is the Exports of Trinagnagar?",
+   "gold": "5802.5",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 6,
+   "q": "In Table T1294, what is the Imports of Ninagdevabad?",
+   "gold": "5503.1",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 6,
+   "q": "In Table T1294, what is the Exports of Dhaminagar?",
+   "gold": "6878.1",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 7,
+   "q": "What budget (in crore) did the Gupta Foundation approve for Project Abhiyan-195?",
+   "gold": "684.1",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 7,
+   "q": "How many thousand beneficiaries did the Tiwari Board record under Project Vikas-935?",
+   "gold": "351.7",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 7,
+   "q": "How many thousand beneficiaries did the Mehra Mission record under Project Nirman-470?",
+   "gold": "35.5",
+   "fast": 1,
+   "routed": 1
+  },
+  {
+   "page": 8,
+   "q": "In Figure F1300 (Exports index by city), what is the value for Mumbai?",
+   "gold": "45.1",
+   "fast": 0,
+   "routed": 1
+  },
+  {
+   "page": 8,
+   "q": "In Figure F1300 (Exports index by city), what is the value for Kolkata?",
+   "gold": "34.0",
+   "fast": 0,
+   "routed": 1
+  }
+ ]
+}

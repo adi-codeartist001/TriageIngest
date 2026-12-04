@@ -39,3 +39,13 @@ desktop.ini
 
 data/cal/cache.pkl
 data/test/cache.pkl
+# generated caches (rebuilt by the scripts)
+data/*/partial/
+data/*/emb_minilm*.npy
+data/*/ocr_heavy.pkl
+store/
+data/real_*/
+data/_downloads/
+data/real*_*/
+demo_docs/
+/router.pkl

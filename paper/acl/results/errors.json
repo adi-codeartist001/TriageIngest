@@ -1,0 +1,90 @@
+{
+ "n_q": 128,
+ "categories": {
+  "found": 92,
+  "no_table_recovered": 32,
+  "entity_misread": 2,
+  "value_misread": 1,
+  "row_lost": 1
+ },
+ "examples": {
+  "no_table_recovered": [
+   {
+    "doc": "data/cal/doc1_004.pdf",
+    "page": 4,
+    "q": "In Table T1205, what is the Revenue of Muvangarh?",
+    "gold": "2671.3",
+    "detail": ""
+   },
+   {
+    "doc": "data/cal/doc1_004.pdf",
+    "page": 4,
+    "q": "In Table T1205, what is the Revenue of Pakutrigarh?",
+    "gold": "1137.6",
+    "detail": ""
+   },
+   {
+    "doc": "data/cal/doc1_011.pdf",
+    "page": 6,
+    "q": "In Table T1349, what is the Imports of Vanmukagarh?",
+    "gold": "1229.4",
+    "detail": ""
+   },
+   {
+    "doc": "data/cal/doc1_011.pdf",
+    "page": 6,
+    "q": "In Table T1349, what is the Revenue of Vanmuabad?",
+    "gold": "2890.6",
+    "detail": ""
+   },
+   {
+    "doc": "data/cal/doc1_012.pdf",
+    "page": 6,
+    "q": "In Table T1367, what is the Imports of Misargannagar?",
+    "gold": "8047.8",
+    "detail": ""
+   },
+   {
+    "doc": "data/cal/doc1_012.pdf",
+    "page": 6,
+    "q": "In Table T1367, what is the Imports of Orabhatrinagar?",
+    "gold": "1643.5",
+    "detail": ""
+   }
+  ],
+  "entity_misread": [
+   {
+    "doc": "data/cal/doc1_009.pdf",
+    "page": 7,
+    "q": "In Table T1302, what is the Exports of Devdevwal?",
+    "gold": "9286.1",
+    "detail": "Devdevwal -> Devdewwal"
+   },
+   {
+    "doc": "data/cal/doc1_010.pdf",
+    "page": 3,
+    "q": "In Table T1327, what is the Coverage of Gimiganj?",
+    "gold": "1026.9",
+    "detail": "Gimiganj -> Gimigan"
+   }
+  ],
+  "value_misread": [
+   {
+    "doc": "data/cal/doc1_010.pdf",
+    "page": 3,
+    "q": "In Table T1327, what is the Coverage of Tridevhanagar?",
+    "gold": "4171.0",
+    "detail": "4171.0 -> 41710"
+   }
+  ],
+  "row_lost": [
+   {
+    "doc": "data/cal/doc1_021.pdf",
+    "page": 6,
+    "q": "In Table T1527, what is the Savings of Vanrajonagar?",
+    "gold": "156.9",
+    "detail": "Vanrajonagar"
+   }
+  ]
+ }
+}
