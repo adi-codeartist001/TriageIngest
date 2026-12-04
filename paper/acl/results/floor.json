@@ -1,0 +1,38 @@
+{
+ "beta_0.15_floor_0.0": {
+  "recall": 0.7594235033259423,
+  "sec": 30.91673321199505,
+  "upgraded": 91,
+  "upgraded_without_gain": 42
+ },
+ "beta_0.15_floor_0.1": {
+  "recall": 0.7583148558758315,
+  "sec": 30.34045041099853,
+  "upgraded": 77,
+  "upgraded_without_gain": 29
+ },
+ "beta_0.3_floor_0.0": {
+  "recall": 0.8037694013303769,
+  "sec": 61.46619880299568,
+  "upgraded": 115,
+  "upgraded_without_gain": 48
+ },
+ "beta_0.3_floor_0.1": {
+  "recall": 0.802660753880266,
+  "sec": 60.64867893899918,
+  "upgraded": 95,
+  "upgraded_without_gain": 29
+ },
+ "beta_0.7_floor_0.0": {
+  "recall": 0.893569844789357,
+  "sec": 141.73886315699747,
+  "upgraded": 177,
+  "upgraded_without_gain": 73
+ },
+ "beta_0.7_floor_0.1": {
+  "recall": 0.8924611973392461,
+  "sec": 142.19859840600293,
+  "upgraded": 131,
+  "upgraded_without_gain": 29
+ }
+}

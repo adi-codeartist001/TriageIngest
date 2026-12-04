@@ -1,0 +1,11 @@
+{
+ "rebuilt": {
+  "evidence_table_questions": 0.8882521489971347,
+  "n_q": 349
+ },
+ "native": {
+  "evidence_table_questions": 0.8882521489971347,
+  "n_q": 349
+ },
+ "examples_native_multiline_cells": []
+}

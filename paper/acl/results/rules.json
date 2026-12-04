@@ -1,0 +1,16 @@
+{
+ "rules_removed": {
+  "evidence": 0.71875,
+  "table_recovered": 0.71875,
+  "sql_answers": 0.671875,
+  "n_pages": 64,
+  "n_q": 128
+ },
+ "rules_kept": {
+  "evidence": 0.125,
+  "table_recovered": 0.171875,
+  "sql_answers": 0.09375,
+  "n_pages": 64,
+  "n_q": 128
+ }
+}

@@ -1,6 +1,10 @@
 # Research paper: TriageIngest
 
-There are two versions of the paper:
+**IEEE version (2026-12-03): `ieee/TriageIngest_IEEE.pdf`**, 13 pages in the IEEE conference template. It follows the structure of the reference paper the team chose (research questions, per-paper related work, research gap section, comparison with prior work after each result). See `ieee/README.md`.
+
+**ACL version (2026-12-03): `acl/TriageIngest_ACL.pdf`**, in the official ACL template. It has 8 pages of main text plus an appendix, clickable reference links, one display equation, and new analyses from our own runs. See `acl/README.md`. The two Word versions below are the older college-format drafts.
+
+There are two older versions of the paper:
 
 - `TriageIngest_Research_Paper.docx` / `.pdf` is the submission version: 6 pages, 5 figures, 5 tables, 5 equations and 9 references (the eight reviewed papers plus Adaptive-RAG). Build it with `cd build && node short.js ../TriageIngest_Research_Paper.docx`.
 - `TriageIngest_Research_Paper_Extended.docx` / `.pdf` is the full version: 15 pages, 9 figures, 11 tables, 13 equations and 24 references. It's useful for the viva, the project report or a reviewer who asks for details. Build it with `cd build && node build.js ../TriageIngest_Research_Paper_Extended.docx`.
@@ -9,16 +13,9 @@ Both versions use the same results and the same verified numbers. Every number i
 
 ## Presentation
 
-`TriageIngest_Presentation.pptx` / `.pdf` is the 12-slide deck for a 5–8 minute talk. It is the teammate's original deck (kept in `presentation/original_teammate_deck.pptx`), with the same design and these changes:
+`TriageIngest_Presentation.pptx` / `.pdf` is the 14-slide deck (v2, 2026-12-02), restructured to the college review format: Cover, Table of Contents, About the Project, Literature Review (two comparison tables + Research Gaps G1–G5), Proposed Methodology (step-by-step diagram), Work Done (about 70%: steps with the gap each fills, then gap → what we built → measured result), Work in Progress (remaining 30%, with a progress bar), Results (2 slides), Conclusion, Thank You. Same design as the teammate's deck (kept in `presentation/original_teammate_deck.pptx`).
 
-- Authors and mentors updated.
-- The agenda numbering fixed.
-- Every number replaced with the fresh results.
-- Two literature-review errors corrected (HERB, OHRBench).
-- A new Research Gaps slide and a second Results slide.
-- The architecture diagram replaced with one that matches the code.
-
-The slide charts are larger-font versions of the paper figures (`figures_slides.py` writes them to `figures/slides/`). `presentation/edit_deck.py` and `build_deck.sh` record the edits; they use sandbox paths, so adjust those before re-running.
+The methodology diagram is drawn with native, editable PowerPoint shapes (no image). Every number still comes from `facts.json`. `presentation/edit_deck_v2.py` and `build_deck_v2.sh` rebuild v2 from the previous 12-slide version (`presentation/TriageIngest_Presentation_v1_12slides.pptx`); `edit_deck.py` and `build_deck.sh` record how v1 was made from the teammate's deck. The slide charts are larger-font versions of the paper figures (`figures_slides.py` writes them to `figures/slides/`).
 
 ## Where the numbers come from
 

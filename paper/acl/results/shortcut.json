@@ -1,0 +1,60 @@
+{
+ "n_scans": 74,
+ "n_poor": 21,
+ "beta_0.15": {
+  "as_trained": {
+   "recall": 0.7583148558758315,
+   "poor_upgraded": 0,
+   "scans_upgraded": 0,
+   "pred_heavy_gain_poor": 1.695688151700437
+  },
+  "artifact_hidden": {
+   "recall": 0.7583148558758315,
+   "poor_upgraded": 0,
+   "scans_upgraded": 0,
+   "pred_heavy_gain_poor": 2.175308016839737
+  }
+ },
+ "beta_0.3": {
+  "as_trained": {
+   "recall": 0.802660753880266,
+   "poor_upgraded": 0,
+   "scans_upgraded": 10,
+   "pred_heavy_gain_poor": 1.695688151700437
+  },
+  "artifact_hidden": {
+   "recall": 0.8004434589800443,
+   "poor_upgraded": 1,
+   "scans_upgraded": 10,
+   "pred_heavy_gain_poor": 2.175308016839737
+  }
+ },
+ "beta_0.45": {
+  "as_trained": {
+   "recall": 0.8348115299334812,
+   "poor_upgraded": 0,
+   "scans_upgraded": 23,
+   "pred_heavy_gain_poor": 1.695688151700437
+  },
+  "artifact_hidden": {
+   "recall": 0.8248337028824834,
+   "poor_upgraded": 6,
+   "scans_upgraded": 23,
+   "pred_heavy_gain_poor": 2.175308016839737
+  }
+ },
+ "beta_0.7": {
+  "as_trained": {
+   "recall": 0.8924611973392461,
+   "poor_upgraded": 0,
+   "scans_upgraded": 46,
+   "pred_heavy_gain_poor": 1.695688151700437
+  },
+  "artifact_hidden": {
+   "recall": 0.8702882483370288,
+   "poor_upgraded": 14,
+   "scans_upgraded": 46,
+   "pred_heavy_gain_poor": 2.175308016839737
+  }
+ }
+}

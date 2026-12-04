@@ -1,0 +1,47 @@
+{
+ "heavy_found": 846,
+ "routed_found": 841,
+ "lost": 5,
+ "lost_below_floor": 3,
+ "lost_poor_scans": 2,
+ "floor_gain_min": 0.014499999999999999,
+ "floor_gain_max": 0.0708888888888889,
+ "other": 0,
+ "rows": [
+  {
+   "q": 293,
+   "kind": "mixed",
+   "path": "fast",
+   "pred_gain": 0.0708888888888889,
+   "poor_scan": false
+  },
+  {
+   "q": 752,
+   "kind": "table",
+   "path": "fast",
+   "pred_gain": 0.057,
+   "poor_scan": false
+  },
+  {
+   "q": 795,
+   "kind": "scan_text",
+   "path": "fast",
+   "pred_gain": 1.695688151700437,
+   "poor_scan": true
+  },
+  {
+   "q": 796,
+   "kind": "scan_text",
+   "path": "fast",
+   "pred_gain": 1.695688151700437,
+   "poor_scan": true
+  },
+  {
+   "q": 870,
+   "kind": "table",
+   "path": "fast",
+   "pred_gain": 0.014499999999999999,
+   "poor_scan": false
+  }
+ ]
+}
