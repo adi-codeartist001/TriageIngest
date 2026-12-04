@@ -95,3 +95,47 @@ def test_cli_budget_zero_keeps_everything_fast_and_big_budget_ocrs_the_scan(tmp_
 def test_known_limitation_large_font_headings_are_damaged_by_rule_removal(tmp_path):
     _scan_pdf(tmp_path / "big.pdf", "Scanned page of Zorbix report", fontsize=28)
     r = P.extract(dict(path=str(tmp_path / "big.pdf"), page=0, id="x"), "heavy"); assert any("zorbix" in c.lower() for c in r["chunks"])
+
+
+# ---- "guard" switch: a rebuilt table that lost words stays plain text --------------------------------------------------
+def _guard_pdf(tmp_path):
+    import pymupdf
+    p = tmp_path / "g.pdf"; d = pymupdf.open(); pg = d.new_page()
+    for i, w in enumerate(["Quartzite", "Zephyrine", "Morwenna", "Oblivion"]): pg.insert_text((72 + 90 * i, 100), w, fontsize=11)
+    d.save(str(p)); return str(p)
+
+
+def test_table_retention_counts_lost_words():
+    import pymupdf
+    import pipeline as P
+    bb = pymupdf.Rect(0, 0, 100, 100); words = [(10, 10, 20, 20, "alpha"), (30, 10, 40, 20, "beta"), (50, 10, 60, 20, "gamma"), (200, 10, 210, 20, "outside")]
+    assert P.table_retention(words, bb, ["alpha", "beta"], [["gamma", "x"]]) == 1.0
+    assert P.table_retention(words, bb, ["alpha"], [["x"]]) == pytest.approx(1 / 3)
+
+
+def test_guard_keeps_plain_text_when_table_loses_words(tmp_path, monkeypatch):
+    import pymupdf
+    import pipeline as P
+    path = _guard_pdf(tmp_path); u = dict(path=path, page=0)
+    lossy = lambda pg, words: [(pymupdf.Rect(0, 0, 600, 200), ["Quartzite", "Zephyrine"], [["1", "2"], ["3", "4"]])]   # drops Morwenna, Oblivion
+    monkeypatch.setattr(P, "pdf_tables", lossy)
+    monkeypatch.setattr(P, "OPTS", set())
+    off = " ".join(P.extract(u, "medium")["chunks"])
+    assert "Morwenna" not in off                       # default: the words inside the box are replaced by the lossy table
+    monkeypatch.setattr(P, "OPTS", {"guard"})
+    on = " ".join(P.extract(u, "medium")["chunks"])
+    assert "Morwenna" in on and "Oblivion" in on       # guard: table rejected, words stay as text
+    assert P.extract(u, "heavy")["tables"] == []
+
+
+# ---- "textlabels": router gain labelled by overlap with the true page text, not by question hits ------------------------
+def test_text_gain_labels_pages_without_questions():
+    import real_eval as RE
+    mk = lambda ch: {"chunks": ch, "tables": [], "sec": 0.0}
+    res = [dict(res={"fast": mk([]), "medium": mk([]), "heavy": mk(["alpha beta gamma delta"])}),   # scan: fast reads nothing, heavy reads everything
+           dict(res={p: mk(["alpha beta gamma delta"]) for p in ("fast", "medium", "heavy")})]      # digital: no path gains
+    d = dict(units=[dict(doc="a.pdf", page=0), dict(doc="a.pdf", page=1)], res=res, nq=0)            # no question on either page
+    G, F = RE.text_gain(d, {("a.pdf", 0): "alpha beta gamma delta", ("a.pdf", 1): "alpha beta gamma delta"})
+    assert F[0, 2] == 1.0 and F[0, 0] == 0.0 and (G[1] == 0).all()
+    d["nq"] = 2; G, _ = RE.text_gain(d, {("a.pdf", 0): "alpha beta gamma delta", ("a.pdf", 1): "alpha beta gamma delta"})
+    assert G[0, 2] == pytest.approx(1.0)       # F1 gain 1.0 x (2 questions / 2 pages)
