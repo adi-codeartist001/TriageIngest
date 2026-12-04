@@ -11,3 +11,11 @@ matplotlib
 rich
 pytest
 pymupdf4llm
+openpyxl
+python-docx
+apted
+rapidfuzz
+# optional: neural embeddings (scripts/embed_compare.py, RAG_EMBEDDER=minilm)
+# sentence-transformers
+huggingface_hub
+pyarrow
