@@ -1,6 +1,7 @@
 """Synthetic heterogeneous corpus with ground-truth QA (text / digital tables / scans / charts / CSV).
 usage: python gen_corpus.py <outdir> <seed> <n_pdf_docs> <n_csv>
-Every page carries 1-3 questions whose answer exists ONLY in that page (needle facts), so the
+Writes manifest.json (pages + QA) and truth.json (clean page text, table cells, chart values, scan quality).
+Every page carries 2-3 questions whose answer exists ONLY in that page (needle facts), so the
 effect of each extraction path on a page can be measured exactly."""
 import sys, io, json, random, pathlib
 import numpy as np
@@ -96,7 +97,7 @@ def flow_table(g, nrows, nq):
     st = [("FONTSIZE", (0, 0), (-1, -1), 9), ("ALIGN", (1, 0), (-1, -1), "RIGHT")]
     if g.r.random() < .5: st.append(("GRID", (0, 0), (-1, -1), .5, colors.black))
     else: st += [("LINEBELOW", (0, 0), (-1, 0), .8, colors.black), ("LINEABOVE", (0, 0), (-1, 0), .8, colors.black), ("LINEBELOW", (0, -1), (-1, -1), .8, colors.black)]
-    t.setStyle(TableStyle(st))
+    t.setStyle(TableStyle(st)); g.truth_tables.append(dict(ctx=title, header=["Entity"] + cols, rows=rows))   # ground truth for TEDS / cell F1
     qs = []
     for _ in range(nq):
         row = g.r.choice(rows); ci = g.r.randrange(ncols)
@@ -114,7 +115,7 @@ def flow_chart(g):
     bars = ax.barh(cities, [float(v) for v in vals], color="#4477aa"); ax.invert_yaxis()
     for b, v in zip(bars, vals): ax.text(b.get_width() + 1, b.get_y() + b.get_height() / 2, v, va="center", fontsize=11)
     ax.set_title(f"Figure {code}: {metric} index by city", fontsize=12); ax.set_xlim(0, 118)
-    buf = io.BytesIO(); fig.tight_layout(); fig.savefig(buf, format="png"); plt.close(fig); buf.seek(0)
+    buf = io.BytesIO(); fig.tight_layout(); fig.savefig(buf, format="png"); plt.close(fig); buf.seek(0); g.truth_chart = dict(labels=cities, values=vals)
     qs = []
     for i in g.r.sample(range(len(cities)), 2):
         qs.append(dict(q=f"In Figure {code} ({metric} index by city), what is the value for {cities[i]}?", gold=vals[i], keys=[cities[i], vals[i]], qtype="chart"))
@@ -128,7 +129,7 @@ def build(fl):
 
 def degrade(pdf_bytes, g):
     d = pymupdf.open("pdf", pdf_bytes); assert len(d) == 1
-    poor = g.r.random() < .3; dpi, blur, sig = (100, .8, 16) if poor else (150, .45, 9)
+    poor = g.r.random() < .3; dpi, blur, sig = (100, .8, 16) if poor else (150, .45, 9); g.truth_poor = poor
     pix = d[0].get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY); im = Image.frombytes("L", [pix.width, pix.height], pix.samples)
     im = im.rotate(g.r.uniform(-1.2, 1.2), fillcolor=255, resample=Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
     a = np.asarray(im).astype(float) + np.random.default_rng(g.r.randint(0, 10 ** 6)).normal(0, sig, (im.height, im.width))
@@ -139,6 +140,7 @@ def degrade(pdf_bytes, g):
 
 def make_page(g, kind):
     while True:
+        g.truth_tables, g.truth_chart, g.truth_poor = [], None, None
         if kind in ("text", "scan_text"): fl, qs = flow_text(g, g.r.randint(2, 3))
         elif kind in ("table", "scan_table"): fl, qs = flow_table(g, g.r.randint(8, 40), 2)
         elif kind == "mixed":
@@ -146,13 +148,14 @@ def make_page(g, kind):
         elif kind == "chart": fl, qs = flow_chart(g)
         pdf = build(fl)
         if len(pymupdf.open("pdf", pdf)) == 1: break
+    g.truth_text = pymupdf.open("pdf", pdf)[0].get_text("text")   # text of the clean page (before scanning), = layout ground truth
     if kind.startswith("scan"): pdf = degrade(pdf, g)
     return pdf, qs
 
 
 def main(out, seed, n_pdf, n_csv):
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); g = Gen(seed)
-    pages, qa = [], []
+    pages, qa, truth = [], [], []
     for d in range(n_pdf):
         dt = g.r.choice(list(KINDS_W)); w = KINDS_W[dt]; name = f"doc{seed}_{d:03d}.pdf"
         merged = pymupdf.open(); kinds = []
@@ -163,6 +166,7 @@ def main(out, seed, n_pdf, n_csv):
             for q in qs:
                 q.update(id=len(qa), doc=name, page=p, kind=k); qa.append(q); ids.append(q["id"])
             pages.append(dict(doc=name, page=p, kind=k, dtype=dt, qids=ids))
+            truth.append(dict(doc=name, page=p, kind=k, text=g.truth_text, tables=g.truth_tables, chart=g.truth_chart, poor_scan=g.truth_poor))
         merged.save(out / name)
     for c in range(n_csv):
         code = g.code("T"); nrows = g.r.randint(40, 220); ncols = g.r.randint(3, 6); cols, rows = make_table_data(g, nrows, ncols)
@@ -174,7 +178,9 @@ def main(out, seed, n_pdf, n_csv):
             qa.append(dict(id=len(qa), doc=name, page=0, kind="csv", qtype="table", q=f"In dataset {code}, what is the {cols[ci]} of {row[0]}?",
                            gold=row[ci + 1], keys=[row[0], cols[ci], row[ci + 1]])); ids.append(len(qa) - 1)
         pages.append(dict(doc=name, page=0, kind="csv", dtype="csv", qids=ids))
+        truth.append(dict(doc=name, page=0, kind="csv", text="", tables=[dict(ctx=code, header=["Entity"] + cols, rows=rows)], chart=None, poor_scan=None))
     json.dump(dict(pages=pages, qa=qa), open(out / "manifest.json", "w"), indent=1)
+    json.dump(truth, open(out / "truth.json", "w"))   # per-page ground truth (clean text, tables, chart values, scan quality) for extraction_quality.py
     from collections import Counter
     print(out, "pages", len(pages), "questions", len(qa), dict(Counter(p["kind"] for p in pages)))
 
