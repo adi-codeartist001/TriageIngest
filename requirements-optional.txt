@@ -1,0 +1,2 @@
+# optional: neural dense retrieval via ONNX (no torch). Imported lazily; nothing else needs it and pytest passes without it.
+fastembed

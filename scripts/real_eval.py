@@ -23,6 +23,7 @@ from sklearn.metrics import roc_auc_score
 import pipeline as P, run_bench as R, real_data as RD
 from router import LearnedRouter, plan, plan_random
 
+DENSE = None   # set by --dense (fe-minilm | fe-bge | fe-e5): adds the dense list to the fused ranking
 TOK = re.compile(r"[a-z]+|\d+(?:\.\d+)?"); PN = P.PATHS
 
 
@@ -57,10 +58,10 @@ def run_config(te, levels, prof, k=5):
     """ingest the test set with these per-page paths, ask every question; returns metrics + one trace row per question"""
     chunks, tables = [], []
     for r, l in zip(te["res"], levels): c = r["res"][PN[l]]; chunks += c["chunks"]; tables += c["tables"]
-    idx = P.Index(chunks, tables, dense=False); trace = {}
+    idx = P.Index(chunks, tables, dense=DENSE is not None); trace = {}; use = P.DEFAULT_USE + (("dense",) if DENSE else ())
     for q in te["qa"].values():
-        top10 = idx.search(q["q"], 10); first = next((i + 1 for i, c in enumerate(top10) if P.ev(c, q)), 0)
-        sv = idx.sql.lookup(q["q"]); sql_ok = sv is not None and RD.norm(sv) == q["keys"][0]
+        top10 = idx.search(q["q"], 10, use); first = next((i + 1 for i, c in enumerate(top10) if P.ev(c, q)), 0)
+        sv = idx.sql.lookup(q["q"]); sv = sv if sv is not None else idx.sql.llm_lookup(q["q"]); sql_ok = sv is not None and RD.norm(sv) == q["keys"][0]
         trace[q["id"]] = dict(found=int((0 < first <= k) or sql_ok), first_rank=first, sql=sv, sql_ok=int(sql_ok), top1=strip(top10[0])[:160] if top10 else "", top5=top10[:k])
     n = len(trace); sec = float(sum(te["S"][i, l] for i, l in enumerate(levels)) + (te["prof"].sum() if prof else 0)); lv = np.array(levels)
     m = dict(recall=sum(t["found"] for t in trace.values()) / n, chunk_recall=sum(0 < t["first_rank"] <= k for t in trace.values()) / n,
@@ -108,10 +109,19 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="real"); ap.add_argument("--budgets", default="0.05,0.15,0.3,0.5,0.7")
     ap.add_argument("--llm", action="store_true"); ap.add_argument("--n", type=int, default=60, help="questions per config for the LLM answers")
     ap.add_argument("--show", type=int, default=6, help="worked examples in report.md"); ap.add_argument("--inspect")
+    ap.add_argument("--opts", default="", help="comma list of pipeline switches to turn on for this run (e.g. headprefix,doctitle); results go to <tag>_<opts>")
+    ap.add_argument("--dense", default="", help="fastembed model for the dense list: fe-minilm | fe-bge | fe-e5 (results go to <tag>_<model>)")
+    ap.add_argument("--suffix", default="", help="extra label for the output folder (e.g. rerun)")
+    ap.add_argument("--sql-tokens", type=int, default=400000, help="token cap for the llmsql switch")
     ap.add_argument("--labels", default="question", choices=["question", "text"], help="what the router learns its gain from on the calibration pages: question hits (default) or overlap with the true page text (results go to <tag>_textlabels)")
     ap.add_argument("--variant", default="", help="evaluate cache_<variant>.pkl (see refresh_cache.py); results go to results/real/<tag>_<variant>")
-    a = ap.parse_args(); RD.install_real_evidence(); out = pathlib.Path("results/real") / (a.tag + (f"_{a.variant}" if a.variant else "") + ("_textlabels" if a.labels == "text" else "")); out.mkdir(parents=True, exist_ok=True); t0 = time.time()
+    a = ap.parse_args(); RD.install_real_evidence(); out = pathlib.Path("results/real") / (a.tag + (f"_{a.variant}" if a.variant else "") + ("_textlabels" if a.labels == "text" else "") + (f"_{a.opts.replace(',', '+')}" if a.opts else "") + (f"_{a.dense}" if a.dense else "") + (f"_{a.suffix}" if a.suffix else "")); out.mkdir(parents=True, exist_ok=True); t0 = time.time()
     import os
+    P.OPTS.update(o for o in a.opts.split(",") if o)
+    global DENSE
+    if a.dense: DENSE = a.dense; os.environ["RAG_EMBEDDER"] = a.dense
+    if "llmsql" in P.OPTS:
+        import generate as GEN; P.SQL_LLM = GEN.make_sql_hook(GEN.GroqLLM(cache_path="results/llm/sql_cache.jsonl", max_tokens=150), a.sql_tokens)
     if a.variant: os.environ["TRIAGE_VARIANT"] = a.variant; print("variant:", a.variant)
     print("loading (first run reads every page with all three paths: this is the slow part, then it is cached)...", flush=True)
     cal = R.load(f"{a.tag}_cal"); te = R.load(f"{a.tag}_test"); n = len(te["units"])

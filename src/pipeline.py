@@ -159,10 +159,59 @@ def table_retention(words, bb, header, rows):
     return 1.0 if tot == 0 else sum(min(v, got[k]) for k, v in inside.items()) / tot
 
 
+CAPTION_RE = re.compile(r"^(table|tab\.|figure|fig\.|chart|exhibit)\s*[\dIVX]", re.I)
+
+
 def ctx_above(words, bbox):
     above = [w for w in words if w[3] <= bbox.y0 + 2]
     if not above: return ""
     ls = lines_from_words(above); return " ".join(ls[-1])
+
+
+def ctx_below(words, bbox, gap=30):
+    """"caption": a "Table 3 ..." / "Figure 2 ..." line directly under the table box (many documents put the caption below)"""
+    below = [w for w in words if w[1] >= bbox.y1 - 2 and w[1] <= bbox.y1 + gap]
+    if not below: return ""
+    line = " ".join(lines_from_words(below)[0]); return line if CAPTION_RE.match(line) else ""
+
+
+def table_ctx(words, bbox):
+    c = ctx_above(words, bbox)
+    if "caption" in OPTS:
+        b = ctx_below(words, bbox)
+        if b and b not in c: c = f"{c} {b}".strip()
+    return c
+
+
+PFX_RE = re.compile(r"^(\[[^\]]+? p(\d+)\] )(.*)$", re.S)
+
+
+def _lead_words(chunk, n):
+    """first n words of a chunk's text, only if it is running text (table chunks contain ' | ')"""
+    return "" if " | " in chunk else " ".join(chunk.split()[:n])
+
+
+def prep_chunks(chunks, head_n=8):
+    """index-time switches, applied to chunks of one or more pages (each chunk starts with "[file pN] "):
+    "headprefix": the page's first words (its heading) are written in front of every other chunk of that page;
+    "doctitle":   the first words of the document's first page are written in front of every chunk of the document."""
+    if not ({"headprefix", "doctitle"} & OPTS): return chunks
+    parsed = [PFX_RE.match(c) for c in chunks]; page_head, doc_title = {}, {}
+    for m in parsed:
+        if not m: continue
+        key = (m.group(1), int(m.group(2))); h = _lead_words(m.group(3), head_n)
+        if h and key[0] not in page_head: page_head[key[0]] = h
+        if h:
+            name = key[0].rsplit(" p", 1)[0]
+            if name not in doc_title or int(m.group(2)) < doc_title[name][0]: doc_title[name] = (int(m.group(2)), h)
+    out = []
+    for c, m in zip(chunks, parsed):
+        if not m: out.append(c); continue
+        pre, body = m.group(1), m.group(3); add = []
+        if "doctitle" in OPTS and (pre.rsplit(" p", 1)[0]) in doc_title: add.append(doc_title[pre.rsplit(" p", 1)[0]][1])
+        if "headprefix" in OPTS and pre in page_head and not body.startswith(page_head[pre]): add.append(page_head[pre])
+        out.append(pre + (" ".join(add) + " | " if add else "") + body)
+    return out
 
 
 def md_chunks(prefix, ctx, header, rows, per=12):
@@ -188,16 +237,30 @@ def sql_cost_touch(tables):
 LINE_PX = 40   # minimum straight-run length (px at 200 dpi) treated as a table rule; glyph strokes longer than this (fonts > ~18 pt) get erased
 
 
-def remove_lines(img):
-    a = np.asarray(img); dark = a < 150
-    m = ndi.binary_opening(dark, structure=np.ones((1, LINE_PX))) | ndi.binary_opening(dark, structure=np.ones((LINE_PX, 1)))
+def remove_lines(img, line_px=None):
+    line_px = line_px or LINE_PX; a = np.asarray(img); dark = a < 150
+    m = ndi.binary_opening(dark, structure=np.ones((1, line_px))) | ndi.binary_opening(dark, structure=np.ones((line_px, 1)))
     m = ndi.binary_dilation(m, structure=np.ones((3, 3)))
     return Image.fromarray(np.where(m, 255, a).astype("uint8"))
 
 
+def deskew(img, max_deg=3.0, step=0.25):
+    """"deskew": rotate by the angle (within +-max_deg) that makes the text rows sharpest (projection-profile variance on a 1/4-size copy)"""
+    small = np.asarray(img.resize((max(img.width // 4, 1), max(img.height // 4, 1)))) < 150
+    if small.sum() < 50: return img
+    best, ang = -1.0, 0.0
+    for a in np.arange(-max_deg, max_deg + step / 2, step):
+        v = ndi.rotate(small.astype(np.uint8), a, reshape=False, order=0).sum(1).astype(float).var()
+        if v > best: best, ang = v, float(a)
+    return img if ang == 0.0 else img.rotate(ang, resample=Image.BILINEAR, expand=False, fillcolor=255)
+
+
 def ocr(pg, psm, clean):
-    pix = pg.get_pixmap(dpi=200, colorspace=pymupdf.csGRAY); img = Image.frombytes("L", [pix.width, pix.height], pix.samples)
-    if clean: img = remove_lines(img)
+    dpi = 300 if "ocr300" in OPTS else 200   # "ocr300": scan at 300 dpi (line-removal length scales with it)
+    pix = pg.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY); img = Image.frombytes("L", [pix.width, pix.height], pix.samples)
+    if "deskew" in OPTS: img = deskew(img)
+    if clean: img = remove_lines(img, LINE_PX * dpi // 200)
+    if "ocrpsm3" in OPTS and psm == 6: psm = 3   # "ocrpsm3": automatic page segmentation (columns) instead of one uniform block
     return pytesseract.image_to_string(img, config=f"--psm {psm}")
 
 
@@ -248,7 +311,7 @@ def extract(u, path):
         if not any(bb.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)) for bb, _, _ in tbs): rest.append(w)
     text = " ".join(" ".join(l) for l in lines_from_words(rest))
     for bb, header, rows in tbs:
-        ctx = ctx_above(words, bb)
+        ctx = table_ctx(words, bb)
         if path == "medium": chunks += md_chunks(prefix, ctx, header, rows)
         else: chunks += row_chunks(prefix, ctx, header, rows); tables.append(dict(ctx=ctx, header=header, rows=rows))
     if path == "heavy":
@@ -277,6 +340,9 @@ def _pat(key):
 def ev(chunk, q): c = chunk.lower(); return all(_pat(k).search(c) for k in q["keys"])
 
 
+SQL_LLM = None   # set by generate.make_sql_hook(...) when the "llmsql" switch is used
+
+
 class SqlStore:
     def __init__(self, tables):
         self.con = sqlite3.connect(":memory:", check_same_thread=False); self.meta = []
@@ -285,6 +351,11 @@ class SqlStore:
             self.con.execute(f"CREATE TABLE t{i} ({','.join(c + ' TEXT' for c in cols)})")
             self.con.executemany(f"INSERT INTO t{i} VALUES ({','.join('?' * len(cols))})", [r for r in t["rows"] if len(r) == len(cols)])
             self.meta.append(dict(i=i, ctx=t["ctx"].lower(), cols=[h.lower() for h in t["header"]], ents={r[0].lower() for r in t["rows"]}))
+
+    def llm_lookup(self, q):
+        """"llmsql": when the rule-based lookup finds nothing, an LLM writes one read-only SELECT over the most relevant tables (see generate.make_sql_hook)"""
+        if "llmsql" not in OPTS or SQL_LLM is None or not self.meta: return None
+        return SQL_LLM(q, self)
 
     def lookup(self, q):
         qw = set(tok(q)); cands = []
@@ -312,6 +383,30 @@ def dense_encoder():
     return os.environ.get("RAG_EMBEDDER", "lsa")
 
 
+# fastembed (ONNX, no torch; optional dependency, imported lazily): RAG_EMBEDDER=fe-minilm | fe-bge | fe-e5
+FE_MODELS = {"fe-minilm": ("sentence-transformers/all-MiniLM-L6-v2", "", ""),
+             "fe-bge": ("BAAI/bge-small-en-v1.5", "Represent this sentence for searching relevant passages: ", ""),
+             "fe-e5": ("intfloat/multilingual-e5-small", "query: ", "passage: ")}
+
+
+class FastEmbedder:
+    def __init__(self, key):
+        from fastembed import TextEmbedding
+        name, self.qp, self.dp = FE_MODELS[key]
+        if key == "fe-e5":   # not in fastembed's built-in list: register it as a custom model (mean pooling, normalised)
+            from fastembed.common.model_description import PoolingType, ModelSource
+            try: TextEmbedding.add_custom_model(model=name, pooling=PoolingType.MEAN, normalization=True, sources=ModelSource(hf=name), dim=384, model_file="onnx/model.onnx")
+            except ValueError: pass   # already registered
+        self.m = TextEmbedding(model_name=name)
+
+    def docs(self, texts):
+        memo = self.__dict__.setdefault("memo", {}); new = [t for t in dict.fromkeys(texts) if t not in memo]   # same chunk text is embedded once per run
+        if new:
+            for t, v in zip(new, self.m.embed([self.dp + t for t in new], batch_size=64)): memo[t] = v
+        return np.array([memo[t] for t in texts])
+    def query(self, q): return np.array(list(self.m.embed([self.qp + q])))
+
+
 def _l2(a):
     n = np.linalg.norm(a, axis=1, keepdims=True); return a / np.maximum(n, 1e-9)
 
@@ -321,11 +416,15 @@ class Index:
     Each signal is a ranked list; the lists chosen by `use` are fused with reciprocal-rank fusion."""
 
     def __init__(self, chunks, tables, graph=True, dense=True):
-        self.chunks = chunks; self.sql = SqlStore(tables); n = len(chunks)
+        self.chunks = chunks = prep_chunks(chunks); self.sql = SqlStore(tables); n = len(chunks)
         self.bm = BM25Okapi([tok_ret(c) for c in chunks]); self.tf = TfidfVectorizer(token_pattern=r"\w+", ngram_range=(1, 2), sublinear_tf=True, stop_words=sorted(STOP))
         self.M = self.tf.fit_transform(chunks); self.Z = None; self.W = None
         if dense and n > 3:
-            if dense_encoder() == "minilm":
+            if dense_encoder() in FE_MODELS:
+                if dense_encoder() not in _EMB: _EMB[dense_encoder()] = FastEmbedder(dense_encoder())
+                self.fe = _EMB[dense_encoder()]
+                self.Z = _l2(self.fe.docs(chunks))
+            elif dense_encoder() == "minilm":
                 from sentence_transformers import SentenceTransformer
                 self.st = _EMB.setdefault("m", SentenceTransformer("all-MiniLM-L6-v2")); self.Z = _l2(self.st.encode(chunks, batch_size=64))
             else:
@@ -361,7 +460,7 @@ class Index:
         if "bm25" in use: out.append(self.bm.get_scores(tok_ret(q)))
         if "tfidf" in use: out.append((self.M @ self.tf.transform([q]).T).toarray().ravel())
         if "dense" in use and self.Z is not None:
-            z = self.st.encode([q]) if dense_encoder() == "minilm" else self.svd.transform(self.tf.transform([q]))
+            z = self.fe.query(q) if dense_encoder() in FE_MODELS else self.st.encode([q]) if dense_encoder() == "minilm" else self.svd.transform(self.tf.transform([q]))
             out.append(self.Z @ _l2(np.asarray(z)).ravel())
         if "graph" in use and self.W is not None: out.append(self.graph_scores(q))
         return out

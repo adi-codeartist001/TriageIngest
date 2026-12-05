@@ -193,3 +193,64 @@ def score(pred, gold, chunks, sql_value=None):
     em = exact_match(pred, gold); nm = numeric_match(pred, gold)
     return dict(em=em, f1=token_f1(pred, gold), correct=max(em, nm), abstain=float(ab), grounded=float(gr),
                 faithful=float(ab or gr), hallucinated=float((not ab) and not gr))
+
+
+# ------------------------------------------------------------------ "llmsql": LLM text-to-SQL over the extracted tables (pipeline.SqlStore)
+SQL_SYSTEM = ("You write one SQLite SELECT statement that answers the question from the tables described. Use only the table and column names given "
+              "(c0, c1, ...). Cell values are TEXT; compare with lower(...) and use CAST(... AS REAL) for numbers. Return only the SQL, no explanation. "
+              "If no table can answer the question, reply exactly: NONE")
+_SAFE = re.compile(r"^\s*select\b", re.I)
+_BAD = re.compile(r"\b(insert|update|delete|drop|alter|create|attach|detach|pragma|replace|vacuum)\b|;\s*\S", re.I)
+
+
+def pick_tables(store, question, top=3):
+    """tables whose context / column names / row labels overlap the question most (a cheap pre-filter so the prompt stays small)"""
+    import pipeline as P
+    qw = set(P.tok_ret(question)); sc = []
+    for m in store.meta:
+        words = set(P.tok_ret(m["ctx"] + " " + " ".join(m["cols"]))) | {w for e in m["ents"] for w in P.tok_ret(e)}
+        n = len(qw & words)
+        if n: sc.append((n, m["i"]))
+    return [i for _, i in sorted(sc, reverse=True)[:top]]
+
+
+def table_prompt(store, i, rows=4):
+    m = store.meta[i]; r = store.con.execute(f"SELECT * FROM t{i} LIMIT {rows}").fetchall()
+    return f"table t{i} (about: {m['ctx'][:80]}) columns: " + ", ".join(f"c{j}={c[:30]}" for j, c in enumerate(m["cols"])) + "\n  rows: " + " / ".join("|".join(str(x)[:20] for x in row) for row in r)
+
+
+def run_sql(store, sql):
+    """execute one read-only SELECT; returns the first cell of the first row or None"""
+    sql = sql.strip().strip("`").strip()
+    if sql.lower().startswith("sql"): sql = sql[3:].strip()
+    if not _SAFE.match(sql) or _BAD.search(sql): return None
+    try:
+        store.con.execute("PRAGMA query_only = ON"); r = store.con.execute(sql).fetchone()
+    except Exception: return None
+    finally: store.con.execute("PRAGMA query_only = OFF")
+    return None if not r or r[0] is None else str(r[0])
+
+
+def make_sql_hook(llm, max_tokens_total=150_000):
+    """returns a function (question, SqlStore) -> value or None. Fails fast: on a quota/rate error the hook switches itself off for the rest of the run
+    and a token budget caps the spend. Prompts and answers are cached by the llm object."""
+    st = dict(off=False, calls=0)
+
+    def hook(question, store):
+        if st["off"]: return None
+        ids = pick_tables(store, question)
+        if not ids: return None
+        if llm.tokens >= max_tokens_total: st["off"] = True; print(f"  [llmsql] token cap {max_tokens_total} reached; LLM SQL switched off", flush=True); return None
+        msgs = [dict(role="system", content=SQL_SYSTEM), dict(role="user", content="Tables:\n" + "\n".join(table_prompt(store, i) for i in ids) + f"\n\nQuestion: {question}\nSQL:")]
+        out = None
+        for attempt in range(3):   # a per-minute rate limit clears in seconds: wait and retry; a daily quota (QuotaExhausted) or 3 failures switches the hook off
+            try: out = llm.chat(msgs, retries=1); st["fails"] = 0; break
+            except QuotaExhausted as e: st["off"] = True; print(f"  [llmsql] daily quota used up ({str(e)[:60]}); LLM SQL switched off", flush=True); return None
+            except RuntimeError: time.sleep(25)
+        if out is None:
+            st["fails"] = st.get("fails", 0) + 1
+            if st["fails"] >= 3: st["off"] = True; print("  [llmsql] repeated rate-limit failures; LLM SQL switched off", flush=True)
+            return None
+        st["calls"] += 1
+        return None if out.strip().upper().startswith("NONE") else run_sql(store, out)
+    hook.state = st; return hook

@@ -139,3 +139,91 @@ def test_text_gain_labels_pages_without_questions():
     assert F[0, 2] == 1.0 and F[0, 0] == 0.0 and (G[1] == 0).all()
     d["nq"] = 2; G, _ = RE.text_gain(d, {("a.pdf", 0): "alpha beta gamma delta", ("a.pdf", 1): "alpha beta gamma delta"})
     assert G[0, 2] == pytest.approx(1.0)       # F1 gain 1.0 x (2 questions / 2 pages)
+
+
+# ---- step 3 switches: headprefix / doctitle (index time) and caption (table context) ------------------------------------
+def test_prep_chunks_switches(monkeypatch):
+    import pipeline as P
+    ch = ["[a.pdf p1] Annual Report of Zorbix Ltd intro words here", "[a.pdf p2] Revenue Summary for the year", "[a.pdf p2] | Entity | Rev | row data",
+          "[a.pdf p2] plain second chunk of page two"]
+    monkeypatch.setattr(P, "OPTS", set()); assert P.prep_chunks(ch) == ch                           # off by default
+    monkeypatch.setattr(P, "OPTS", {"headprefix"}); o = P.prep_chunks(ch)
+    assert o[0] == ch[0] and o[1] == ch[1] and "Revenue Summary" in o[3] and "Revenue Summary" in o[2]   # heading goes in front of the other chunks of the page
+    monkeypatch.setattr(P, "OPTS", {"doctitle"}); o = P.prep_chunks(ch)
+    assert all("Annual Report of Zorbix" in c for c in o[1:]) and all(c.startswith("[a.pdf p") for c in o)   # file/page prefix stays first
+
+
+def test_caption_below_table(monkeypatch):
+    import pymupdf
+    import pipeline as P
+    words = [(10, 100, 40, 110, "Table"), (45, 100, 60, 110, "3:"), (65, 100, 100, 110, "Sales")]; bb = pymupdf.Rect(0, 20, 200, 90)
+    monkeypatch.setattr(P, "OPTS", set()); assert P.table_ctx(words, bb) == ""
+    monkeypatch.setattr(P, "OPTS", {"caption"}); assert P.table_ctx(words, bb) == "Table 3: Sales"
+
+
+# ---- step 4 switches: ocr300 / deskew / ocrpsm3 ------------------------------------------------------------------------
+def test_deskew_straightens_rotated_rows():
+    from PIL import Image
+    import pipeline as P
+    a = np.full((400, 600), 255, "uint8")
+    for y in range(40, 360, 40): a[y:y + 8, 40:560] = 0     # horizontal text-like rows
+    img = Image.fromarray(a).rotate(2.0, fillcolor=255)
+    prof = lambda im: (np.asarray(im) < 150).sum(1).astype(float).var()
+    assert prof(P.deskew(img)) > prof(img) * 1.3
+    assert P.deskew(Image.fromarray(a)).size == (600, 400)   # an already straight page is left alone
+
+
+def test_ocr_switches_change_resolution_and_psm(monkeypatch):
+    import pymupdf, pytesseract
+    import pipeline as P
+    seen = {}
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda img, config="": seen.update(size=img.size, cfg=config) or "")
+    pg = pymupdf.open().new_page(width=200, height=100)
+    monkeypatch.setattr(P, "OPTS", set()); P.ocr(pg, 6, False); base = dict(seen)
+    monkeypatch.setattr(P, "OPTS", {"ocr300", "ocrpsm3"}); P.ocr(pg, 6, False)
+    assert base["cfg"] == "--psm 6" and seen["cfg"] == "--psm 3" and seen["size"][0] > base["size"][0] * 1.4
+    P.ocr(pg, 11, False); assert seen["cfg"] == "--psm 11"      # only the table/page psm 6 is replaced
+
+
+# ---- optional dense retrieval through fastembed (skipped when fastembed is not installed) -------------------------------
+def test_fastembed_models_are_registered_and_lazy():
+    import pipeline as P
+    assert set(P.FE_MODELS) == {"fe-minilm", "fe-bge", "fe-e5"} and P.dense_encoder() == "lsa"   # default stays the offline LSA path
+    assert P.FE_MODELS["fe-e5"][1:] == ("query: ", "passage: ")
+
+
+def test_fastembed_embedder_shapes():
+    pytest.importorskip("fastembed")
+    import pipeline as P
+    e = P.FastEmbedder("fe-minilm"); Z = e.docs(["revenue of Zorbix", "table of contents"])
+    assert Z.shape == (2, 384) and e.query("revenue").shape == (1, 384)
+
+
+# ---- step 5 switch: llmsql (LLM text-to-SQL over extracted tables; fake LLM, no network) ---------------------------------
+class _FakeLLM:
+    def __init__(self, out): self.out, self.tokens, self.calls = out, 0, []
+    def chat(self, msgs, retries=8): self.calls.append(msgs); return self.out
+
+
+def _store():
+    import pipeline as P
+    return P.SqlStore([dict(ctx="Table T12 revenue by city", header=["City", "Revenue", "Cost"], rows=[["Alphapur", "10.5", "3.2"], ["Betanagar", "20.25", "4.4"]])])
+
+
+def test_llmsql_off_by_default_and_answers_when_on(monkeypatch):
+    import pipeline as P, generate as GEN
+    st = _store(); q = "Which amount did Betanagar earn in the revenue table?"      # rule-based lookup needs the column word: here 'amount' is missing
+    monkeypatch.setattr(P, "OPTS", set()); monkeypatch.setattr(P, "SQL_LLM", GEN.make_sql_hook(_FakeLLM("SELECT c1 FROM t0 WHERE lower(c0)='betanagar'")))
+    assert st.llm_lookup(q) is None                                                    # switch off: the hook is never used
+    monkeypatch.setattr(P, "OPTS", {"llmsql"}); assert st.llm_lookup(q) == "20.25"
+
+
+def test_llmsql_rejects_unsafe_sql_and_fails_fast(monkeypatch):
+    import generate as GEN
+    st = _store()
+    for bad in ("DROP TABLE t0", "SELECT 1; DROP TABLE t0", "UPDATE t0 SET c1='0'", "NONE"): assert GEN.run_sql(st, bad) is None or bad == "NONE"
+    assert st.con.execute("SELECT COUNT(*) FROM t0").fetchone()[0] == 2                # data intact
+    class Dead(_FakeLLM):
+        def chat(self, msgs, retries=8): raise GEN.QuotaExhausted("daily")
+    h = GEN.make_sql_hook(Dead("")); assert h("revenue of Alphapur", st) is None and h.state["off"] and h("revenue of Alphapur", st) is None
+    capped = _FakeLLM("SELECT 1"); capped.tokens = 10; h2 = GEN.make_sql_hook(capped, max_tokens_total=5); assert h2("revenue Alphapur", st) is None and not capped.calls
