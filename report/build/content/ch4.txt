@@ -1,0 +1,100 @@
+# CHAPTER 4: RESULTS AND DISCUSSION
+
+## 4.1 Experimental Setup and Evaluation Parameters
+
+All experiments ran on a laptop CPU (Intel Core i5-12450H, no GPU); the router is trained only on a calibration split. Each page was extracted once with all three paths and its time recorded, and every configuration is assembled from these cached extractions, so a comparison isolates the routing decision. @tab:setup lists the metrics, budgets and compared methods. The main metric is answer-evidence recall@5: the share of questions for which one of the five top-ranked chunks contains the evidence, or for which the SQL store returns the gold answer. For synthetic data the evidence is the answer value together with the names that locate it (for a table cell, its row entity and column); for real data it is the answer text on the right page. Differences are tested with a paired bootstrap that resamples whole documents, because questions from the same document are not independent [@efron1993bootstrap], and a difference is called significant only if its 95% interval excludes zero. On the real held-out splits, results of the two test halves are pooled by resampling the documents of both.
+
+[[TAB:setup]]
+
+## 4.2 Results on the Synthetic Benchmark
+
+### 4.2.1 Where each path pays off
+
+@fig:surv shows the share of questions whose evidence survives each path, by page type. Text pages are fully served by the fast path. Layout-aware extraction lifts digital tables from {{syn.survtablefast}} to {{syn.survtablemedium}} and CSV files from {{syn.survcsvfast}} to {{syn.survcsvmedium}}. Charts, scanned text and scanned tables give nothing without OCR, and the heavy path recovers {{syn.survchartheavy}}, {{syn.survscantextheavy}} and {{syn.survscantableheavy}} of their evidence. Scanned tables remain the weakest type. Removing the table rules before OCR raised their evidence from {{syn.ruleOffEv}} to {{syn.ruleOnEv}} ({{syn.rulePages}} pages, {{syn.ruleQ}} questions); nearly all of the remaining loss is on poor 100 dpi scans ({{syn.sqTabPoorEv}} against {{syn.sqTabNormalEv}} on normal scans), where OCR garbles the header row and no table can be recovered.
+
+[[FIG:surv|paper_survival_by_type.png|3.9|Share of questions whose evidence survives each path, by page type (synthetic, four test splits); labels under the groups give the heavy-path time per page]]
+
+### 4.2.2 Cost–recall trade-off
+
+@fig:frontier and @tab:main show recall against extraction time. The learned router traces a smooth curve between the two uniform extremes. At β = 30% it reaches {{syn.rf30Recall}} recall in {{syn.rf30CostPct}} of the heavy time, which is {{syn.rf30OfHeavy}} of the heavy recall and {{syn.rf30OverFastPts}} points above the fast path; at β = 70% it reaches {{syn.rf70Recall}} in {{syn.rf70CostPct}} of the time. The rule-based pipelines sit at the expensive end: the cascade matches heavy extraction everywhere ({{syn.cascadeRecall}}) but saves only {{syn.cascadeSaving}} of its time. Learned routing does not raise the best recall; it adds a budget dial with cheaper operating points that no rule offers.
+
+[[FIG:frontier|paper_frontier.png|3.7|Evidence recall against ingestion time on the synthetic benchmark (means over four test splits); points on the learned curves are budgets from 3% to 100%]]
+
+[[TAB:main]]
+
+### 4.2.3 Comparison at equal budget
+
+@tab:equal compares the router at the same budget with random page selection, with the same router applied to whole documents, and with an oracle that knows the true gains and times. The page-level router beats random selection by {{syn.randMin}} to {{syn.randMax}} points, and the interval excludes zero at every budget, so its predictions carry real information. It stays {{syn.oracleMin}} to {{syn.oracleMax}} points below the oracle. Its edge over document-level routing is small ({{syn.docMin}} to {{syn.docMax}} points) and not significant at any of the four main budgets. A per-document choice is nearly as good because, with the current PyMuPDF release, the heavy path costs almost nothing on digital pages; with an older, slower release the same code showed significant gains of {{syn.oldDoc30}} to {{syn.oldDoc70}} points at 30–70%. We also found that part of the router's advantage comes from an artifact of our generator: poor scans cover a slightly larger share of the page ({{syn.imgAreaPoor}} against {{syn.imgAreaNormal}}), and the router learned to skip them. Hiding this signal lowers recall by up to {{syn.short70Drop}} points at β = 70%.
+
+[[TAB:equal]]
+
+### 4.2.4 Extraction quality and answer accuracy
+
+@tab:quality measures extraction quality against the generator's ground truth on the first test split, using the character error rate (CER), the tree-edit-distance similarity of tables (TEDS) [@zhong2020teds], and word-level parse F1. The heavy path reads normal scans almost perfectly (CER {{eq.scan_text_normal.heavy.cer}} on text, TEDS {{eq.scan_table_normal.heavy.teds}} on tables), but on poor scans the error rises and the table structure is lost entirely. PyMuPDF keeps a digital table perfectly when it detects one but detects only about half of them, which explains the average TEDS of {{eq.table.medium.teds}}.
+
+[[TAB:quality]]
+
+To check whether evidence recall predicts real answers, the LLM answered 148 questions, stratified by page type, with the same prompt, model and top-five chunks for every configuration (@tab:llm). Answer accuracy follows evidence recall closely: when the evidence had been retrieved, the model answered correctly in {{llm.uniform_fast.reader_acc_given_evidence}} to {{llm.uniform_heavy.reader_acc_given_evidence}} of the cases, and it almost never gave an answer that was not in its context. Routing at a 30% budget raised exact match from {{llm.uniform_fast.em}} to {{llm.page_learned@30.em}} in {{llm.page_learned@30.time_share}} of the heavy time, and heavy extraction everywhere reached {{llm.uniform_heavy.em}}. Most wrong answers were values read from the wrong cell of a table that had been flattened into text.
+
+[[TAB:llm]]
+
+### 4.2.5 One document, page by page
+
+@fig:case follows the test document with the most page types through the plan at β = 30%. The three scans have no words and one page-sized image; the router predicts a heavy gain of about two questions each and buys OCR for them. The chart is upgraded as well, and the four digital pages, with a predicted gain near zero, stay on the fast path. Routing finds {{syn.caseRouted}} of the {{syn.caseQ}} answers, the same as heavy extraction everywhere, while fast-only ingestion finds {{syn.caseFast}}.
+
+[[FIG:case|paper_case_study.png|4.8|Test document doc2_005.pdf under the plan at β = 30%: profile, predicted heavy gain and time, answers found by fast-only and routed ingestion, and the chosen path (border colour) for each page]]
+
+## 4.3 Results on Real Documents
+
+### 4.3.1 Overall results on the development split
+
+Real documents are much harder (@fig:real). On the {{real.test.q}} test questions of the development split, the fast path reaches {{real.fast.recall}} and heavy extraction everywhere {{real.heavy.recall}}, against {{syn.fastRecall}} and {{syn.heavyRecall}} on synthetic data; heavy needs {{real.heavy.sec}} s against {{real.fast.sec}} s. The router trained on the real calibration pages reaches {{real.page30.recall}} at β = 30% in {{real.page30.sec}} s. Panel (b) shows where the heavy path helps: only on pages without a text layer, where the fast path finds nothing and heavy finds {{real.notext.heavy.found}} of {{real.notext.q}} questions. On pages with a text layer, heavy and fast are equal ({{real.text.heavy.recall}}). At β = 30% the router sends {{real.route30.notext_heavy}} of the {{real.test.notext_pages}} pages without a text layer to the heavy path, which is the behaviour we want.
+
+The comparison with simple baselines is less favourable than on synthetic data. At β = 30% the page router ({{real.page30.recall}}) is above random page selection ({{real.rand30.recall}}) but slightly below the document-level router ({{real.doc30.recall}}), and at β = 15% random selection ({{real.rand15.recall}}) is above it ({{real.page15.recall}}). An oracle with the same budget reaches {{real.oracle30.recall}}, more than heavy everywhere: on {{real.fastonly}} questions, all on pages with a text layer, the fast path finds evidence that heavy extraction misses, mostly because heavy's rebuilt chunks change the ranking and in a few cases because a rebuilt table lost words. With {{real.test.q}} questions from {{real.test.docs}} documents the intervals are wide: even heavy against fast is {{real.ci.heavy_fast}} points and the router at 30% against heavy is {{real.ci.page30_heavy}}, so neither difference is significant; only the router's lead over medium extraction everywhere ({{real.ci.page30_medium}}) excludes zero. The router's heavy-gain AUC is {{real.router.auc_heavy}} on real pages against {{syn.aucrfheavy}} on synthetic ones; one reason is that only {{real.notext.q_pages}} of the {{real.test.notext_pages}} pages without a text layer carry a question. A router trained only on synthetic pages transfers badly (cost Spearman {{real.synrouter.sp_heavy}} against {{real.router.sp_heavy}}).
+
+Of the {{real.heavy.miss}} questions that heavy extraction everywhere misses, {{real.heavy.miss_extract}} were never extracted and {{real.heavy.miss_retrieval}} were extracted but not ranked in the top five. On real data retrieval is therefore the larger loss, the opposite of the synthetic case. The SQL store returned a value for only {{real.sql.returned}} of the {{real.test.q}} questions, and all three were wrong cells, because real questions are rarely phrased as a column-of-entity lookup.
+
+[[FIG:real|fig4_real.png|5.1|Real development split (OHR-Bench, 139 questions, 275 pages): (a) recall and ingestion time of every setup; (b) recall on pages with and without a text layer]]
+
+### 4.3.2 Two bugs found by inspecting real pages
+
+Reading missed questions page by page exposed two bugs that the synthetic data had hidden. First, the table builder dropped every row whose first cell was blank, which is common in real tables with sub-items, and the words of the dropped rows also vanished from the page text. Second, the answer matcher for real data was too strict about spacing, Unicode minus signs and spacing in Chinese text. After both fixes, recall rose from {{realv1.fast.recall}} to {{real.fast.recall}} for the fast path, from {{realv1.heavy.recall}} to {{real.heavy.recall}} for the heavy path, and from {{realv1.page30.recall}} to {{real.page30.recall}} for the router at 30%. Re-extracting the {{imp.synth_extractions}} affected synthetic page extractions gave identical output, so no synthetic result changed. The held-out splits were scored only with the fixed code, so they cannot measure the size of this gain, but their recall is at the same level as on the development split (pooled fast {{ho.pool.fast.recall}} and heavy {{ho.pool.heavy.recall}}, against {{real.fast.recall}} and {{real.heavy.recall}}), which suggests that the development numbers were not inflated by fixing bugs on those pages.
+
+### 4.3.3 Improvement experiments
+
+Each proposed improvement was placed behind an off-by-default switch and tested on the development split. It counted only if its 95% interval excluded zero; the full accept rule (also nothing else significantly worse, synthetic results unchanged and tests passing) was written down before steps 3 to 5. Before the held-out splits were opened, seven switches were declared as held-out ablations with their main metrics. @tab:steps lists all switches and @fig:improve shows their effect on recall.
+
+On the development split no switch passed the rule. The guard changed the chunks of {{imp.guard.pages_changed}} pages but no answer. Text-overlap router labels gained {{abl.text.dev.page15}} points at β = 15%, from {{imp.text.q_on_docs}}, without a better AUC. The heading and title prefixes were significant in one of sixteen retrieval cells, which chance alone can produce, and changed the synthetic fast-path recall from {{imp.ret.syn_fast_before}} to {{imp.ret.syn_fast_after}}. Three small embedding models moved hit@5 by {{ret.emb.bge.hit5.d}} to {{ret.emb.e5.hit5.d}} points, and the two larger ones were about seven times slower than MiniLM on the CPU. For real scans, 300 dpi rendering and deskewing did not help, while Tesseract's automatic page segmentation (psm 3 instead of psm 6) raised parse F1 from {{imp.ocr.base}} to {{imp.ocr.psm3}}, the only clear extraction gain of the plan. It did not raise recall, because only {{imp.ocr.scan_q}} development questions lie on scans (the answer text is in the OCR output for {{imp.ocr.psm3_has}} of them with psm 3 and {{imp.ocr.psm6_has}} with psm 6); it also costs {{imp.ocr.time_pct}} OCR time and lowers the synthetic scans from {{imp.ocr.syn_before}} to {{imp.ocr.syn_after}} of {{imp.ocr.syn_of}} answers. An LLM writing one read-only SQL query answered {{imp.sql.answered}} questions, both already found through chunks. A vision model for charts was not attempted, because it needs a new model dependency.
+
+[[TAB:steps]]
+
+On the held-out splits only the heading and title prefixes helped. Pooled over both splits they raised hit@5 by {{ret.hd.pool.hit5}} points (all {{ho.all.q}} held-out questions) and end-to-end recall on the {{ho.test.q}} test questions by {{abl.hd.pool.heavy}} points for heavy extraction and {{abl.hd.pool.page30}} for the router at 30%, at no extra time, but neither split alone excludes zero. Text-overlap labels did not repeat their gain at 15% ({{abl.text.pool.page15}}), and psm 3 again read scans better without a significant recall gain. Many cells were examined, and all {{abl.n_sig_cells}} significant pooled cells (hit@5, and recall with heavy extraction and with the router at 30% and 50%) belong to this one switch and to overlapping setups, so we treat the prefixes as a candidate for a new confirmation, not as an established improvement.
+
+[[FIG:improve|fig4_improve.png|5.3|Change of end-to-end recall@5 for each switch on the development split and on the two held-out splits pooled (points, 95% document-bootstrap intervals; red: the interval excludes zero)]]
+
+### 4.3.4 Held-out evaluation
+
+[[TAB:heldout]]
+
+The two held-out splits were drawn before any improvement and opened only for this final run. @tab:heldout scores every setup on the two test halves ({{ho.test.q}} questions, {{ho.test.docs}} documents, {{ho.test.pages}} pages, {{ho.notext_pages}} of them without a text layer). The development findings repeat. At β = 30% the page router reaches {{ho.pool.page30.recall}} against {{ho.pool.heavy.recall}} for heavy extraction everywhere ({{ho.ci.page30_heavy}} points) in {{ho.pool.page30.time_share}} of its time and is {{ho.pool.page30_vs_rand}} points above random pages. Routing whole documents, however, reaches the same {{ho.pool.doc30.recall}}, and the simple document rule reaches {{ho.pool.docrule.recall}} in {{ho.pool.docrule.sec}} s, probably because it keeps documents without scans on the fast path, where heavy's rebuilt chunks sometimes push the evidence out of the top five ({{ho.fastonly}} questions are found by fast but not by heavy). These three baselines were not stored per question, so they have no interval. Even heavy against fast is only {{ho.ci.heavy_fast}} points. The router ranks pages better than on the development split (heavy-gain AUC {{ho.real2.auc_heavy}} and {{ho.real3.auc_heavy}} against {{real.router.auc_heavy}}) and at 30% sends {{ho.route30.notext_heavy}} of the {{ho.notext_pages}} pages without a text layer to OCR. Retrieval is again the larger loss: {{ho.heavy.miss_retrieval}} of the {{ho.heavy.miss}} questions that heavy extraction misses were extracted but not ranked in the top five, and the rule-based SQL store answered none.
+
+
+## 4.4 System Demonstration
+
+@fig:demoA shows the routing of one synthetic document with {{demo.pages}} pages, {{demo.scan_pages}} of them scanned, at a 60% budget. The budget pays for OCR on {{demo.heavy_pages}} of the scanned pages, the typed pages stay on the fast path, and a question whose answer lies on scanned page 1 is answered only by the routed configuration. Routed ingestion took {{demo.routed_sec}} s against {{demo.heavy_sec}} s for heavy extraction of every page. @fig:demoB shows the command-line interface: a folder with PDF, scanned PDF, image, spreadsheet, Word, text and CSV files ({{demo.ingest_pages}} units) is ingested in one command ({{demo.ingest_mix}}), and a question about a scanned table is answered directly by the SQL store ({{demo.sql}}), while the retrieved chunks show the Column=value rows.
+
+[[FIG:demoA|fig4_demoA.png|3.3|Terminal output of scripts/demo.py on doc2_037.pdf at a 60% budget (cropped): router decision for each page and one question answered from a scanned page]]
+
+[[FIG:demoB|fig4_demoB.png|3.4|Command-line use: ingesting a mixed-format folder and querying it; the SQL table store answers a question about a scanned table]]
+
+## 4.5 Comparative Analysis with Existing Approaches
+
+@tab:compare relates our main findings to the closest earlier work. Only designs and qualitative findings are compared, because data, tasks and metrics differ.
+
+[[TAB:compare]]
+
+## 4.6 Discussion of Observations and Challenges
+
+Four observations stand out. First, the cost of complete extraction is concentrated in few pages, which makes routing worthwhile, and the router sends pages without a text layer to OCR. Second, the value of the learned router is the budget dial, not a higher peak: without a time limit a simple cascade is as good, and per-document routing is almost as good as per-page routing. Third, synthetic results overstate the benefit: on real documents, development and held-out alike, the differences between methods fall inside wide intervals, the router matches heavy extraction in a third of its time but not more than per-document routing, and retrieval becomes the larger loss. Fourth, the held-out protocol mattered: the router-label gain did not repeat on held-out data, better OCR text did not yield more answers, and the only held-out gain came from a cheap retrieval change.
+
+The main challenges were practical: OCR is slow on a laptop, so all extractions are cached; the Groq free tier (about 200,000 tokens per model per day) limited the LLM evaluation to 148 questions; and real data needed its own answer matcher.

@@ -1,0 +1,33 @@
+# CHAPTER 1: INTRODUCTION
+
+## 1.1 Background and Overview
+
+Retrieval-augmented generation (RAG) lets a large language model (LLM) answer questions from a private collection of documents. A retriever first finds the passages that look relevant, and the model then writes its answer from those passages [@lewis2020rag; @gao2023survey]. Less attention goes to the step before retrieval, *ingestion*: turning files into searchable chunks of text. Evidence that ingestion fails to extract cannot be retrieved later, and no model can answer from text it never receives.
+
+Real collections are mixed: a finance or government archive holds born-digital reports with ruled tables, circulars that exist only as scans, slides with charts and CSV exports. A PDF page can be read in three ways whose costs differ by about four orders of magnitude. Reading the stored text layer takes well under a millisecond, but it flattens a table into a stream of numbers and returns nothing for a scanned page. Layout-aware table extraction keeps every value in its row and column and needs a few tens of milliseconds. Optical character recognition (OCR) reads the characters from the rendered image. It is the only way to read a scan, but it needs one to two seconds per page on a laptop CPU, and its errors carry through to the final answer [@zhang2025ohrbench].
+
+This project, TriageIngest, builds an ingestion pipeline that decides page by page which of these three extraction paths to use under a time budget, and measures what that decision gains and costs.
+
+## 1.2 Motivation
+
+The cost of complete extraction is very unevenly spread. On our synthetic benchmark, scans and charts make up {{syn.scanChartShare}} of the pages but take {{syn.scanChartHeavyTimeShare}} of the time needed to run the most thorough path on every page. A pipeline that runs OCR everywhere therefore spends nearly all of its time on a minority of pages. A pipeline that reads only the text layer loses every scan and chart, so {{syn.fastMiss}} of the questions lose their evidence. Existing tools take one of these positions or decide once per document, which does not fit files that mix typed text, tables, charts and scanned annexures. We wanted to know whether a cheap, learned decision per page can recover most of the evidence of full extraction in a fraction of its time, and whether this holds on real documents.
+
+## 1.3 Problem Statement
+
+Given a mixed collection of documents and a fixed extraction-time budget, choose an extraction path for every page so that as many questions as possible can later be answered from the retrieved text. The choice has to be made before extraction, from signals that cost almost nothing to compute; in particular, it must not need OCR to decide whether OCR is needed. The result must be compared, at the same budget, with uniform, rule-based, random and document-level choices.
+
+## 1.4 Objectives
+
+The project had five objectives.
+
+- Build a complete, usable pipeline: a page profiler, three extraction paths, a learned router with a budget planner, one hybrid index with a SQL table store, LLM answer generation and a command-line interface.
+- Build a benchmark in which the page holding each answer is known exactly, so that the evidence lost by each path can be measured.
+- Measure recall and extraction time together against uniform, rule-based, cascade, random, document-level and oracle routing, with confidence intervals.
+- Measure extraction quality (character error rate, table structure) and end-to-end answer accuracy with an LLM.
+- Test the pipeline on real documents from a public benchmark and evaluate proposed improvements under a written accept rule, with held-out data.
+
+## 1.5 Scope and Significance
+
+The system handles PDF files (digital and scanned), images (PNG, JPG, TIFF), CSV, TSV, XLSX, DOCX, TXT and Markdown, and runs on a CPU without a GPU. Charts are read through OCR of their labels; no vision-language model is used. The router is trained once on a calibration split and then kept fixed. By default the LLM only writes the final answer, through the Groq API [@groq]; ingestion and retrieval make no model calls.
+
+The work is useful for RAG systems over partly scanned archives, which are common in government, legal and financial offices. It gives a measured cost–recall curve for ingestion, so a team can decide how much OCR time to spend, and reports where the learned router helps and where simple rules do as well.

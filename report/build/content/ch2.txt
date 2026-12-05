@@ -1,0 +1,38 @@
+# CHAPTER 2: LITERATURE REVIEW
+
+This chapter discusses the work closest to ours, in four groups. Their numbers are not directly comparable with ours, because data, tasks and metrics differ.
+
+## 2.1 Retrieval-Augmented Generation and Its Inputs
+
+Lewis et al. [@lewis2020rag] introduced RAG as a sequence-to-sequence generator combined with a dense Wikipedia index queried by a neural retriever, fine-tuned end to end. It set the state of the art on three open-domain question-answering tasks, but its index is built from clean text. Gao et al. [@gao2023survey] survey the field and organise it into naive, advanced and modular RAG, covering retrieval, generation, augmentation and evaluation. It reports no experiments and does not discuss how much processing each document should receive before indexing. Choubey et al. [@choubey2025herb] built HERB, a synthetic benchmark of enterprise workflows with 39,190 artifacts (documents, meeting transcripts, chat messages and code) and multi-hop questions with guaranteed answers. The best agentic RAG method averaged a score of 32.96, and the authors name retrieval as the main bottleneck. Like most RAG benchmarks, it starts from data that is already text.
+
+## 2.2 Document Parsing and OCR
+
+Zhang et al. [@zhang2025ohrbench] built OHR-Bench from 8,561 document images in seven domains with 8,498 question–answer pairs, compared OCR solutions, and injected semantic and formatting noise into the ground truth. No OCR solution they evaluated was competent for building a high-quality RAG knowledge base, and RAG quality fell as OCR noise grew. We use their documents as our real test data. Blecher et al. [@blecher2023nougat] proposed Nougat, a visual transformer that converts page images of scientific papers into markup, including mathematics. Auer et al. [@auer2024docling] describe Docling, an open-source PDF converter that combines a layout-analysis model trained on DocLayNet with the TableFormer table-structure model and runs on ordinary hardware. Ouyang et al. [@ouyang2025omnidoc] introduced OmniDocBench, which annotates pages from nine document sources with 19 layout categories and evaluates pipeline tools and vision-language models; methods differ strongly across document types. Faysse et al. [@faysse2025colpali] take the opposite route: ColPali embeds page images directly with a vision-language model and matches them by late interaction, and on their ViDoRe benchmark it outperforms text-extraction pipelines while being simpler and faster to index. All of these works build or compare parsers that apply one method to every page; none chooses between methods per page under a time limit.
+
+## 2.3 Tables and Heterogeneous Stores
+
+Yu et al. [@yu2025tablerag] present TableRAG, which decomposes a question, retrieves text and executes generated SQL over tables; it outperforms the baselines on their HeteQA benchmark, and they show that flattening tables into text loses their structure. Yan et al. [@yan2025hetarag] argue in HetaRAG that vector indices, knowledge graphs, full-text engines and relational databases are complementary and outline one retrieval layer over all of them; the report describes preliminary work and no evaluation. Liu et al. [@liu2025hmrag] propose HM-RAG, in which a decomposition agent, retrieval agents over vector, graph and web sources, and a decision agent cooperate; they report 12.95% higher answer accuracy than baseline RAG on ScienceQA. These systems reason over data that has already been extracted.
+
+## 2.4 Cost-Aware Processing
+
+Jeong et al. [@jeong2024adaptiverag] train a small classifier in Adaptive-RAG that predicts how complex a question is and chooses between no retrieval, single-step and multi-step retrieval, which improves both efficiency and accuracy over other adaptive approaches. Chen et al. [@chen2023frugalgpt] learn in FrugalGPT which commercial language models to call, in a cascade, for each query, and report matching GPT-4 at up to 98% lower cost. Qu et al. [@qu2025chunking] ask whether semantic chunking is worth its computational cost and find that its gains over fixed-size chunking are not consistent enough to justify it. The first two make a learned, cost-aware choice per question at answer time, and the third asks the cost–benefit question for chunking; none asks it for extraction.
+
+## 2.5 Comparison of Existing Approaches
+
+@tab:lit compares the reviewed works with this project.
+
+[[TAB:lit]]
+
+## 2.6 Research Gaps
+
+Four gaps follow from the review; we do not claim the topics are untouched, only that the works we read do not examine them together.
+
+- **G1. Ingestion is assumed to be solved.** RAG methods and benchmarks [@lewis2020rag; @yu2025tablerag; @liu2025hmrag; @choubey2025herb] start from extracted text, although OCR noise measurably harms RAG [@zhang2025ohrbench].
+- **G2. No per-page choice of extraction under a budget.** Parsers and parsing benchmarks [@blecher2023nougat; @auer2024docling; @ouyang2025omnidoc] apply one method to every page, and learned selection of effort exists only per question [@jeong2024adaptiverag; @chen2023frugalgpt].
+- **G3. Cost is rarely reported next to recall.** Benchmarks report accuracy, and the only cost–benefit study we found on the document side concerns chunking [@qu2025chunking].
+- **G4. Table structure and whole-table questions.** Flattening breaks the link between a value, its row and its column [@yu2025tablerag], and top-k retrieval cannot answer questions that need every row of a table.
+
+## 2.7 How the Proposed Project Addresses the Gaps
+
+TriageIngest measures evidence loss at ingestion on data with known answer locations (G1), predicts each path's gain and time per page and spends the budget where the gain per second is highest (G2), reports recall together with time against random, document-level and oracle routing (G3), and keeps table rows as Column=value pairs in SQLite (G4).

@@ -1,0 +1,67 @@
+# CHAPTER 3: PROBLEM ANALYSIS AND PROPOSED METHODOLOGY
+
+## 3.1 Problem Analysis
+
+Let U be the pages of a collection, where a CSV file or one sheet of a spreadsheet counts as one page, and let ℓ_{u} ∈ {0, 1, 2} be the path chosen for page u: fast, medium or heavy. For the questions Q_{u} whose answer lies on page u, let h_{ℓ}(q) = 1 if the output of path ℓ contains the evidence for question q. The gain of a path is the number of questions it makes answerable beyond the fast path:
+
+[[EQ:gain|g_{u}(ℓ) = Σ_{q ∈ Q}_{u} [ h_{ℓ}(q) − h_{0}(q) ]]]
+
+With c_{u}(ℓ) the extraction time, ingestion under a budget B is the problem
+
+[[EQ:mckp|max Σ_{u} g_{u}(ℓ_{u})    subject to    Σ_{u} [ c_{u}(ℓ_{u}) − c_{u}(0) ] ≤ B]]
+
+where B = β · Σ_{u} [ c_{u}(2) − c_{u}(0) ] and β is the budget as a share of the extra time that heavy extraction of every page would need. This is a multiple-choice knapsack problem [@sinha1979mckp]: every page offers three options with a weight (extra seconds) and a value (extra answers), and exactly one is taken. It is hard in practice because the true gains and times are unknown until a page has been extracted, so they must be predicted from cheap signals, and because the costs are extremely skewed (@tab:paths): the heavy path needs about {{syn.hvMsText}} ms for a text page but {{syn.hvMsScantable}} ms for a scanned table, while the fast path needs under a millisecond for any page.
+
+## 3.2 Proposed Solution and System Architecture
+
+@fig:arch shows the architecture. During ingestion (part A), every file is split into pages or sheets, and a profiler computes eleven cheap features for each page without rendering it. A learned router predicts the gain and the time of the medium and heavy paths, and a budget planner assigns a path to every page so that the total extra time stays within B. The chosen path extracts the page, and all outputs go into one store. Offline (part B), the router is trained once on a calibration split on which all three paths were run and timed. At question time (part C), a hybrid retriever and a SQL lookup find the evidence, and an LLM writes the answer from it.
+
+[[FIG:arch|fig3_1_architecture.png|6.2|System architecture of TriageIngest: ingestion with per-page routing (A), offline calibration of the router (B) and question answering (C)]]
+
+## 3.3 Dataset Description
+
+Two kinds of data were used (@tab:data). The first is a synthetic benchmark produced by our generator (`gen_corpus.py`). It typesets real PDF files with fixed random seeds in seven page types: text, digital table, text with a table, chart, scanned text, scanned table and CSV. Scanned pages are degraded with rotation, blur, noise and JPEG compression, and 30% of them are made poor (100 dpi instead of 150). Every page carries two or three questions whose answer exists only on that page and is built from random, unique names, codes and numbers, so the page holding each answer is known exactly. The second kind is real documents from OHR-Bench [@zhang2025ohrbench; @ohrdata], released under CC-BY-4.0, covering seven domains (academic, administration, finance, law, manuals, news and textbooks). We kept single-page questions with a numeric or string answer that appears in the ground-truth text of its page, and a retrieved chunk counts as evidence if it comes from the right page and contains the answer text. Before any experiment the real data was divided into a development split (calibration and test), which we inspected and tuned on, and two held-out splits drawn with other seeds and excluding all earlier documents, which nobody inspected until the final evaluation. Every real split has a calibration half, on which its router is trained, and a test half, on which it is scored.
+
+[[TAB:data]]
+
+## 3.4 Detailed Methodology
+
+### 3.4.1 Page profiler
+
+For each page the profiler reads the text layer and the list of objects in the PDF and computes eleven features: word count, line count, share of digit characters, share of numeric tokens, share of lines with at least three numbers, number of images, share of the page covered by images, number of vector drawings, whether the page has at least 20 words, whether the input is tabular, and mean word length. A page with no words and one page-sized image is probably a scan, and many numeric lines suggest a table. Profiling costs about {{syn.profMs}} ms per page, which is {{syn.profShare}} of the heavy-path cost.
+
+### 3.4.2 Extraction paths
+
+The three paths form a ladder of cost and fidelity (@tab:paths), and all of them emit chunks that begin with the file name and page number. The fast path splits the text layer into chunks of 120 words with a 20-word overlap. The medium path detects tables with PyMuPDF [@pymupdf], rebuilds every cell from the word boxes inside it, and writes markdown chunks of 12 rows that repeat the header and carry the line above the table as its caption. The heavy path uses the same detection but writes each row as Column=value pairs, eight rows per chunk, and stores every table in SQLite. Pages with fewer than 20 words are rendered at 200 dpi in grey scale; long horizontal and vertical lines are removed with a morphological opening (1×40 and 40×1 pixels) so that table rules do not disturb OCR; Tesseract [@smith2007tesseract] reads the page as one text block; and a table is recovered from the OCR lines by taking the nearest number-free line above the first numeric row as its header. A page that has text and an embedded image is read in Tesseract's sparse-text mode, and the OCR text is added to its text layer. Image files are routed like scans, and spreadsheets and Word files are read natively, with their tables kept by the medium and heavy paths.
+
+[[TAB:paths]]
+
+### 3.4.3 Learned router
+
+Four random-forest regressors [@breiman2001rf] from scikit-learn [@pedregosa2011sklearn], each with 300 trees and a minimum leaf size of two, are trained on the calibration split. Two of them predict the gains g_{u}(1) and g_{u}(2), and two predict the logarithm of the times, because time spans four orders of magnitude. The predictions are then made consistent with the ladder: gains are never negative, the heavy gain is at least the medium gain, and times increase along the ladder.
+
+### 3.4.4 Budget planner
+
+For every page the planner builds upgrade steps from its current path a to a higher path b and scores each step by the predicted gain per extra second:
+
+[[EQ:rho|ρ_{u}(a → b) = [ ĝ_{u}(b) − ĝ_{u}(a) ] / [ ĉ_{u}(b) − ĉ_{u}(a) ]]]
+
+Starting from the fast path, it always takes the steepest step, and steps whose predicted gain is below 0.1 questions are dropped as regressor noise. All steps are then sorted by ρ and taken in that order while they still fit in the remaining budget, in two passes so that a page can take a second step. On these option sets the greedy order is optimal for the relaxed problem and loses at most one item in the discrete one [@sinha1979mckp], and it needs one sort and no solver.
+
+### 3.4.5 Retrieval, SQL store and answer generation
+
+All chunks enter one index, whichever path produced them. For a question, three ranked lists are computed: BM25 [@robertson2009bm25] over stopword-filtered tokens, TF-IDF cosine similarity over word unigrams and bigrams [@salton1988tfidf], and an entity graph that links chunks to the capitalised names and table codes they contain and spreads relevance from the question's entities with two steps of personalised PageRank [@haveliwala2002ppr]. The lists are fused by reciprocal-rank fusion with k = 60 [@cormack2009rrf], and the top five chunks are returned. In parallel, the SQL store answers a point lookup when a stored table has a column named in the question and a row whose entity is named in it. The answer is then written by an LLM through the Groq API [@groq] (model {{llm.model}}, temperature 0), whose prompt allows only the numbered context passages and the table lookup and asks for "NOT FOUND" otherwise. All responses are cached, so a re-run costs no tokens.
+
+## 3.5 Technologies, Tools and Frameworks
+
+@tab:tech lists the technology stack. Everything runs on a laptop CPU; the only network service is the LLM API.
+
+[[TAB:tech]]
+
+## 3.6 Implementation and Testing
+
+The system is written in about 3,000 lines of Python: four modules in `src/` (pipeline, router, answer generation and command-line interface), 24 experiment and utility scripts in `scripts/`, and an automated test suite in `tests/`. The command line has three commands: `train` fits the router, `ingest <folder> --budget β` routes and extracts a folder and writes a routing log, and `query <store> "question" [--llm]` retrieves the evidence and optionally generates the answer. Every proposed improvement is added behind a switch that is off by default, so earlier caches and results stay valid. The test suite has {{imp.tests_total}} tests: {{imp.tests}} (a known limitation: rule removal also erases strokes of very large fonts); the embedding test is skipped when the optional fastembed package is not installed. To check that the real-data runs are reproducible, the real3 baseline was run twice, and all {{ho.real3.test.q}} per-question results were identical. The code, the data generator and the result files are public on GitHub [@repo]: https://github.com/adi-codeartist001/TriageIngest.
+
+## 3.7 Justification of the Methodology
+
+Random forests suit a target that is near zero on most pages and jumps on scans and charts, and they learn such thresholds from a few hundred calibration pages without tuning. Gradient boosting and ridge regression, tuned by cross-validation, reached the same recall at equal time (within {{syn.eqFamilyMaxDiff}} points), but the forest ranked page times best and never exceeded the budget, while ridge exceeded it in {{syn.overridge}} of the runs. Sparse retrieval with the entity graph was kept instead of neural embeddings because the questions depend on exact names, codes and numbers: adding MiniLM embeddings [@reimers2019sbert] left recall@5 at {{emb.prod_minilm.recall5}} (against {{emb.prod.recall5}}) and lowered MRR@10 from {{emb.prod.mrr10}} to {{emb.prod_minilm.mrr10}}. On real questions three embedding models changed hit@5 by {{ret.emb.bge.hit5.d}} to {{ret.emb.e5.hit5.d}} points, none significantly (Section 4.3.3), so the default pipeline stays sparse.

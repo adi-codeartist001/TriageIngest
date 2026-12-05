@@ -1,0 +1,27 @@
+# CHAPTER 5: CONCLUSION AND FUTURE SCOPE
+
+## 5.1 Summary of the Work
+
+We built TriageIngest, an ingestion pipeline for RAG that chooses for every page between reading its text layer, extracting its tables, and running OCR with row-bound tables, under an explicit time budget. A profiler computes eleven cheap signals per page, random forests predict the gain and the time of each path, and a greedy knapsack planner spends the budget where the predicted gain per second is highest. All paths feed one hybrid index and a SQL table store, and an LLM answers from the retrieved evidence. The system was evaluated on a synthetic benchmark with exact answer locations and on real documents from OHR-Bench, and ten improvement switches were tested under a written accept rule, with a final check on two held-out splits that nobody had opened before.
+
+## 5.2 Key Achievements and Contributions
+
+- A working and tested pipeline for nine input formats, with a command-line interface and public code.
+- A measured cost–recall curve for ingestion. On synthetic data the router keeps {{syn.rf30OfHeavy}} of the heavy recall in {{syn.rf30CostPct}} of the heavy time and beats random page selection by {{syn.randMin}}–{{syn.randMax}} points at every budget.
+- Evidence that answers follow evidence: LLM exact match was {{llm.page_learned@30.em}} with routing at 30%, against {{llm.uniform_heavy.em}} for heavy and {{llm.uniform_fast.em}} for fast extraction, with almost no invented answers.
+- A cheap fix for scanned tables (removing table rules before OCR, {{syn.ruleOffEv}} to {{syn.ruleOnEv}} of their evidence) and a table-extraction fix and an answer-matching fix, found on real pages, which together raised measured real-data recall by about three to five points.
+- A held-out evaluation on {{ho.test.q}} questions from {{ho.test.docs}} unseen real documents, which confirmed the development findings: the router matches heavy extraction ({{ho.pool.page30.recall}} against {{ho.pool.heavy.recall}}) in {{ho.pool.page30.time_share}} of its time, but is no better than per-document routing.
+- A careful evaluation protocol (development and held-out splits, off-by-default switches, a written accept rule, document-level bootstrap intervals) and documented negative results: none of the ten switches passed the rule, the router-label gain did not repeat, and better OCR text did not yield more answers.
+
+## 5.3 Current Limitations
+
+- The router's advantage over simple baselines is significant only on synthetic data, and part of it there rests on a generator artifact. On real documents the router is never significantly different from heavy extraction everywhere and is no better than per-document routing, on the development split ({{real.test.q}} questions) or the held-out test halves ({{ho.test.q}} questions); it is significantly better only than the weakest baselines (medium extraction on development, fast extraction at β = 50% on held-out).
+- The real-data results come from one benchmark. The held-out test halves are still too small to separate methods that differ by a few points, and two declared ablations (dense embeddings and LLM text-to-SQL) were not run on them.
+- No improvement passed the accept rule; the heading and title prefixes helped only when both held-out splits are pooled, after many comparisons.
+- OCR is weak on low-resolution and real scans, charts are read by OCR only, and the SQL store rarely answers real questions, even with an LLM writing the query.
+- The LLM evaluation covers 148 synthetic questions, limited by the API quota, so its intervals are about ±5 points.
+- All times are wall-clock seconds on one laptop CPU.
+
+## 5.4 Future Scope
+
+The next steps follow from the measurements. The heading and title prefixes are the first candidate for a new, pre-declared test on fresh documents, since they cost nothing at ingestion time. Retrieval is now the larger loss on real documents, and the right chunk is often in the top ten but not the top five ({{ret.hd.pool.hit10.before}} against {{ret.hd.pool.hit5.before}} on all {{ho.all.q}} held-out questions), so a reranker over the top ten chunks and late-interaction retrieval such as ColPali [@faysse2025colpali] should be tested next. Psm 3 reads real scans better while psm 6 suits single text blocks, so choosing the page-segmentation mode per page from the profiler's features would extend the router naturally. Text-to-SQL answered almost nothing, probably (not yet checked) because extracted tables rarely match the wording of real questions. An explicit scan-quality feature, such as the pixel density of the page image, would replace the generator artifact the router relied on. A vision-language path for charts and a study of how much calibration data the router needs complete the plan. Beyond this project, the planner could also choose between stronger parsers such as Docling [@auer2024docling] or Nougat [@blecher2023nougat], since it only needs a predicted gain and time for each option.
