@@ -80,3 +80,22 @@ DOCX (paragraphs plus native tables) and TXT/MD. See `tests/test_formats_and_gen
 - The SQL store answers point lookups only. The aggregate test (`agg_eval.py`) uses oracle queries.
 - The LLM evaluation covers 148 questions × 4 configs, limited by the Groq free tier. Confidence intervals at this size are
   about ±5 points.
+
+## 6. Real-document improvement experiments (2026-12-05; details in `IMPROVEMENT_LOG.md`)
+
+Dev = `real_cal` + `real_test` (tuning allowed); held-out = `real2`, `real3` (60 documents, 506 questions, used once). Every change is a switch that is OFF by default, so all numbers in sections 1-5 are unchanged.
+Accept rule (fixed beforehand): dev CI must exclude 0, no significant loss, synthetic unchanged, tests green. **No change passed it**, so the default system is unchanged and the rows below are declared ablations.
+
+| ablation (switch) | dev result | held-out result (pooled real2+real3) | claim |
+|---|---|---|---|
+| guard (`guard`) | no change (21 pages differ, 0 questions) | identical | no effect |
+| text-overlap router labels (`--labels text`) | routed@0.15 +.065 [0, .149], AUC .688 vs .691 | routed@0.3 +.027 [-.005, +.067], regret .067 -> .041 | suggestive, not significant |
+| page heading + document title prefix (`headprefix,doctitle`) | hit@10 +.018 [+.004, +.033]; recall n.s. | recall heavy +.022 [+.004, +.048], routed@0.3 +.018 [+.004, +.037] (significant); per split n.s. | best candidate; changes synthetic fast-path recall |
+| table caption below table (`caption`) | hit@10 +.004 [0, .011] | identical | no effect |
+| OCR psm 3 (`ocrpsm3`) | parse F1 +.091 [+.028, +.126]; recall n.s. | parse F1 real3 +.074 (sig.), real2 +.051 (n.s.); recall +.018 [0, +.041] at 30% | better OCR text, +12-20% OCR time |
+| 300 dpi OCR / deskew | no effect | not run | rejected |
+| MiniLM / bge-small / e5-small dense (fastembed) | hit@5 +.007 / -.007 / +.022, all n.s. | not run | inconclusive; embedding is slow on CPU |
+| LLM text-to-SQL (`llmsql`) | 2 of 139 answered by SQL, recall unchanged | not run | no effect |
+
+What we can say: on 506 held-out real questions, adding the page heading and document title to every chunk raised end-to-end recall by about 2 points (95% CI excludes 0 when both splits are pooled) at no extra time. What we cannot say:
+that it was accepted by our pre-registered rule (its dev interval included 0), that the router labels or OCR change helps (intervals include 0), or anything about vision models, LLM text-to-SQL or dense retrieval on held-out data (not run).

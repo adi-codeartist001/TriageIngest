@@ -1,0 +1,10 @@
+setup,qid,question,gold,pred,evidence_retrieved,em,f1,correct,abstain,grounded,faithful,hallucinated
+fast_everywhere,14,What is the account number for the bank account where the Service Recipient must remit the Service Fee?,272672784101,272672784101,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+fast_everywhere,17,What type of support services does the Service Provider offer to assist with student enrollments for the Service Recipient?,Enrollment Support Services,Enrollment Support Services,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+fast_everywhere,22,What is the governing law for the agreement between Boxlot and theglobe?,The laws of the State of New York,New York,1,0.0,0.5,0.0,0.0,1.0,1.0,0.0
+heavy_everywhere,14,What is the account number for the bank account where the Service Recipient must remit the Service Fee?,272672784101,272672784101,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+heavy_everywhere,17,What type of support services does the Service Provider offer to assist with student enrollments for the Service Recipient?,Enrollment Support Services,Enrollment Support Services,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+heavy_everywhere,22,What is the governing law for the agreement between Boxlot and theglobe?,The laws of the State of New York,New York,1,0.0,0.5,0.0,0.0,1.0,1.0,0.0
+page_routed@0.3,14,What is the account number for the bank account where the Service Recipient must remit the Service Fee?,272672784101,272672784101,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_routed@0.3,17,What type of support services does the Service Provider offer to assist with student enrollments for the Service Recipient?,Enrollment Support Services,Enrollment Support Services,1,1.0,1.0,1.0,0.0,1.0,1.0,0.0
+page_routed@0.3,22,What is the governing law for the agreement between Boxlot and theglobe?,The laws of the State of New York,New York,1,0.0,0.5,0.0,0.0,1.0,1.0,0.0
